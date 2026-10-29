@@ -8,11 +8,13 @@ Bu proje, birden fazla robotun ızgara haritada çarpışmadan hedeflerine ulaş
 2. Güncel işleri ve bağımlılıkları [görev panosundan](docs/is-takibi.md) kontrol et.
 3. Bir tercihin nedenini [karar kaydından](docs/kararlar.md), yapılan değişiklikleri [çalışma günlüğünden](docs/calisma-gunlugu.md) takip et.
 4. Ölçüm düzeni ve sonuçlar için [deney kayıtlarını](docs/deneyler.md) kullan.
+5. İlk çalışma haftasının paralel görevleri için [6. hafta görev dağılımını](docs/hafta-06/README.md) aç.
 
 Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi, görev panosu güncel iş durumunu, günlük geçmişte yapılanları, deney kayıtları ise ölçüm kanıtını tutar.
 
 ## Mevcut durum
 
+- Proje başlangıç (initial) aşamasında; 6. haftanın çalışmaları henüz başlamadı. Repo ve belge düzeninin kurulmuş olması haftalık teknik hedeflerin tamamlandığı anlamına gelmez.
 - Başlangıç belgesi okundu ve dokümantasyon düzeni oluşturuldu.
 - Uygulama kodu, doğrulanmış çalıştırma komutu veya gerçekleştirilmiş deney henüz yok.
 - Kaynak belgedeki teknik öneriler ve performans iddiaları, uygulama ve araştırmayla doğrulanmayı bekliyor.
@@ -21,6 +23,8 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 ## Dört kişilik çalışma düzeni
 
 Aşağıdaki alanlar iş bölümü önerisidir; kişi ataması veya kabul edilmiş sabit rol dağılımı değildir. Ekip üyeleri inceleme ve entegrasyon sırasında birbirinin alanına katkı verebilir.
+
+Çalışma modeli: Ana sorumluluk alanları korunur; her haftanın somut işleri, önceki haftanın gerçek çıktısına ve ekip üyelerinin müsaitliğine göre dört kişiye dağıtılır. Sohbette verilen 7. hafta dağılımı yalnızca örnektir; aktif veya atanmış görev değildir. [6. hafta dağılımı](docs/hafta-06/README.md) hazırdır; Kişi 1–4 geçici etiketlerdir ve gerçek isim atamaları beklenmektedir.
 
 | Önerilen iş alanı | Ana çıktı | İnsan sorumlu |
 | --- | --- | --- |

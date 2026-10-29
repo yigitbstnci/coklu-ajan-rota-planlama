@@ -34,6 +34,23 @@ Bu belge anlamlı proje değişikliklerinin geçmişini tutar. Güncel iş durum
 - Doğrulama: GitHub görünürlüğü özel, varsayılan dal main; ilk yükleme commit'i `c1dae16` yerel ve uzakta eşleşti. 10 dosya sürüm kontrolünde; .DS_Store dahil edilmedi. Belge bağlantıları kontrol edildi. Algoritma/test altyapısı henüz yok. Dal koruması veya CI kurulmuş olarak değerlendirilmemeli.
 - Sonraki adım: Ekip üyelerinin GitHub kullanıcı adlarıyla erişimleri düzenlemek ve görev atamalarını netleştirmek.
 
+## 2026-10-30 — Başlangıç durumunun netleştirilmesi
+
+- Katkı: Kullanıcının açıklaması üzerine Codex.
+- Güncel durum: Proje initial aşamasında; 6. hafta çalışmaları henüz başlamadı. Tamamlanan işler yalnızca repo ve dokümantasyon kurulumudur.
+- Çalışma modeli: Ana sorumluluk alanları ile haftalık dört kişilik iş dağılımı birlikte kullanılacak. Önceki 7. hafta örneği aktif görev ataması değildir.
+- Yapılan: README ve görev panosunda başlangıç aşaması açıkça belirtildi. Yerel değişiklikler `docs/baslangic-durumu` dalında hazırlandı; PR incelemesi veya ana dala birleştirme yapılmadı.
+- Sonraki adım: 6. haftanın kapsamını ekip için somut işlere bölmek.
+
+## 2026-10-30 — 6. haftanın dört paralel görevi
+
+- Katkı: Kullanıcının isteği üzerine Codex; ilgili karar K-003.
+- Yapılan: Problem kuralları (G-002), veri/arayüz tasarımı (G-003), algoritma araştırması (G-007) ve deney planı (G-005) için dört bağımsız başlangıç işi tanımlandı. GitHub issue #1–#4 açıldı; her biri ayrı teslim dosyası, ölçüt ve kapsam sınırlarına sahip.
+- Nasıl ve neden: Ortak başlangıç belgesiyle bağımsız taslaklar hazırlanacak; hafta ortası ve sonunda model/veri/algoritma/ölçüm uyumu sağlanacak. Ayrı teslim dosyaları dört kişinin ortak belgelerde çakışmasını önleyecek.
+- Durum: Dört issue açık, insan atamaları yok; görevler bekliyor. Başlangıç durumu düzeltmesi de bu plan dalına dahil edildi. Planı yayımlamak araştırma veya uygulama görevlerini tamamlamaz.
+- Doğrulama: Issue oluşturma yanıtlarında dört ayrı numara ve açık durum doğrulandı. Yerel belge bağlantıları ve değişiklik biçimi kontrol edildi; plan PR olarak yayımlanmak üzere hazırlandı. Kullanıcı PR kontrolü istemediği için inceleme veya birleştirme yapılmadı.
+- Sonraki adım: Kişi 1–4 rollerini gerçek üyelerle eşleştirmek ve plan PR'ını komutla incelemek.
+
 ## Kayıt şablonu
 
 - Tarih ve kısa başlık:

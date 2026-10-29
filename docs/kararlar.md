@@ -26,6 +26,16 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 - Etki: Genel zorunlu insan gözden geçiren önerisi yerine Codex'in komutla incelemesi uygulanır; repo tarafından gereken ayrı insan onayları korunur. Mevcut ders kökü dışarıda kalır; Proje klasörü repo köküdür. Ekip erişimleri isimler bilinmeden atanmaz.
 - Uygulama: G-006; repo içi AGENTS.md, PR şablonu ve README.
 
+## K-003 — Ana sorumluluk alanları ve haftalık paralel görevler
+
+- Tarih: 2026-10-30
+- Durum: Kabul edildi
+- Kararı veren: Kullanıcı; haftalık görev ayrıntıları Codex tarafından hazırlandı.
+- Seçenekler: Baştan sona sabit iş bölümü; her hafta tamamen değişen roller; ana alanları koruyup haftalık işleri yeniden dağıtmak.
+- Karar ve gerekçe: Ana sorumluluk alanları korunur; haftalık işler önceki çıktı, bağımlılıklar ve müsaitliğe göre paylaştırılır. Böylece sahiplik korunurken iş yükü dengelenir.
+- Uygulama: Başlangıç durumundaki proje için G-002, G-003, G-007 ve G-005 dört paralel hazırlık işi olarak açıldı. Kişi 1–4 geçici rol etiketidir. Ayrı teslim belgeleri kullanılır; ortak kayıtlar inceleme/entegrasyonda güncellenir. Ayrıntılar `docs/hafta-06/README.md` içindedir.
+- Sınır: Görev planı teknik model kararlarını kesinleştirmez ve 6. haftayı tamamlanmış saymaz. Gerçek insan atamaları G-004 kapsamında bekliyor.
+
 ## Yeni karar şablonu
 
 - Kimlik ve başlık: K-...

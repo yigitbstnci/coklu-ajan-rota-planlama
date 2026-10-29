@@ -26,6 +26,8 @@ Her işin kimliği, kapsamı, sorumlusu ve tamamlanma ölçütü olsun. Ortak ar
 
 Anlamlı değişikliklerde ilgili kayıtları ayrıca onay beklemeden güncelle. Öneri, kabul edilmiş karar, uygulanmış değişiklik ve doğrulanmış sonucu ayır.
 
+Haftalık paralel görev planı ayrı teslim dosyaları tanımlıyorsa katkı sahipleri o dosyalar ve PR açıklaması üzerinde çalışır. Ortak görev/tasarım/karar/deney kayıtlarını Codex, komutla inceleme ve entegrasyon sırasında günceller. Bu düzen, aynı ortak dosyalarda eş zamanlı değişiklikleri önler; kayıt güncelleme sorumluluğunu kaldırmaz.
+
 - `README.md`: Giriş, ekip iş akışı ve doğrulanmış kullanım bilgileri.
 - `docs/tasarim.md`: Güncel problem modeli ve bileşen sözleşmeleri.
 - `docs/kararlar.md`: Seçenekler, gerekçe, karar durumu ve etkiler; K-... kimlikleri.

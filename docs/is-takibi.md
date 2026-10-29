@@ -8,6 +8,8 @@ Dört kişinin isimleri, müsaitlikleri ve kesin sorumlulukları henüz bilinmiy
 
 ## Genel yol haritası — 6–12. haftalar
 
+**Güncel aşama: Başlangıç (initial).** G-001 ve G-006 yalnızca belge/repo kurulum işleridir; teknik haftaların tamamlandığını göstermez. [6. haftanın dört paralel görevi](hafta-06/README.md) hazırlandı; araştırma ve tasarım teslimleri henüz yapılmadı. Gerçek isimler bilinmediği için GitHub sorumluları atanmadı.
+
 Proje: Çoklu Ajan Rota Planlama. Hedef: 6–12. haftaları kapsayan takvimin sonunda, 13. haftaya sunuma hazır girmek. Kullanıcının isteğiyle 8. hafta vizeye ayrılmıştır; altı aktif proje haftası vardır. Aşağıdaki takvim önerilen yol haritasıdır; tamamlanmış işleri göstermez. Kişi atamaları ayrıca yapılacaktır.
 
 | Hafta | Ana çalışma | Hafta sonunda hedeflenen çıktı |
@@ -27,11 +29,14 @@ Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) orta
 | Kimlik | İş ve kapsam | Sorumlu | Gözden geçiren | Durum | Bağımlılık |
 | --- | --- | --- | --- | --- | --- |
 | G-001 | Dokümantasyon düzeni ve agent kuralları | İnsan ataması yok; uygulayan Codex | Atanmadı | Tamamlandı | Kullanıcının talebi |
-| G-002 | Problem kuralları ve amaç fonksiyonu | Atanmadı | Atanmadı | Bekliyor | Yok |
-| G-003 | Ortak veri ve bileşen sözleşmeleri | Atanmadı | Atanmadı | Bekliyor | G-002 |
+| G-002 | Problem kuralları ve amaç fonksiyonu | Kişi 1 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Başlangıç bağımlılığı yok |
+| G-003 | Ortak veri ve bileşen sözleşmeleri | Kişi 2 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Taslak bağımsız; nihai uyum G-002/G-007 |
 | G-004 | Dört kişilik iş dağılımı ve inceleme düzeni | Atanmadı | Atanmadı | Bekliyor | Üyelerin bilgileri |
-| G-005 | Deney protokolü ve metrik tanımları | Atanmadı | Atanmadı | Bekliyor | G-002, G-003 |
+| G-005 | Deney protokolü ve metrik tanımları | Kişi 4 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Taslak bağımsız; nihai uyum G-002/G-003/G-007 |
 | G-006 | Özel GitHub deposu ve PR çalışma düzenini kurma | İnsan ataması yok; uygulayan Codex | Atanmadı | Tamamlandı | K-002 |
+| G-007 | A*, Prioritized Planning ve CBS araştırması | Kişi 3 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Başlangıç bağımlılığı yok |
+
+6. hafta için kapsam, teslim yolları, ayrıntılı ölçütler ve GitHub issue bağlantıları [haftalık görev belgesinde](hafta-06/README.md) tutulur. Bu panodaki özetlerle birlikte uygulanır. Bir issue'nun açılması işin başladığı veya tamamlandığı anlamına gelmez.
 
 ## Tamamlanma ölçütleri ve kanıt
 
@@ -56,7 +61,7 @@ Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) orta
 ### G-004
 
 - Dört üyenin adı ve kabul ettiği iş alanı kaydedilmeli.
-- İlk uygulama işlerinin tek sorumluları, farklı gözden geçirenleri ve dosya/bileşen kapsamları belirtilmeli.
+- İlk işlerin tek sorumluları ve dosya/bileşen kapsamları belirtilmeli; K-002 uyarınca komutla Codex incelemesi ve varsa ek insan incelemesi kaydedilmeli.
 - Kod paylaşımı ve birleştirme yolu kararlaştırılmalı. Dış servis kurulumu ayrıca yetkilendirilmeden yapılmamalı.
 
 ### G-005
@@ -72,6 +77,12 @@ Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) orta
 - Taşınabilir AGENTS.md ve PR şablonu mevcut olmalı; README ve K-002 komutla kontrol düzenini açıklamalı.
 - Zamanlanmış kontrol kurulmamalı. Ekip davetleri bu işin dışında; kullanıcı adları henüz bilinmiyor.
 - Doğrulama (2026-10-30): GitHub API üzerinden repo sahibinin `yigitbstnci`, görünürlüğün özel ve varsayılan dalın `main` olduğu doğrulandı. İlk yüklemede yerel ve uzak commit eşleşti; çalışma alanı temiz ve 10 proje dosyası sürüm kontrolünde. Yerel belge bağlantıları ve PR şablonu kontrol edildi. Zamanlanmış kontrol kurulmadı. Uygulama kodu henüz bulunmadığından algoritma testi yapılmadı.
+
+### G-007
+
+- Ayrıntılı teslim ölçütleri [6. hafta görev dağılımında](hafta-06/README.md).
+- Üç algoritma, küçük bir örnek, en az iki birincil kaynak, garanti koşulları ve veri/deney tasarımına etkiler açıklanmış olmalı.
+- Bu iş algoritma uygulaması değildir; araştırma sonucu ekip modeline uyarlanıp kabul edildiğinde tamamlanır.
 
 ## Yeni iş kaydı
 
