@@ -31,7 +31,7 @@ Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) orta
 | G-003 | Ortak veri ve bileşen sözleşmeleri | Atanmadı | Atanmadı | Bekliyor | G-002 |
 | G-004 | Dört kişilik iş dağılımı ve inceleme düzeni | Atanmadı | Atanmadı | Bekliyor | Üyelerin bilgileri |
 | G-005 | Deney protokolü ve metrik tanımları | Atanmadı | Atanmadı | Bekliyor | G-002, G-003 |
-| G-006 | Özel GitHub deposu ve PR çalışma düzenini kurma | İnsan ataması yok; uygulayan Codex | Atanmadı | Devam ediyor | K-002 |
+| G-006 | Özel GitHub deposu ve PR çalışma düzenini kurma | İnsan ataması yok; uygulayan Codex | Atanmadı | Tamamlandı | K-002 |
 
 ## Tamamlanma ölçütleri ve kanıt
 
@@ -71,7 +71,7 @@ Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) orta
 - Yerel Git deposu uzaktaki repo ile eşleşmeli; kişisel yerel dosyalar sürüm kontrolüne alınmamalı.
 - Taşınabilir AGENTS.md ve PR şablonu mevcut olmalı; README ve K-002 komutla kontrol düzenini açıklamalı.
 - Zamanlanmış kontrol kurulmamalı. Ekip davetleri bu işin dışında; kullanıcı adları henüz bilinmiyor.
-- Doğrulama: Repo görünürlüğü, uzak dal ve yerel çalışma durumu kurulum sonunda kontrol edilecek.
+- Doğrulama (2026-10-30): GitHub API üzerinden repo sahibinin `yigitbstnci`, görünürlüğün özel ve varsayılan dalın `main` olduğu doğrulandı. İlk yüklemede yerel ve uzak commit eşleşti; çalışma alanı temiz ve 10 proje dosyası sürüm kontrolünde. Yerel belge bağlantıları ve PR şablonu kontrol edildi. Zamanlanmış kontrol kurulmadı. Uygulama kodu henüz bulunmadığından algoritma testi yapılmadı.
 
 ## Yeni iş kaydı
 
