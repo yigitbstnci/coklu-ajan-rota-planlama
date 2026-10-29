@@ -1,0 +1,78 @@
+# Görev Panosu
+
+Durumlar: Bekliyor, Devam ediyor, Engelli, İncelemede, Tamamlandı. İnsan sorumlusu ve gözden geçireni belli olmayan işleri atanmış gibi gösterme. Codex katkısını çalışma günlüğünde kaydet. Tamamlanma ölçütü ve gerekli doğrulama karşılanmadan işi tamamlandı yapma.
+
+## Ekip
+
+Dört kişinin isimleri, müsaitlikleri ve kesin sorumlulukları henüz bilinmiyor. Önerilen iş alanları [README](../README.md) içinde. Ortak GitHub deposu ve komutla PR inceleme düzeni K-002 ile seçildi; bu dosya asıl görev panosudur.
+
+## Genel yol haritası — 6–12. haftalar
+
+Proje: Çoklu Ajan Rota Planlama. Hedef: 6–12. haftaları kapsayan takvimin sonunda, 13. haftaya sunuma hazır girmek. Kullanıcının isteğiyle 8. hafta vizeye ayrılmıştır; altı aktif proje haftası vardır. Aşağıdaki takvim önerilen yol haritasıdır; tamamlanmış işleri göstermez. Kişi atamaları ayrıca yapılacaktır.
+
+| Hafta | Ana çalışma | Hafta sonunda hedeflenen çıktı |
+| --- | --- | --- |
+| 6 | Problem kurallarını, kapsamı ve başarı ölçütlerini netleştirme; temel algoritmaları inceleme; dört kişilik görev dağılımı ve ortak veri biçimlerini belirleme. | Ortak proje tanımı, iş bölümü ve teknik tasarım. |
+| 7 | Izgara harita, ajan modeli, uzay-zaman A* ve temel çatışma kontrollerini geliştirme; rezervasyon tablosu ve öncelikli planlamanın ilk sürümüne başlama. | Çalışan temel yol bulucu ve temel yöntemin ilk taslağı. |
+| 8 | Vize haftası — proje görevi planlanmaz. | Sınavlara ayrılmış hafta. |
+| 9 | Öncelikli planlamayı tamamlama; bekleme, kavşak ve dar geçit testlerini yapma. Ortak A* üzerinden CBS geliştirmesine paralel başlama. | Test edilmiş temel yöntem ve CBS'nin ilk sürümü. |
+| 10 | CBS'yi tamamlayıp çatışma çözümünü test etme; iki yöntemi ortak deney düzenine bağlama. Harita çeşitlerini tamamlayıp pilot deneylerle hataları giderme. | Aynı senaryolarda çalışan iki yöntem ve doğrulanmış karşılaştırma altyapısı. |
+| 11 | Farklı ajan sayıları ve engel oranlarıyla deneyleri yürütme; süre, başarı, düğüm sayısı ve yol maliyetini analiz etme. | Sonuç tabloları/grafikleri, başarısızlık analizi ve rapor taslağı. |
+| 12 | Son hataları giderme; rapor ve sunumu tamamlama; demo, yedek demo kaydı ve ekip sunum provası hazırlama. | 13. hafta için hazır sunum, rapor ve gösterilebilir proje. |
+
+Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) ortak sözleşmeler netleştikten sonra paralel ilerleyebilir. Ortam ve deney sorumluları 9. haftada harita çeşitleri ile deney düzenini hazırlayarak 10. haftanın entegrasyon yükünü paylaşır. Aktif proje haftalarının sonunda kısa bir ekip kontrolüyle işler birleştirilir ve kayıtlar güncellenir; 8. haftada toplantı veya proje teslimi beklenmez. Ek algoritmik iyileştirmeler yalnızca temel karşılaştırma tamamlanırsa ele alınır; 12. hafta teslim hazırlığına ayrılır.
+
+## İşler
+
+| Kimlik | İş ve kapsam | Sorumlu | Gözden geçiren | Durum | Bağımlılık |
+| --- | --- | --- | --- | --- | --- |
+| G-001 | Dokümantasyon düzeni ve agent kuralları | İnsan ataması yok; uygulayan Codex | Atanmadı | Tamamlandı | Kullanıcının talebi |
+| G-002 | Problem kuralları ve amaç fonksiyonu | Atanmadı | Atanmadı | Bekliyor | Yok |
+| G-003 | Ortak veri ve bileşen sözleşmeleri | Atanmadı | Atanmadı | Bekliyor | G-002 |
+| G-004 | Dört kişilik iş dağılımı ve inceleme düzeni | Atanmadı | Atanmadı | Bekliyor | Üyelerin bilgileri |
+| G-005 | Deney protokolü ve metrik tanımları | Atanmadı | Atanmadı | Bekliyor | G-002, G-003 |
+| G-006 | Özel GitHub deposu ve PR çalışma düzenini kurma | İnsan ataması yok; uygulayan Codex | Atanmadı | Devam ediyor | K-002 |
+
+## Tamamlanma ölçütleri ve kanıt
+
+### G-001
+
+- Kural dosyası, proje kayıtlarının sürekli güncellenmesini açıkça istemeli; ders ilerlemesi kuralıyla çelişmemeli.
+- Altı proje belgesi mevcut olmalı; yerel bağlantıları açılmalı; başlangıç kaynağı korunmalı.
+- Dört kişilik düzen, sorumlu/gözden geçiren alanları ve belirsiz atamalar görünür olmalı.
+- Doğrulama (2026-10-30, Codex): Altı proje belgesinin varlığı ve tüm yerel belge bağlantıları kontrol edildi. AGENTS.md içinde ders ve proje kayıt kuralları ayrı tanımlandı. Başlangıç DOCX dosyası korunuyor. İnsan incelemesi yapılmadı; bu kurulum işi için zorunlu insan incelemesi tanımlanmadı.
+
+### G-002
+
+- Tasarımdaki hedef davranışı, maliyet, zaman, senaryo geçerliliği ve sonuç durumları için açık kurallar yazılmış olmalı.
+- Kabul edilen model kararları gerekçeleriyle karar kaydına bağlanmalı; henüz kabul edilmeyenler öneri olarak kalmalı.
+
+### G-003
+
+- Harita/ajan/rota/kısıt ve planlayıcı sonuç biçimleri bir örnek üzerinden uyumlu olmalı.
+- Ortak A* ile iki koordinatörün giriş-çıkış beklentileri ve doğrulayıcı sınırı yazılmış olmalı.
+- İlgili alan sorumluları belirlendiğinde sözleşme incelemesi kaydedilmeli.
+
+### G-004
+
+- Dört üyenin adı ve kabul ettiği iş alanı kaydedilmeli.
+- İlk uygulama işlerinin tek sorumluları, farklı gözden geçirenleri ve dosya/bileşen kapsamları belirtilmeli.
+- Kod paylaşımı ve birleştirme yolu kararlaştırılmalı. Dış servis kurulumu ayrıca yetkilendirilmeden yapılmamalı.
+
+### G-005
+
+- Sabit senaryo/tohum kümesi, tekrar sayısı, zaman sınırı ve donanım bilgisi kayda geçirilmeli.
+- Başarı, süre, düğüm sayısı ve yol maliyeti tanımları kesinleşmeli; başarısız koşuların raporlaması açıklanmalı.
+- İki yönteme aynı senaryoları veren deney düzeni ve ham sonuç saklama biçimi belirlenmeli.
+
+### G-006
+
+- Özel repo kullanıcının GitHub hesabında açılmış olmalı; mevcut proje dosyaları `main` dalına aktarılmalı.
+- Yerel Git deposu uzaktaki repo ile eşleşmeli; kişisel yerel dosyalar sürüm kontrolüne alınmamalı.
+- Taşınabilir AGENTS.md ve PR şablonu mevcut olmalı; README ve K-002 komutla kontrol düzenini açıklamalı.
+- Zamanlanmış kontrol kurulmamalı. Ekip davetleri bu işin dışında; kullanıcı adları henüz bilinmiyor.
+- Doğrulama: Repo görünürlüğü, uzak dal ve yerel çalışma durumu kurulum sonunda kontrol edilecek.
+
+## Yeni iş kaydı
+
+Kalıcı G-... kimliği, kapsam, sorumlu, gözden geçiren, durum, bağımlılıklar ve tamamlanma ölçütü ekle. İş sırasında değiştirilmesi beklenen dosya/bileşenleri belirt. Bitişte doğrulama kanıtını ve varsa inceleme sonucunu kaydet. Yeni uygulama işleri, problem ve arayüzler netleştikçe bu panoya eklenir.

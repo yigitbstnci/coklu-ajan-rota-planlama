@@ -1,0 +1,15 @@
+.DS_Store
+._*
+~$*.docx
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+!.env.example
+.idea/
