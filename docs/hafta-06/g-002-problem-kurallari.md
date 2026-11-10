@@ -44,7 +44,7 @@ Bu varyantta düğüm çatışması yoktur; yalnızca düğüm kontrolü yapan b
 | --- | --- | --- |
 | R6 | Hedefe varan ajan **haritadan kalkmaz**, hedefte durur ve hücreyi işgal etmeyi sürdürür. Planın sonundan sonra ajan sonsuza kadar hedefinde kabul edilir; çatışma kontrolü bu süreyi de kapsar. | Öneri |
 | R7 | Ajan hedefine erken varıp sonra başka ajana yol vermek için hedeften **ayrılabilir**. Ayrılış ve geri dönüş maliyete eklenir (bkz. R9). | Öneri |
-| R8 | Alt seviye A* hedefe ilk vardığı anda aramayı bitiremez: hedef hücreye o andan **sonraki bir zaman için konmuş kısıt veya rezervasyon** varsa ajan orada kalamaz. Bitiş koşulu: `konum = hedef` **ve** `t ≥ hedefe ait son kısıtın zamanı`. | Öneri, uygulama için kritik |
+| R8 | Alt seviye A* hedefe ilk vardığı anda aramayı bitiremez: hedef hücreye o andan **sonraki bir zaman için konmuş kısıt veya rezervasyon** varsa ajan orada kalamaz. Bitiş koşulu: `konum = hedef` **ve** `t > T_son`. `T_son`, hedef hücreye konmuş son düğüm kısıtının (PP'de rezervasyonunun) zaman adımıdır; `T_son` anındaki kısıt, ajanın tam o adımda hedefte olmasını yasaklar, bu yüzden en erken kalıcı varış `T_son + 1`'dir. Hedefte kısıt yoksa `T_son = -1`; hedefe başka bir ajan kalıcı park etmişse `T_son = ∞` ve yol yoktur. (Önceki metindeki "`t ≥`" yazım hatasıydı; G-003 ve kod `t > T_son` kullanır.) | Öneri, uygulama için kritik |
 
 Değerlendirilen seçenekler:
 
