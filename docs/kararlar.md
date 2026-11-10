@@ -96,6 +96,13 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 - Etki: G-008–G-013; görev panosundaki eski tek sıra yerine iki aşama geçer. Geliştirme bağımlılığı ile mevcut Git dalı bağımlılığı ayrı izlenir. K-010 esnek görev paylaşımı korunur; kişi ataması yapılmadı.
 - Doğrulama: PR #13 `cfc575d` sürümünde runner'ın PLANNERS, komut arayüzünün PP PRIORITIES bağımlılığı kaynak koddan görüldü. Uygulama değişikliği veya test koşusu yapılmadı.
 
+## K-012 — Main birleştirme yetkisi
+
+- Tarih ve durum: 2026-11-10, kullanıcı kararıyla kabul edildi.
+- Karar: Main dalına yalnızca depo yöneticisi Yiğit PR birleştirir. Ekip üyeleri kendi dallarına katkıda bulunabilir ve PR açabilir. PR incelemesi K-002 ve depo kuralları uyarınca kullanıcı komutuyla yürütülür.
+- Gerekçe: Ortak ana dalın birleştirme kontrolünü depo sahibinde tutmak.
+- Uygulama: GitHub main ruleset güncellemeyi sınırlar; yöneticinin istisnası yalnızca PR içindir. Main üzerinde mevcut PR zorunluluğu korunur. Bu düzen, yönetici rolü başka bir hesaba verilmedikçe yalnızca Yiğit’i kapsar.
+
 ## Yeni karar şablonu
 
 - Kimlik ve başlık: K-...

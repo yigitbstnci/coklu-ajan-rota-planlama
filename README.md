@@ -15,8 +15,8 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 ## Mevcut durum
 
 - 6. haftanın dört belge teslimi ve [ortak tasarım](docs/tasarim.md) ana dalda. [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) Yiğit’in talebiyle kapatıldı. [6. hafta kapanış notları](docs/hafta-06/README.md#kapanış-notları) ekip teyidi ve anlatım durumunu kaydeder.
-- İlk uygulama açık PR’larda inceleniyor. Ana dal için çalıştırma bilgileri kod zinciri birleştirildikten sonra güncellenecek.
-- 7. hafta [iki aşamada](docs/is-takibi.md#model-kararları-ve-kod-entegrasyonu) yürütülür: önce PP’den bağımsız tek ajanlı ilk bütün (#32), ardından PP ve çok ajan entegrasyonu. Mevcut PR katkıları korunur.
+- Veri katmanı (G-008), bağımsız plan doğrulayıcı (G-009), dört senaryo ve referans çözücü (G-010) ile tek ajanlı uzay-zaman A* (G-011) ana dalda. Çok ajanlı planlayıcılar sonraki PR’larda incelenecek.
+- 7. hafta [iki aşamada](docs/is-takibi.md#model-kararları-ve-kod-entegrasyonu) yürütülür. Önce PP’den bağımsız tek ajanlı ilk bütün (#32), ardından PP ve çok ajan entegrasyonu.
 
 ## Dört kişilik çalışma düzeni
 
@@ -54,4 +54,15 @@ Zamanlanmış kontrol ve GitHub auto-merge kullanılmaz. İnsan incelemesi gerek
 
 ## Çalıştırma
 
-Henüz çalıştırılabilir uygulama yok. İlk uygulama doğrulandığında bağımlılıklar, kurulum, örnek çalıştırma ve test komutları bu bölüme eklenecek.
+G-008 ile harita/ajan/senaryo veri katmanı ana dala alındı ([PR #8](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/8)). Henüz rota planlayan komut satırı uygulaması yok.
+
+Python 3.10 veya üstü gerekir. Depo kökünde ayrı bir ortam oluşturup testleri çalıştır:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install pytest
+python -m pytest -q
+```
+
+Windows'ta ortam etkinleştirme komutu `.venv\Scripts\activate` olur. G-011 entegrasyonunda macOS/Python 3.13.2 ile 430 test geçti. Testler veri katmanını, bağımsız doğrulayıcıyı, referans çözücüyü, kısıtları ve uzay-zaman A*'ı kapsar.

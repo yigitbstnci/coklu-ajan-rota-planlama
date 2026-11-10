@@ -1,0 +1,24 @@
+{
+  "id": "S-003-cep",
+  "grid": {
+    "width": 5,
+    "height": 2,
+    "rows": [
+      ".....",
+      "##.##"
+    ]
+  },
+  "agents": [
+    {"id": 0, "name": "A", "start": [0, 0], "goal": [4, 0]},
+    {"id": 1, "name": "B", "start": [4, 0], "goal": [0, 0]}
+  ],
+  "generator": null,
+  "description": "Ortasında tek hücrelik yan cep (2,1) olan koridor. S-002'den farkı bu cep: bir ajan cebe girip bekler, diğeri geçer. Darboğaz ve bekleme testleri için.",
+  "expected": {
+    "optimal_soc": 11,
+    "reference_plan": {
+      "0": [[0, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0]],
+      "1": [[4, 0], [3, 0], [2, 0], [2, 1], [2, 0], [1, 0], [0, 0]]
+    }
+  }
+}

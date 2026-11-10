@@ -43,6 +43,31 @@ Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) orta
 
 Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/5) üzerinden izlenir. Teknik görevlerin durumu kendi teslimleri doğrulandığında değişir.
 
+## G-008 — tamamlanma kaydı
+
+- Durum: Tamamlandı. [PR #8](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/8), incelenen sürüm `61fb466`; birleştirme `1e59ccc`. Takip: [#15](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/15).
+- Katkı: PR yazarı berkay-yalcinn; kullanıcı komutuyla Agents incelemesi. Ayrı insan onayı şartı bulunmuyor.
+- Kanıt: `known_unsolvable` yalnızca boolean; harita satırları, ajan dizisi ve üretici meta verisi türleri denetleniyor. Sözleşme uyumu, S-001 okuma/geçerlilik ve JSON regresyonları incelendi. Güncel main ile çakışmasız birleşik ağaçta 56 test geçti; biçim kontrolü temiz.
+- Kapsam: Veri okuma ve girdi denetimi tamamlandı; rota doğrulayıcı ve algoritmalar bu sonucun kapsamı dışındadır. Sonraki PR'ların tabanları ve farkları kendi incelemelerinde yeniden doğrulanmalı.
+
+## G-009 — tamamlanma kaydı
+
+- Durum: Tamamlandı. [PR #9](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/9), incelenen sürüm `4500edf`; birleştirme `ce829bb`. Takip: [#16](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/16).
+- Katkı: PR yazarı berkay-yalcinn; kullanıcı komutuyla Codex girdi denetimini düzeltti, testleri ve ortak kayıtları güncelledi.
+- Kanıt: Güncel `main` ile birleşik ağaçta 94 test geçti. Bağımsız doğrulama, S-001 ve S-001-K, iki çatışma türü, son varış maliyeti, başlangıçta hedefte kalan ajanın sıfır maliyeti ve bozuk plan girdileri doğrulandı. Rapor sözleşmesi [G-003](hafta-06/g-003-veri-sozlesmeleri.md#bağımsız-doğrulayıcı) içinde.
+
+## G-010 — tamamlanma kaydı
+
+- Durum: Tamamlandı. [PR #10](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/10), incelenen sürüm `77681f8`; birleştirme `3d74ffd`. Takip: [#17](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/17).
+- Katkı: PR yazarı berkay-yalcinn; kullanıcı komutuyla Codex referans çözücünün başlangıç maliyetini düzeltti, regresyon testlerini ve kayıtları ekledi.
+- Kanıt: Güncel `main` ile birleşik ağaçta 108 test geçti. Başlangıçta hedefte kalan tek ajanın maliyeti 0. Çözücü ve bağımsız doğrulayıcı S-001 için 9, S-001-K için 8, S-003-cep için 11 SoC verdi. S-002-koridor için arama uzayı çözüm bulunmadan tükendi.
+
+## G-011 — tamamlanma kaydı
+
+- Durum: Tamamlandı. [PR #11](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/11), incelenen sürüm `f6ac294`; birleştirme `4a626fa`. Takip: [#18](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/18).
+- Katkı: PR yazarı berkay-yalcinn; kullanıcı komutuyla Codex süre sınırı ve sayaç düzeltmelerini, R8 sınır testlerini ve kayıtları ekledi.
+- Kanıt: Güncel `main` ile birleşik ağaçta 430 test geçti. 300 tohumda Manhattan ve BFS sezgiselleri bağımsız zaman katmanlı BFS ile aynı sonucu verdi. R8 için son yasak zamanı ve sonraki adım, R13 ufku, duvar saati sınırı ve [G-005 sayaç uyumu](hafta-06/g-005-deney-plani.md#ölçüm-ve-durum-kuralları) doğrulandı.
+
 ## Tamamlanma ölçütleri ve kanıt
 
 ### G-001
@@ -110,11 +135,11 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 | A — paralel | G-009 · Bağımsız doğrulayıcı | [#16](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/16) | PR #9 |
 | A — paralel | G-010 · Senaryolar ve referans çözücü | [#17](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/17) | PR #10; çapraz kontrol G-009 ile |
 | A — paralel | G-011 · Kısıtlar ve uzay-zaman A* | [#18](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/18) | PR #11 |
-| A — bütünleştirme | G-013 · Tek ajan çalıştırma alt görevi | [#32](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/32) | #13'ten ayrı PR hazırlanacak; PP bağımlılığı olmayacak |
+| A — bütünleştirme | G-013 · Tek ajan çalıştırma alt görevi | [#32](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/32) | [PR #41](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/41); PP’den bağımsız |
 | B | G-012 · Öncelikli planlama | [#19](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/19) | PR #12 |
 | B — bütünleştirme | G-013 · Çok ajanlı çalıştırma ve gösterim | [#20](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/20) | PR #13; #32 ve G-012 sonrası |
 
-**Çalışma sırası ile PR taban zinciri farklıdır.** Mevcut PR'lar #8 → #9 → #10 → #11 → #12 → #13 şeklinde birbirinin dalına açılmıştır. Bu, tüm geliştirme işlerinin sırayla yapılmasını gerektirmez. Mevcut katkılar korunur; #8–#11 sırayla incelenip ana dala alınırken her PR'ın tabanı ve kalan farkı yeniden kontrol edilir. Sonra #32'nin tek ajan teslimi, ardından #12 ve #13 değerlendirilir. #13 yalnızca tabloda öne taşınmaz: çalıştırıcı PP kayıt tablosuna, komut arayüzü PP öncelik seçeneklerine bağlıdır. Ayrıntılı ayrıştırma ölçütleri #32'dedir. Ayrıştırma henüz uygulanmadı.
+**Çalışma sırası ile PR taban zinciri farklıdır.** Mevcut PR'lar #8 → #9 → #10 → #11 → #12 → #13 şeklinde birbirinin dalına açılmıştır. Bu, tüm geliştirme işlerinin sırayla yapılmasını gerektirmez. Mevcut katkılar korunur; #8–#11 sırayla incelenip ana dala alınırken her PR'ın tabanı ve kalan farkı yeniden kontrol edilir. Sonra #32'nin tek ajan teslimi, ardından #12 ve #13 değerlendirilir. #13 yalnızca tabloda öne taşınmaz: çalıştırıcı PP kayıt tablosuna, komut arayüzü PP öncelik seçeneklerine bağlıdır. Ayrıntılı ayrıştırma ölçütleri #32'dedir. Tek ajan ayrıştırması PR #41’de incelemede.
 
 **Dört kişilik paylaşım:** Veri/senaryo (G-008/G-010), doğrulayıcı (G-009), A* (G-011), çalıştırma entegrasyonu (G-013) ayrı iş paketleridir. İnsan sorumlular henüz atanmadı; işi üstlenen kişi ilgili issue'ya kaydedilir. Mevcut katkılar yeniden yaptırılmaz; üstlenen kişi kodu anlayıp test eder ve eksikleri tamamlar. A aşamasından sonra PP ve çok ajan entegrasyonu görev bazında paylaşılır.
 

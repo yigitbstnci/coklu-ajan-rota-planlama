@@ -110,6 +110,39 @@ Yiğit’in talebiyle #14 belge entegrasyonu tamamlandıktan sonra kapatıldı. 
 - Doğrulama: S-001 için doğrudan rotaların `t=2` `(2,2)` düğüm çatışması nedeniyle `SoC=8` olamayacağı, beklemeli çözümün `SoC=9, makespan=5` verdiği, R8 (`t > T_son`) ve R13 (`T_max` ayrık zaman adımı ufku ile 30 sn duvar saati sınırının ayrımı) kurallarının dört teslimle uyumu kontrol edildi. Yerel belge bağlantıları ve `git diff --check` doğrulandı.
 - Sonraki adım: 7. hafta kod zincirindeki (#15–#20 / PR #8–#13) kalan düzeltmelerin ve sıralı birleştirmelerin tamamlanması.
 
+## 2026-11-10 — G-008 son inceleme ve entegrasyon
+
+- Katkı: berkay-yalcinn PR #8; kullanıcı komutuyla Agents incelemesi ve ortak kayıt güncellemesi.
+- İncelenen sürüm: `61fb466`; PR #8 `1e59ccc` ile main dalına birleştirildi. PR açıklaması ve sözleşme özeti güncellendi; known_unsolvable ve diğer JSON alan türleri regresyonları kontrol edildi.
+- Doğrulama: Güncel ana dalla yerel birleştirme çakışmasız. macOS/Python 3.13 üzerinde 56 test geçti; git diff --check temiz. Yalnızca G-008'in sekiz dosyası değişti. Gerekli ayrı insan onayı veya CI koşusu tanımlı değildi; koruma kuralları aşılmadı.
+- Ortak kayıtlar: README test kullanımı, tasarımın iç veri temsili ve görev panosunun G-008 tamamlanma kanıtı güncellendi. Algoritma veya deney koşusu tamamlanmış sayılmadı.
+- Sonraki adım: G-009 / PR #9 bağımsız doğrulayıcı; yeni main tabanı ve kalan PR farkı yeniden incelenecek.
+
+## 2026-11-10 — G-009 son inceleme ve entegrasyon
+
+- Katkı: berkay-yalcinn PR #9; kullanıcı komutuyla Codex plan biçimi denetimlerini ve regresyon testlerini ekledi.
+- Yapılan: JSON okuyucuda sayı ve kimlik dönüştürmesinden kaynaklanan sessiz kabul önlendi. Doğrudan doğrulamada biçim hataları raporlanıyor. PR tabanı `main` olarak değiştirildi ve farkın doğrulayıcı ile test dosyasından oluştuğu doğrulandı.
+- Doğrulama: `4500edf` güncel `main` ile çakışmasız birleşti. macOS, Python 3.13.2 ve pytest 9.2.0 ile 94 test geçti. S-001-K yan geçit planı SoC 8 ve makespan 5 verdi. Dört ajanlı döngü ile bozuk JSON ve doğrudan plan girdileri ayrıca sınandı.
+- Kayıt: [PR #9](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/9) `ce829bb` ile birleştirildi. Rapor sözleşmesi [G-003](hafta-06/g-003-veri-sozlesmeleri.md#bağımsız-doğrulayıcı) içinde güncellendi. Sonraki inceleme G-010 / PR #10.
+
+## 2026-11-10 — G-010 son inceleme ve entegrasyon
+
+- Katkı: berkay-yalcinn PR #10; kullanıcı komutuyla Codex başlangıç maliyeti düzeltmesini ve üç regresyon örneğini ekledi.
+- Yapılan: Referans çözücü hedefte başlayan ajan için sıfır maliyetli kalıcı varış durumunu `t=0`'da aramaya dahil ediyor. Aynı ajan daha sonra yol vermek için ayrılabiliyor. Bu değişiklik, ilk adımın hedefte kalan ajana yanlışlıkla maliyet yazmasını önlüyor.
+- Doğrulama: `77681f8` güncel `main` ile çakışmasız birleşti. macOS, Python 3.13.2 ve pytest 9.2.0 ile 108 test geçti. Dört senaryonun referans sonuçları korundu ve başlangıç regresyonları bağımsız doğrulayıcıyla çapraz denetlendi.
+- Kayıt: [PR #10](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/10) `3d74ffd` ile birleştirildi. Senaryo meta verisi [G-003](hafta-06/g-003-veri-sozlesmeleri.md#ajan-ve-senaryo-agent-scenario) içinde belgelendi. Sonraki inceleme G-011 / PR #11.
+
+## 2026-11-10 — G-011 son inceleme ve entegrasyon
+
+- Katkı: berkay-yalcinn PR #11; kullanıcı komutuyla Codex sayaç ve süre düzeltmelerini ve ilgili testleri ekledi.
+- Yapılan: Süre sınırı arama başında ve döngü içinde kontrol ediliyor. Ardılları aranmayan ufuk düğümleri `expanded` sayacına dahil edilmiyor. R8 sınırı `t > T_son` olarak korundu.
+- Doğrulama: `f6ac294` güncel `main` ile çakışmasız birleşti. macOS, Python 3.13.2 ve pytest 9.2.0 ile 430 test geçti. 300 bağımsız BFS karşılaştırması iki sezgisel için, R8 sınır testleri `T_son` ve `T_son+1` için geçti.
+- Kayıt: [PR #11](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/11) `4a626fa` ile birleştirildi. [G-003](hafta-06/g-003-veri-sozlesmeleri.md#uzay-zaman-a) ve G-005 sayaç sözleşmesi eşlendi. Çalıştırıcının senaryo bilgisini koşu sonucundan ayırması G-013 / #20 kapsamında.
+
+## 2026-11-10 — Main birleştirme yetkisi
+
+Yiğit’in talebiyle GitHub’da main dalını güncelleme yetkisi PR üzerinden yönetici rolüne sınırlandı. K-012 karar kaydına ve AGENTS.md’ye işlendi. GitHub kurallarında main için etkin güncelleme kısıtı ve yöneticinin yalnızca PR istisnası doğrulandı. Ekip üyelerinin write yetkileri ve diğer dallardaki çalışma düzeni korundu.
+
 ## 2026-11-10 — 7. hafta sırası ve G-013 kapsam ayrımı
 
 - Katkı: Kullanıcının kabul ettiği planı Agents görev kayıtlarına işledi (K-011).

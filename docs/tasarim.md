@@ -36,3 +36,19 @@ Bu belge [G-002 problem kurallarını](hafta-06/g-002-problem-kurallari.md), [G-
 - **Sonuç sözleşmesi (K-009).** Çalıştırıcı, planı ancak bağımsız doğrulamadan geçerse `COZULDU`, ihlal varsa `GECERSIZ_CIKTI` olarak raporlar. Plansız koşuda planlayıcının `ZAMAN_ASIMI` veya `COZUM_BULUNAMADI` durumu korunur. Geçersiz girdi `GECERSIZ_SENARYO`, beklenmeyen hata `HATA` olur. `known_unsolvable` kanıta dayalı ayrı bir senaryo alanıdır. Maliyetler doğrulanmış plan yoksa boş kalır.
 - **Sayaç sözleşmesi (K-009).** `low_level_expanded`, tüm A* çağrılarında komşuları üretilen düğümleri toplar. `high_level_nodes`, CBS kuyruğundan çıkarılıp çatışmayı çözmek için dallandırılan düğümleri sayar. Çatışmasız son çözüm düğümü sayılmaz. Üretilen CT düğümleri izlenirse ayrı sayaç kullanılır. PP için üst seviye ölçümü uygulanamaz.
 - **Deneyler.** Protokolün ve raporlama koşullarının asıl kaydı [G-005 deney planıdır](hafta-06/g-005-deney-plani.md). [Deney kayıtları](deneyler.md) uygulama ve koşu kanıtlarını izler.
+
+## Uygulama durumu — G-008
+
+[PR #8](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/8) ile `mapf/core/grid.py` ve `mapf/core/scenario.py` ana dala alındı. JSON'daki diziler içeride değiştirilemez tuple olarak tutulur. G-003'te önerilen `blocked` dizisi yerine engel sorgusu doğrudan `rows[y][x]` üzerinden `is_free` ile yapılır; NumPy bağımlılığı yoktur. Bu iç temsil, kabul edilen harita/koordinat sözleşmesini korur. `load_scenario` yapı hatalarını `ScenarioFormatError` ile, `check_scenario` V1–V3 ve kimlik ihlallerini hata listesiyle bildirir. Geçerli girdi çok ajanlı çözüm garantisi değildir. Doğrulanmış test komutları README'dedir.
+
+## Uygulama durumu — G-009
+
+[PR #9](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/9) ile `mapf/validate.py` ana dala alındı. Doğrulayıcı çekirdek veri tiplerini kullanır, hareketleri ve çatışmaları denetler ve geçerli planın maliyetini rotadan hesaplar. Plan JSON'u ile doğrudan doğrulama çağrısının hata davranışı ve rapor alanları [G-003'te](hafta-06/g-003-veri-sozlesmeleri.md#bağımsız-doğrulayıcı) tanımlanır.
+
+## Uygulama durumu — G-010
+
+[PR #10](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/10) dört senaryo dosyasını ve `tests/oracle.py` referans çözücüsünü ana dala aldı. Referans çözücü küçük senaryolarda bütün ajanların ortak durumlarını Dijkstra ile tarar ve bağımsız doğrulayıcıyla karşılaştırılır. Hedefte başlayan ajan `t=0`'da kalıcı varış yapabilir veya daha sonra ayrılabilir. Arama uzayının tükenmesi çözümsüzlüğü kanıtlar. Durum sınırının aşılması arama hatası olarak bildirilir.
+
+## Uygulama durumu — G-011
+
+[PR #11](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/11) kısıt ve rezervasyon tablolarını, Manhattan ve BFS sezgisellerini ve tek ajanlı uzay-zaman A*'ı ana dala aldı. R8 sınırı ve R13 varsayılan ufku [yukarıdaki kurallarla](#kısıtların-zamanı-ve-arama-ufku) uyumludur. Arama girişleri, süre ve sayaç davranışı [G-003](hafta-06/g-003-veri-sozlesmeleri.md#uzay-zaman-a) içinde tanımlanır.
