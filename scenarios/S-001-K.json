@@ -1,0 +1,27 @@
+{
+  "id": "S-001-K",
+  "grid": {
+    "width": 5,
+    "height": 5,
+    "rows": [
+      ".....",
+      ".#.#.",
+      ".....",
+      ".#.#.",
+      "....."
+    ]
+  },
+  "agents": [
+    {"id": 0, "name": "A", "start": [0, 2], "goal": [3, 2]},
+    {"id": 1, "name": "B", "start": [3, 2], "goal": [0, 2]}
+  ],
+  "generator": null,
+  "description": "S-001'in kenar çatışması varyantı (G-002 Bölüm 2). Doğrudan rotalar t=1->2'de (1,2)<->(2,2) yer değiştirir; B (2,1)'e çekilip A'ya yol verir.",
+  "expected": {
+    "optimal_soc": 8,
+    "reference_plan": {
+      "0": [[0, 2], [1, 2], [2, 2], [3, 2]],
+      "1": [[3, 2], [2, 2], [2, 1], [2, 2], [1, 2], [0, 2]]
+    }
+  }
+}

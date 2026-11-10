@@ -1,0 +1,17 @@
+{
+  "id": "S-002-koridor",
+  "grid": {
+    "width": 3,
+    "height": 1,
+    "rows": [
+      "..."
+    ]
+  },
+  "agents": [
+    {"id": 0, "name": "A", "start": [0, 0], "goal": [2, 0]},
+    {"id": 1, "name": "B", "start": [2, 0], "goal": [0, 0]}
+  ],
+  "generator": null,
+  "known_unsolvable": true,
+  "description": "Tek şeritli kapalı koridor (G-002 Bölüm 6). V1-V3 sağlanır ama ajanlar birbirinin yanından geçemez; çözümsüzlük ortak durum uzayının tamamı taranarak kanıtlandı."
+}

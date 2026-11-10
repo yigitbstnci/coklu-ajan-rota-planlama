@@ -15,5 +15,13 @@
     {"id": 0, "name": "A", "start": [0, 2], "goal": [4, 2]},
     {"id": 1, "name": "B", "start": [2, 0], "goal": [2, 4]}
   ],
-  "generator": null
+  "generator": null,
+  "description": "Ortak örnek (docs/hafta-06/ortak-senaryo.md). Doğrudan rotalar t=2'de (2,2)'de düğüm çatışması verir; bir ajan 1 adım bekler.",
+  "expected": {
+    "optimal_soc": 9,
+    "reference_plan": {
+      "0": [[0, 2], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2]],
+      "1": [[2, 0], [2, 1], [2, 2], [2, 3], [2, 4]]
+    }
+  }
 }
