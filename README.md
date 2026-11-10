@@ -15,7 +15,7 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 ## Mevcut durum
 
 - 6. haftanın dört belge teslimi ve [ortak tasarım](docs/tasarim.md) ana dalda. [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) Yiğit’in talebiyle kapatıldı. [6. hafta kapanış notları](docs/hafta-06/README.md#kapanış-notları) ekip teyidi ve anlatım durumunu kaydeder.
-- 7. haftanın [iki entegrasyon aşaması](docs/is-takibi.md#model-kararları-ve-kod-entegrasyonu) ana dalda. Tek ajan için doğrudan uzay-zaman A*, çok ajan için öncelikli planlama (PP) kullanılabilir. Her iki yolda da rota bağımsız doğrulamadan geçer.
+- 7. hafta teknik teslimler, manuel demo ve ekip içi anlatımla [tamamlandı](docs/is-takibi.md#7-hafta-kapanışı). Tek ajan için doğrudan uzay-zaman A*, çok ajan için öncelikli planlama (PP) kullanılabilir. Her iki yolda da rota bağımsız doğrulamadan geçer.
 
 ## Dört kişilik çalışma düzeni
 
