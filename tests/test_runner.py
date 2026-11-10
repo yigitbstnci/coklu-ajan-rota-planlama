@@ -52,7 +52,7 @@ def test_pp_modulu_yuklenmez():
 
 
 def test_varsayilan_koordinator_tek_ajan():
-    assert set(PLANNERS) == {"tek"}
+    assert set(PLANNERS) == {"tek", "pp"}
     assert run_scenario(tek("S-001")).planner == "tek"
 
 
