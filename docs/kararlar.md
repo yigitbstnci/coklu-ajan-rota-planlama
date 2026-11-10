@@ -87,6 +87,15 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 - Karar ve gerekçe: Ekip üyeleri işleri ihtiyaca göre farklı alanlardan üstlenir. İş alanları görevleri gruplar. Üstlenilen iş görev kaydı veya PR üzerinden izlenir.
 - Etki: K-003’ün ana sorumluluk alanlarını kişilere bağlayan kısmının yerine geçer. G-004 ve #14 için dört kişinin adını, GitHub hesabını ve sabit rolünü listeleme şartı kaldırıldı. K-002 inceleme düzeni uygulanır.
 
+## K-011 — 7. haftada önce tek ajanlı bütün
+
+- Tarih ve durum: 2026-11-10. Kullanıcı kabul etti; görev planı güncellendi, kod ayrıştırması bekliyor.
+- Bağlam: Mevcut PR taban zinciri, haftalık geliştirme sırası gibi sunulmuştu. G-013 tek ajan seçilse bile PP'ye bağlı olduğundan ilk çalışan bütün G-012'nin bitmesini bekliyordu.
+- Karar: A aşamasında veri okuma, bağımsız doğrulama, senaryolar ve ortak A* ile PP'den bağımsız tek ajan teslimi (#32); B aşamasında PP (#19) ve çok ajan entegrasyonu (#20). Mevcut PR'lar ve katkılar korunur. #13'ün tek ajan kısmı ayrı PR'a çıkarılır; çok ajan kısmı mevcut PR'da devam eder.
+- Gerekçe: İlk bütünün risklerini erken görmek ve dört iş paketinde paralel ilerlemek. PP tamamlanması 9. hafta, 8. hafta vize olarak kalır.
+- Etki: G-008–G-013; görev panosundaki eski tek sıra yerine iki aşama geçer. Geliştirme bağımlılığı ile mevcut Git dalı bağımlılığı ayrı izlenir. K-010 esnek görev paylaşımı korunur; kişi ataması yapılmadı.
+- Doğrulama: PR #13 `cfc575d` sürümünde runner'ın PLANNERS, komut arayüzünün PP PRIORITIES bağımlılığı kaynak koddan görüldü. Uygulama değişikliği veya test koşusu yapılmadı.
+
 ## Yeni karar şablonu
 
 - Kimlik ve başlık: K-...
