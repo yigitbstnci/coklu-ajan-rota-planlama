@@ -14,13 +14,15 @@ Proje: Çoklu Ajan Rota Planlama. Hedef: 6–12. haftaları kapsayan takvimin so
 
 | Hafta | Ana çalışma | Hafta sonunda hedeflenen çıktı |
 | --- | --- | --- |
-| 6 | Problem kurallarını, kapsamı ve başarı ölçütlerini netleştirme; temel algoritmaları inceleme; dört kişilik görev dağılımı ve ortak veri biçimlerini belirleme. | Ortak proje tanımı, iş bölümü ve teknik tasarım. |
-| 7 | Izgara harita, ajan modeli, uzay-zaman A* ve temel çatışma kontrollerini geliştirme; rezervasyon tablosu ve öncelikli planlamanın ilk sürümüne başlama. | Çalışan temel yol bulucu ve temel yöntemin ilk taslağı. |
+| 6 | Ortak karar oturumu ve S-001 üzerinden problem, veri, algoritma ve deney taslaklarını paralel hazırlama; hafta sonunda uyum kontrolü ve ekip içi anlatım. | Ortak proje tanımı, iş bölümü ve teknik tasarım. |
+| 7 | S-001’in tek ajanlı sürümünde senaryo okuma → A* → bağımsız doğrulama → sonuç gösterimi akışını birleştirme; ardından rezervasyon ve öncelikli planlamaya başlama. | Tek komutla çalıştırılabilen, rotası doğrulanan ilk bütün ve temel yöntemin ilk taslağı. |
 | 8 | Vize haftası — proje görevi planlanmaz. | Sınavlara ayrılmış hafta. |
 | 9 | Öncelikli planlamayı tamamlama; bekleme, kavşak ve dar geçit testlerini yapma. Ortak A* üzerinden CBS geliştirmesine paralel başlama. | Test edilmiş temel yöntem ve CBS'nin ilk sürümü. |
 | 10 | CBS'yi tamamlayıp çatışma çözümünü test etme; iki yöntemi ortak deney düzenine bağlama. Harita çeşitlerini tamamlayıp pilot deneylerle hataları giderme. | Aynı senaryolarda çalışan iki yöntem ve doğrulanmış karşılaştırma altyapısı. |
 | 11 | Farklı ajan sayıları ve engel oranlarıyla deneyleri yürütme; süre, başarı, düğüm sayısı ve yol maliyetini analiz etme. | Sonuç tabloları/grafikleri, başarısızlık analizi ve rapor taslağı. |
 | 12 | Son hataları giderme; rapor ve sunumu tamamlama; demo, yedek demo kaydı ve ekip sunum provası hazırlama. | 13. hafta için hazır sunum, rapor ve gösterilebilir proje. |
+
+PR’lar tek çıktıya odaklanan küçük parçalarla hazırlanır. Kullanıcı hafta ortasında ve sonunda komutla inceleme başlatabilir. Ekip üyeleri aktif haftaların sonunda katkılarını birbirine kısa örneklerle anlatır.
 
 Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) ortak sözleşmeler netleştikten sonra paralel ilerleyebilir. Ortam ve deney sorumluları 9. haftada harita çeşitleri ile deney düzenini hazırlayarak 10. haftanın entegrasyon yükünü paylaşır. Aktif proje haftalarının sonunda kısa bir ekip kontrolüyle işler birleştirilir ve kayıtlar güncellenir; 8. haftada toplantı veya proje teslimi beklenmez. Ek algoritmik iyileştirmeler yalnızca temel karşılaştırma tamamlanırsa ele alınır; 12. hafta teslim hazırlığına ayrılır.
 
@@ -29,12 +31,12 @@ Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) orta
 | Kimlik | İş ve kapsam | Sorumlu | Gözden geçiren | Durum | Bağımlılık |
 | --- | --- | --- | --- | --- | --- |
 | G-001 | Dokümantasyon düzeni ve agent kuralları | İnsan ataması yok; uygulayan Codex | Atanmadı | Tamamlandı | Kullanıcının talebi |
-| G-002 | Problem kuralları ve amaç fonksiyonu | Kişi 1 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Başlangıç bağımlılığı yok |
-| G-003 | Ortak veri ve bileşen sözleşmeleri | Kişi 2 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Taslak bağımsız; nihai uyum G-002/G-007 |
+| G-002 | Problem kuralları ve amaç fonksiyonu | Kişi 1 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Ortak başlangıç oturumu |
+| G-003 | Ortak veri ve bileşen sözleşmeleri | Kişi 2 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Ortak oturum sonrası paralel; nihai uyum G-002/G-007 |
 | G-004 | Dört kişilik iş dağılımı ve inceleme düzeni | Atanmadı | Atanmadı | Bekliyor | Üyelerin bilgileri |
-| G-005 | Deney protokolü ve metrik tanımları | Kişi 4 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Taslak bağımsız; nihai uyum G-002/G-003/G-007 |
+| G-005 | Deney protokolü ve metrik tanımları | Kişi 4 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Ortak oturum sonrası paralel; nihai uyum G-002/G-003/G-007 |
 | G-006 | Özel GitHub deposu ve PR çalışma düzenini kurma | İnsan ataması yok; uygulayan Codex | Atanmadı | Tamamlandı | K-002 |
-| G-007 | A*, Prioritized Planning ve CBS araştırması | Kişi 3 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Başlangıç bağımlılığı yok |
+| G-007 | A*, Prioritized Planning ve CBS araştırması | Kişi 3 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Ortak başlangıç oturumu |
 
 6. hafta için kapsam, teslim yolları, ayrıntılı ölçütler ve GitHub issue bağlantıları [haftalık görev belgesinde](hafta-06/README.md) tutulur. Bu panodaki özetlerle birlikte uygulanır. Bir issue'nun açılması işin başladığı veya tamamlandığı anlamına gelmez.
 

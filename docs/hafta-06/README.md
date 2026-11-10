@@ -13,19 +13,23 @@ Durum: Görevler planlandı; uygulama ve araştırma çalışmaları henüz baş
 
 Görev kayıtları açık ve gerçek GitHub hesaplarına atanmamıştır. İsimler belirlendiğinde bu rol etiketleri kişilerle eşleştirilecek.
 
+## Ortak başlangıç
+
+Dört kişi önce [ortak başlangıç oturumunu ve S-001 örneğini](ortak-senaryo.md) ele alır. Toplantının ardından taslaklar paralel hazırlanır. Koordinat, maliyet veya hedef davranışı değişirse diğer teslimlere etkisi görüşülür.
+
 ## Çalışma düzeni
 
 - Ortak başlangıç kaynakları: `proje.docx`, `docs/tasarim.md`, `docs/deneyler.md` ve bu görevler. Kaynaktaki teknik iddiaları doğrulanmış kabul etmeyin.
-- Dört iş aynı anda taslak olarak başlayabilir. Bilinmeyen noktalarda gerekçeli öneri yazın; başka görevin bitmesini beklemek yerine varsayımı ve etkilenen görevi belirtin.
+- Ortak başlangıç oturumundan sonra dört iş aynı anda taslak olarak başlayabilir. Bilinmeyen noktalarda gerekçeli öneri yazın; başka görevin bitmesini beklemek yerine varsayımı ve etkilenen görevi belirtin.
 - Haftanın ortasında hedef davranışı, maliyet, koordinatlar ve sonuç durumlarını karşılaştırın. Haftanın sonunda dört teslimi birlikte tutarlı hâle getirin; temel model kararlarını ekipçe netleştirin.
-- Her kişi aşağıda kendisine ayrılan **tek teslim belgesini** kendi görev dalında oluşturup PR açsın. Planlanan dosyalar henüz oluşturulmuş teslimler değildir. Ortak tasarım, görev panosu ve karar kaydı bu PR'ların inceleme/entegrasyon aşamasında Codex tarafından güncellenecek; bu hafta dört kişi aynı ortak dosyalarda çalışmayacak.
-- PR'da görev/issue bağlantısı, karşılanan ölçütler, kaynaklar, varsayımlar ve açık sorular bulunsun. Kullanıcı komutuyla Codex incelemesi yapılacak. Görevin nihai tamamlanması, ortak sözleşmelerle uyum ve kabul edilen sonuçların asıl belgelere işlenmesini de içerir.
+- Her kişi aşağıda kendisine ayrılan **tek teslim belgesini** kendi görev dalında oluşturup PR açsın. Planlanan dosyalar henüz oluşturulmuş teslimler değildir. Ortak tasarım, görev panosu ve karar kaydı bu PR'ların inceleme/entegrasyon aşamasında Agents tarafından güncellenecek; bu hafta dört kişi aynı ortak dosyalarda çalışmayacak.
+- PR'da görev/issue bağlantısı, karşılanan ölçütler, kaynaklar, varsayımlar ve açık sorular bulunsun. Kullanıcı komutuyla Agents incelemesi yapılacak. Görevin nihai tamamlanması, ortak sözleşmelerle uyum ve kabul edilen sonuçların asıl belgelere işlenmesini de içerir.
 
 ## G-002 — Kişi 1: Problem Kuralları ve Amaç
 
-**Teslim:** `docs/hafta-06/g-002-problem-kurallari.md` (önerilen uzunluk 1–2 sayfa). Dal: `g-002-problem-kurallari`. İnsan sorumlu: Atanmadı. Başlangıç bağımlılığı: Yok.
+**Teslim:** `docs/hafta-06/g-002-problem-kurallari.md` (önerilen uzunluk 1–2 sayfa). Dal: `g-002-problem-kurallari`. İnsan sorumlu: Atanmadı. Başlangıç bağımlılığı: Ortak başlangıç oturumu.
 
-Yapılacaklar: Robotların hareket/bekleme kurallarını, düğüm ve kenar çatışmalarını, hedefe varınca davranışını, geçerli başlangıç/hedef koşullarını ve optimize edilecek amacı tanımla. Hedefte kalma/kaybolma/yol verme seçeneklerini ve toplam maliyet/son bitiş zamanı ayrımını karşılaştır; önerini gerekçelendir.
+Yapılacaklar: Robotların hareket/bekleme kurallarını, düğüm ve kenar çatışmalarını, hedefe varınca davranışını, geçerli başlangıç/hedef koşullarını ve optimize edilecek amacı tanımla. S-001 üzerinde kuralların etkisini göster. Hedefte kalma/kaybolma/yol verme seçeneklerini ve toplam maliyet/son bitiş zamanı ayrımını karşılaştır; önerini gerekçelendir.
 
 Teslim ölçütleri:
 
@@ -39,9 +43,9 @@ Kapsam dışı: Kod yazmak veya diğer ekip üyeleri adına model kararı kesinl
 
 ## G-003 — Kişi 2: Harita, Veri ve Arayüz Tasarımı
 
-**Teslim:** `docs/hafta-06/g-003-veri-sozlesmeleri.md` (önerilen uzunluk 1–2 sayfa ve örnekler). Dal: `g-003-veri-sozlesmeleri`. İnsan sorumlu: Atanmadı. Başlangıç bağımlılığı: Yok; son hâli G-002 ve G-007 ile uyumlu olmalı.
+**Teslim:** `docs/hafta-06/g-003-veri-sozlesmeleri.md` (önerilen uzunluk 1–2 sayfa ve örnekler). Dal: `g-003-veri-sozlesmeleri`. İnsan sorumlu: Atanmadı. Başlangıç bağımlılığı: Ortak başlangıç oturumu; son hâli G-002 ve G-007 ile uyumlu olmalı.
 
-Yapılacaklar: Harita, engel, ajan, başlangıç/hedef, zamanlı rota, kısıt ve planlayıcı sonucunun ortak veri biçimini öner. Basit bir 5×5 harita ve iki ajanla örnek girdi/çıktı göster. A*, koordinatörler ve bağımsız doğrulayıcı arasındaki bilgi akışını açıkla.
+Yapılacaklar: Harita, engel, ajan, başlangıç/hedef, zamanlı rota, kısıt ve planlayıcı sonucunun ortak veri biçimini öner. S-001 haritasını ve iki ajanını kullanarak örnek girdi/çıktı göster. A*, koordinatörler ve bağımsız doğrulayıcı arasındaki bilgi akışını açıkla.
 
 Teslim ölçütleri:
 
@@ -55,9 +59,9 @@ Kapsam dışı: Harita üreticisini veya algoritmaları uygulamak. Model kararı
 
 ## G-007 — Kişi 3: Algoritma Araştırması ve Karşılaştırma
 
-**Teslim:** `docs/hafta-06/g-007-algoritmalar.md` (önerilen uzunluk 2–3 sayfa). Dal: `g-007-algoritmalar`. İnsan sorumlu: Atanmadı. Başlangıç bağımlılığı: Yok.
+**Teslim:** `docs/hafta-06/g-007-algoritmalar.md` (önerilen uzunluk 2–3 sayfa). Dal: `g-007-algoritmalar`. İnsan sorumlu: Atanmadı. Başlangıç bağımlılığı: Ortak başlangıç oturumu.
 
-Yapılacaklar: Uzay-zaman A*, Prioritized Planning ve CBS'nin nasıl çalıştığını araştır. Ortak A* altyapısının iki yöntemde nasıl kullanılacağını, rezervasyon ve kısıt farkını anlat. Bir küçük çatışma örneğinde iki yöntemin karar akışını göster.
+Yapılacaklar: Uzay-zaman A*, Prioritized Planning ve CBS'nin nasıl çalıştığını araştır. Ortak A* altyapısının iki yöntemde nasıl kullanılacağını, rezervasyon ve kısıt farkını anlat. S-001 çatışmasında iki yöntemin karar akışını göster.
 
 Teslim ölçütleri:
 
@@ -72,9 +76,9 @@ Kapsam dışı: Algoritma kodu veya gelişmiş CBS iyileştirmeleri geliştirmek
 
 ## G-005 — Kişi 4: Deney ve Başarı Ölçütleri
 
-**Teslim:** `docs/hafta-06/g-005-deney-plani.md` (önerilen uzunluk 1–2 sayfa ve tablolar). Dal: `g-005-deney-plani`. İnsan sorumlu: Atanmadı. Başlangıç bağımlılığı: Yok; son hâli G-002, G-003 ve G-007 ile uyumlu olmalı.
+**Teslim:** `docs/hafta-06/g-005-deney-plani.md` (önerilen uzunluk 1–2 sayfa ve tablolar). Dal: `g-005-deney-plani`. İnsan sorumlu: Atanmadı. Başlangıç bağımlılığı: Ortak başlangıç oturumu; son hâli G-002, G-003 ve G-007 ile uyumlu olmalı.
 
-Yapılacaklar: İki yöntemi adil karşılaştıracak deney tablosunu, başarı ölçütlerini ve sonuç saklama biçimini öner. Başlangıç belgesindeki 32×32, engel oranı, ajan sayısı ve 30 saniye önerilerini değerlendir; küçük pilot ile asıl deney kümesini ayır.
+Yapılacaklar: İki yöntemi adil karşılaştıracak deney tablosunu, başarı ölçütlerini ve sonuç saklama biçimini öner. Başlangıç belgesindeki 32×32, engel oranı, ajan sayısı ve 30 saniye önerilerini değerlendir; küçük pilot ile asıl deney kümesini ayır. S-001 için ekipçe üretilen geçerli rotanın maliyetini elle hesaplayıp diğer teslimlerle karşılaştır.
 
 Teslim ölçütleri:
 
@@ -86,6 +90,18 @@ Teslim ölçütleri:
 
 Kapsam dışı: Deneyleri çalıştırmak veya ölçülmemiş performans sonucu üretmek.
 
+## Küçük teslimler ve ekip içi anlatım
+
+Her PR tek bir gözden geçirilebilir çıktıya odaklansın. İlk taslak hazır olduğunda taslak PR açılabilir. İnceleme talebinde PR incelemeye hazır hâle getirilir. Kullanıcı hafta ortasında ve sonunda “PR’ları kontrol et” komutunu verebilir. Başka işleri engelleyen model ve arayüz değişiklikleri önce ele alınır.
+
+Aktif haftaların sonunda herkes kendi katkısını yaklaşık beş dakikada S-001 üzerinden anlatsın. Başka bir üye örneği takip edip bir soruyla veya tekrar hesaplamayla anladığını göstersin. Açık kalan uyumsuzluk PR’a yazılsın.
+
 ## Hafta sonu ortak çıkış ölçütü
 
-Dört teslim incelenmiş, temel model kararları netleşmiş, veri/algoritma/ölçüm tanımları birbiriyle uyumlu ve kabul edilen sonuçlar `docs/tasarim.md`, `docs/kararlar.md`, `docs/deneyler.md` belgelerine aktarılmış olmalı. G-004 kapsamında gerçek isimler ve GitHub hesapları ayrıca netleştirilmeli. Bu koşullar sağlanmadan 6. hafta tamamlandı sayılmaz.
+6. haftanın tamamlanması için aşağıdaki çıktılar birlikte kontrol edilir.
+
+- Ortak karar oturumunun sonuçları kaydedilmiş ve temel model tercihleri netleşmiş olmalı.
+- Dört teslim S-001 için aynı kuralları ve tutarlı rota/maliyet hesabını kullanmalı.
+- Ekip içi anlatım ve dört teslimin incelemesi tamamlanmış olmalı.
+- Kabul edilen sonuçlar `docs/tasarim.md`, `docs/kararlar.md` ve `docs/deneyler.md` belgelerine aktarılmalı.
+- G-004 kapsamında gerçek kişiler ve GitHub hesaplarıyla görev atamaları netleşmeli.

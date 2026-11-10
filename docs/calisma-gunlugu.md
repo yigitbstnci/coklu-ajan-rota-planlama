@@ -51,6 +51,10 @@ Bu belge anlamlı proje değişikliklerinin geçmişini tutar. Güncel iş durum
 - Doğrulama: Issue oluşturma yanıtlarında dört ayrı numara ve açık durum doğrulandı. Yerel belge bağlantıları ve değişiklik biçimi kontrol edildi; plan PR olarak yayımlanmak üzere hazırlandı. Kullanıcı PR kontrolü istemediği için inceleme veya birleştirme yapılmadı.
 - Sonraki adım: Kişi 1–4 rollerini gerçek üyelerle eşleştirmek ve plan PR'ını komutla incelemek.
 
+## 2026-11-10 — Ortak örnekle haftalık çalışma düzeni
+
+Kullanıcının kabul ettiği öneriler K-004 olarak kaydedildi. 6. haftaya ortak karar oturumu ve dört teslimin kullanacağı S-001 eklendi. 7. haftanın çıktısı tek ajan için senaryo okuma, A*, bağımsız doğrulama ve sonuç gösterimini birleştiren ilk çalışan bütün olarak somutlaştırıldı. Küçük PR’lar, komutla inceleme ve ekip içi kısa anlatım plana işlendi. S-001 başlangıç modeli öneridir ve oturum yapılmış olarak kaydedilmedi. Değişiklikler GitHub görevleri #1–#4 ve plan PR’ı #5 kapsamında yönetilir. Yerel belge bağlantıları ve S-001 aday rotalarının engel/çatışma örneği doğrulandı.
+
 ## Kayıt şablonu
 
 - Tarih ve kısa başlık:
