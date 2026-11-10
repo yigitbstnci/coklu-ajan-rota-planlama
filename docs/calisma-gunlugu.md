@@ -149,3 +149,11 @@ Yiğit’in talebiyle GitHub’da main dalını güncelleme yetkisi PR üzerinde
 - Değişiklik: Görev panosu A/tek ajan ve B/çok ajan aşamalarına ayrıldı. #32, G-013'ün PP bağımsız tek ajan alt görevi olarak açıldı; #15–#20 kayıtları yeni aşamalarla hizalandı. Dört paralel iş paketi tanımlandı, kişi atanmadı.
 - Kanıt: PR #13 cfc575d sürümünde runner/komut arayüzünün PP bağımlılığı okundu; yalnızca --agents 0 seçmenin bu bağımlılığı kaldırmadığı görüldü. Mevcut kod PR'ları değiştirilmedi; kod testi çalıştırılmadı. Belge farkı ve yerel bağlantılar kontrol edildi.
 - Sonraki adım: #8–#11 kodlarını görev ölçütleriyle incelemek; #32 kapsamında ayrı tek ajan teslimini hazırlamak. PR tabanları her entegrasyonda tekrar doğrulanacak.
+
+## 2026-11-10 — G-015 ilk terminal demosu
+
+Yiğit’in isteğiyle [#36](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/36) manuel test görevi açıldı. Talimat, PR #13’ün `cfc575d` sürümünü ayrı bir çalışma klasöründe açarak S-001’i tek ve iki ajanla kare kare gösterir. Codex macOS/Python 3.13.2 ile komutları doğruladı. Tek ajanda SoC 4 ve makespan 4, iki ajanda SoC 9 ve makespan 5 görüldü. Kullanıcı koşusunun kaydı bekliyor. Ana dal için PP’den bağımsız tek ajan kabulü #32’de ayrı izleniyor.
+
+## 2026-11-11 — G-015 manuel kabul sonucu
+
+Berkay, Windows PowerShell ve Python 3.14.6 ile PR #13'ün `cfc575d` prototipinde S-001'i terminalde sınadı. Tek ajan beş karede SoC 4 ve makespan 4 verdi. İki ajan altı karede SoC 9 ve makespan 5 verdi; B'nin beklemesi t=2 ve t=3 karelerinde görüldü. [Manuel kabul çıktısı](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/36#issuecomment-6777317956) kaydedildi.
