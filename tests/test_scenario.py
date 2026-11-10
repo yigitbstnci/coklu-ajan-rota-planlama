@@ -72,6 +72,46 @@ def test_bozuk_yapi_reddedilir(bozuk):
         Scenario.from_dict(data)
 
 
+S003_DATA = {
+    "id": "S-003-cep",
+    "grid": {"width": 5, "height": 2, "rows": [".....", "##.##"]},
+    "agents": [
+        {"id": 0, "name": "A", "start": [0, 0], "goal": [4, 0]},
+        {"id": 1, "name": "B", "start": [4, 0], "goal": [0, 0]},
+    ],
+    "generator": None,
+}
+
+
+@pytest.mark.parametrize("value", ["false", "true", "False", "", 0, 1, None, [], {}])
+def test_known_unsolvable_yalnizca_json_boolean(value):
+    # Regresyon (PR #8 incelemesi): S-003'te metin olarak yazılan "false",
+    # bool("false") == True yüzünden çözülebilir senaryoyu COZUMSUZ gösteriyordu.
+    data = dict(S003_DATA, known_unsolvable=value)
+    with pytest.raises(ScenarioFormatError, match="known_unsolvable"):
+        Scenario.from_dict(data)
+
+
+def test_s003_metin_false_artik_cozumsuz_sayilmaz(tmp_path):
+    p = tmp_path / "S-003-cep.json"
+    p.write_text(json.dumps(dict(S003_DATA, known_unsolvable="false")), encoding="utf-8")
+    with pytest.raises(ScenarioFormatError):
+        load_scenario(p)
+
+
+@pytest.mark.parametrize("value, expected", [(True, True), (False, False)])
+def test_known_unsolvable_boolean_degerleri(value, expected):
+    scen = Scenario.from_dict(dict(S003_DATA, known_unsolvable=value))
+    assert scen.known_unsolvable is expected
+    assert check_scenario(scen) == []
+
+
+def test_known_unsolvable_yoksa_false():
+    scen = Scenario.from_dict(S003_DATA)
+    assert scen.known_unsolvable is False
+    assert "known_unsolvable" not in scen.to_dict()
+
+
 def test_gecersiz_json_dosyasi(tmp_path):
     p = tmp_path / "bozuk.json"
     p.write_text("{ bu json değil", encoding="utf-8")

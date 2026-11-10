@@ -67,13 +67,19 @@ class Scenario:
             raise ScenarioFormatError(f"Alan türü hatalı: {exc}") from exc
         if not isinstance(scenario_id, str):
             raise ScenarioFormatError("id metin olmalı")
+        known_unsolvable = data.get("known_unsolvable", False)
+        if not isinstance(known_unsolvable, bool):
+            # bool("false") == True olduğu için dönüştürme yapılmaz; yalnızca JSON true/false kabul edilir.
+            raise ScenarioFormatError(
+                f"known_unsolvable JSON boolean (true veya false) olmalı, bulunan: {known_unsolvable!r}"
+            )
         known = {"id", "grid", "agents", "generator", "known_unsolvable"}
         return cls(
             id=scenario_id,
             grid=grid,
             agents=agents,
             generator=data.get("generator"),
-            known_unsolvable=bool(data.get("known_unsolvable", False)),
+            known_unsolvable=known_unsolvable,
             extra={k: v for k, v in data.items() if k not in known},
         )
 
