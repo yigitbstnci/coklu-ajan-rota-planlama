@@ -8,7 +8,7 @@ Ekip işleri farklı alanlardan görev bazında üstlenir (K-010). İş alanlar�
 
 ## Genel yol haritası — 6–12. haftalar
 
-**Güncel aşama: 7. hafta.** 6. haftanın teslimleri ve ekip teyidi tamamlandı (#14, #30). Tek ajanlı bütün ve çok ajanlı PP prototipi ana dala alındı.
+**7. hafta tamamlandı.** Teknik teslimler, manuel demo ve ekip içi anlatım [kapanış kaydında](#7-hafta-kapanışı) doğrulandı. Planın 8. haftası vizeye ayrılmıştır; sonraki proje çalışması 9. haftadır.
 
 Proje: Çoklu Ajan Rota Planlama. Hedef: 6–12. haftaları kapsayan takvimin sonunda, 13. haftaya sunuma hazır girmek. Kullanıcının isteğiyle 8. hafta vizeye ayrılmıştır; altı aktif proje haftası vardır. Aşağıdaki takvim önerilen yol haritasıdır; tamamlanmış işleri göstermez.
 
@@ -149,6 +149,12 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 - **G-013 tek ajan alt görevi (#32) tamamlandı.** Berkay’ın [PR #41’i](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/41) `fefe882` ile birleşti. 477 test geçti. S-001 A ajanı PP modülü yüklenmeden doğrulandı (SoC 4, makespan 4). Başlangıçta hedefte kalma, geçersiz girdi ve zaman aşımı sınandı.
 - **G-012 öncelikli planlama (#19) tamamlandı.** Berkay’ın [PR #12’si](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/12) `5f77d18` ile birleşti. 503 test geçti. S-001 doğrulandı; çözülebilir S-003-cep için PP sonucu `COZUM_BULUNAMADI`. G-005 seçenekleri ve K-009 sayaçları [tasarımda](tasarim.md#uygulama-durumu--g-012-ve-g-013) kayıtlı.
 - **G-013 çok ajanlı çalıştırma (#20) tamamlandı.** Berkay’ın [PR #13’ü](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/13) `ccf7d73` ile birleşti. 515 test geçti. S-001 tek ve iki ajan komutları çalıştı. S-002’nin zaman aşımı ve çözüm bulunamadı durumları korunurken kanıt etiketi ayrı raporlandı.
+
+### 7. hafta kapanışı
+
+- Durum tamamlandı. Yiğit, 11 Kasım 2026’da 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi ve haftanın kapatılmasını istedi.
+- Teknik teslim ve doğrulama kanıtları [bütünleştirme kaydında](#7-hafta--bütünleştirme-kanıtı), manuel demo kabulü [G-015 / #36](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/36) altında tutulur.
+- 9. haftada PP'nin kapsamlı testleri ve CBS geliştirmesiyle devam edilecek.
 
 ## Yeni iş kaydı
 

@@ -164,3 +164,7 @@ Berkay, Windows PowerShell ve Python 3.14.6 ile PR #13'ün `cfc575d` prototipind
 - Yapılan: Tek ajan çıktısında boş ajan adı kimlikle gösterildi. PP kaydı tek ajan çağrısında yüklenmeyecek biçimde eklendi. Çok ajanlı CLI, ortak çalıştırıcıyı kullanıyor ve `--planner pp` ile seçiliyor. Geçici `COZUMSUZ` koşu adı kaldırıldı.
 - Doğrulama: macOS, Python 3.13.2 ve pytest 9.2.0. #41 için 477, #12 için 503, #13 için 515 test geçti. S-001 tek ajan SoC 4 / makespan 4, iki ajan SoC 9 / makespan 5. S-002 zaman aşımı ve çözüm bulunamadı durumları ayrı kanıt etiketiyle raporlandı. S-003 PP sonucunda senaryo kanıtı üretilmedi.
 - Kayıt: [7. hafta bütünleştirme kanıtı](is-takibi.md#7-hafta--bütünleştirme-kanıtı). Birleştirme PR üzerinden K-012 kuralıyla yapıldı.
+
+## 2026-11-11 — 7. haftanın kapanışı
+
+Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi ve haftanın tamamen kapatılmasını istedi. Codex, bu kullanıcı teyidini görev panosuna işledi ve README durumunu güncelledi. Teknik teslimler, 515 testin geçtiği entegrasyon kaydı ve manuel demo kanıtı [kapanış kaydından](is-takibi.md#7-hafta-kapanışı) erişilebilir. Planın 8. haftası vizeye ayrılmıştır; 9. haftada PP'nin kapsamlı testleri ve CBS geliştirmesiyle devam edilecek.
