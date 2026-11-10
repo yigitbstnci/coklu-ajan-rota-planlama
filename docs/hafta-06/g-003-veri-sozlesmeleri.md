@@ -124,11 +124,14 @@ PlannerResult = {
 ```text
 validate(scenario, plan) -> ValidationReport
 ValidationReport = { valid: bool, violations: list[Violation], soc: int | None, makespan: int | None }
-Violation.kind ∈ { EKSIK_AJAN, YANLIS_BASLANGIC, YANLIS_HEDEF, SINIR_DISI, ENGEL,
+Violation.kind ∈ { EKSIK_AJAN, BILINMEYEN_AJAN, GECERSIZ_PLAN_BICIMI,
+                   YANLIS_BASLANGIC, YANLIS_HEDEF, SINIR_DISI, ENGEL,
                    GECERSIZ_HAREKET, DUGUM_CATISMASI, KENAR_CATISMASI }
 ```
 
 - Doğrulayıcı planlayıcı kodunu **içe aktarmaz**; yalnızca senaryo ve plan verisini okur. Böylece A*'daki bir hata doğrulayıcıya bulaşamaz.
+- Tek ajanlı ihlallerde kimlik `agent` alanında verilir. Senaryoda olmayan tamsayı kimlik `BILINMEYEN_AJAN` olarak raporlanır. Plan eşlemesi, ajan kimliği, rota veya hücre biçimi geçersizse `GECERSIZ_PLAN_BICIMI` döner. Kimliği güvenle belirlenebilen biçim hatalarında `agent`, hatalı hücre için ayrıca zaman indeksi `t` bulunur.
+- Plan JSON'unda üst düzey öğe nesnedir. Ajan anahtarı tamsayının ondalık metin gösterimidir (örn. `"0"`). Tekrarlanan anahtarlar ve `"00"` gibi alternatif gösterimler reddedilir. Rota bir dizidir ve her hücre tam iki tamsayı içerir. Boolean, ondalıklı sayı veya metin koordinatları dönüştürülmeden reddedilir. Okuyucu biçim hatasında `ValueError` verir.
 - Maliyeti R9'a göre kendisi hesaplar: `C_i` = ajanın hedefe son vardığı ve bir daha ayrılmadığı `t`. `soc` ve `makespan` yalnızca `valid = True` ise doldurulur.
 
 ### Senaryo geçerlilik denetimi

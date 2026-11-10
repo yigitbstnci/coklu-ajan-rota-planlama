@@ -50,6 +50,12 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 - Kanıt: `known_unsolvable` yalnızca boolean; harita satırları, ajan dizisi ve üretici meta verisi türleri denetleniyor. Sözleşme uyumu, S-001 okuma/geçerlilik ve JSON regresyonları incelendi. Güncel main ile çakışmasız birleşik ağaçta 56 test geçti; biçim kontrolü temiz.
 - Kapsam: Veri okuma ve girdi denetimi tamamlandı; rota doğrulayıcı ve algoritmalar bu sonucun kapsamı dışındadır. Sonraki PR'ların tabanları ve farkları kendi incelemelerinde yeniden doğrulanmalı.
 
+## G-009 — tamamlanma kaydı
+
+- Durum: Tamamlandı. [PR #9](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/9), incelenen sürüm `4500edf`; birleştirme `ce829bb`. Takip: [#16](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/16).
+- Katkı: PR yazarı berkay-yalcinn; kullanıcı komutuyla Codex girdi denetimini düzeltti, testleri ve ortak kayıtları güncelledi.
+- Kanıt: Güncel `main` ile birleşik ağaçta 94 test geçti. Bağımsız doğrulama, S-001 ve S-001-K, iki çatışma türü, son varış maliyeti, başlangıçta hedefte kalan ajanın sıfır maliyeti ve bozuk plan girdileri doğrulandı. Rapor sözleşmesi [G-003](hafta-06/g-003-veri-sozlesmeleri.md#bağımsız-doğrulayıcı) içinde.
+
 ## Tamamlanma ölçütleri ve kanıt
 
 ### G-001

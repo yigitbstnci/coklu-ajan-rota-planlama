@@ -40,3 +40,7 @@ Bu belge [G-002 problem kurallarını](hafta-06/g-002-problem-kurallari.md), [G-
 ## Uygulama durumu — G-008
 
 [PR #8](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/8) ile `mapf/core/grid.py` ve `mapf/core/scenario.py` ana dala alındı. JSON'daki diziler içeride değiştirilemez tuple olarak tutulur. G-003'te önerilen `blocked` dizisi yerine engel sorgusu doğrudan `rows[y][x]` üzerinden `is_free` ile yapılır; NumPy bağımlılığı yoktur. Bu iç temsil, kabul edilen harita/koordinat sözleşmesini korur. `load_scenario` yapı hatalarını `ScenarioFormatError` ile, `check_scenario` V1–V3 ve kimlik ihlallerini hata listesiyle bildirir. Geçerli girdi çok ajanlı çözüm garantisi değildir. Doğrulanmış test komutları README'dedir.
+
+## Uygulama durumu — G-009
+
+[PR #9](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/9) ile `mapf/validate.py` ana dala alındı. Doğrulayıcı çekirdek veri tiplerini kullanır, hareketleri ve çatışmaları denetler ve geçerli planın maliyetini rotadan hesaplar. Plan JSON'u ile doğrudan doğrulama çağrısının hata davranışı ve rapor alanları [G-003'te](hafta-06/g-003-veri-sozlesmeleri.md#bağımsız-doğrulayıcı) tanımlanır.
