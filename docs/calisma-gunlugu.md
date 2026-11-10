@@ -168,3 +168,11 @@ Berkay, Windows PowerShell ve Python 3.14.6 ile PR #13'ün `cfc575d` prototipind
 ## 2026-11-11 — 7. haftanın kapanışı
 
 Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi ve haftanın tamamen kapatılmasını istedi. Codex, bu kullanıcı teyidini görev panosuna işledi ve README durumunu güncelledi. Teknik teslimler, 515 testin geçtiği entegrasyon kaydı ve manuel demo kanıtı [kapanış kaydından](is-takibi.md#7-hafta-kapanışı) erişilebilir. Planın 8. haftası vizeye ayrılmıştır; 9. haftada PP'nin kapsamlı testleri ve CBS geliştirmesiyle devam edilecek.
+
+## 2026-11-11 — 9. hafta dört görev ve kabul koşulları
+
+- Katkı: Kullanıcının talebiyle Agents, güncel main ve G-005 protokolünden 9. hafta görevlerini hazırladı; insan sorumlusu atamadı.
+- G-016 / #44: PP'nin mevcut testlerini tekrar etmeden sağlamlık taraması ve hata düzeltmeleri. G-017 / #45: mevcut A* ve kısıtlarla temel CBS. G-018 / #46: cepsiz darboğaz dahil 27 tekrar üretilebilir senaryo. G-019 / #47: aynı girdilerle 60 koşuluk planı listeleyen ve PP ile doğrulanan deney kayıt altyapısı.
+- Her issue'da amaç, mevcut başlangıç, yapılacaklar, dosya kapsamı, bağımlılıklar, somut kabul koşulları ve kapsam dışı işler yazıldı; birbirlerine bağlandı. Üretici/çalıştırıcı için manifest alanları, pilot/ana ayrımı ve durum/sayaç kuralları tanımlandı.
+- Doğrulama: GitHub issue içerikleri ve açık durumları geri okunarak kontrol edildi; görevler yalnızca planlandı. Kod, deney veya yeni algoritma testi yapılmadı. G-005'teki 6+54 koşu ve 0 bekleme cebi korundu; 8. hafta vize olarak bırakıldı.
+- Sonraki adım: Ekip üyeleri birer işi issue üzerinde üstlensin; güncel main'den görev dalları açılsın. G-019 gerçek manifestle kapanışta G-018'i bekler, CBS gerçek pilot entegrasyonu 10. haftaya kalır.

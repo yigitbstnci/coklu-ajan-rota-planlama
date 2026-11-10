@@ -156,6 +156,26 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 - Teknik teslim ve doğrulama kanıtları [bütünleştirme kaydında](#7-hafta--bütünleştirme-kanıtı), manuel demo kabulü [G-015 / #36](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/36) altında tutulur.
 - 9. haftada PP'nin kapsamlı testleri ve CBS geliştirmesiyle devam edilecek.
 
+## 9. hafta — dört paralel görev
+
+7. haftanın tamamlanan bileşenleri yeniden yapılmayacak. 8. hafta vizeye ayrılmıştır; aşağıdaki işler 9. haftanın planıdır, başlamış veya atanmış sayılmaz. Kullanıcı dört ayrı görev ve issue bazında ayrıntılı kabul koşulları istedi.
+
+| İş | Sorumlu | Durum | Teslim ve kabul koşulları |
+| --- | --- | --- | --- |
+| G-016 · PP sağlamlık testleri ve hata düzeltmeleri | Atanmadı | Bekliyor | [#44](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/44) |
+| G-017 · Ortak A* üzerinde temel CBS sürümü | Atanmadı | Bekliyor | [#45](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/45) |
+| G-018 · Tekrarlanabilir deney haritaları ve senaryo kümesi | Atanmadı | Bekliyor | [#46](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/46) |
+| G-019 · Deney çalıştırıcısı ve ham sonuç kayıt altyapısı | Atanmadı | Bekliyor | [#47](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/47) |
+
+Ayrıntılı kapsam ve kabul koşulları yukarıdaki issue'lardadır; burada tekrar edilmez. Dört kişi birer iş üstlenebilir; tek sorumlu issue üzerinde kaydedilir. İnceleme Agents tarafından kullanıcı komutuyla, birleştirme mevcut yetki kurallarıyla yapılır.
+
+- G-016 mevcut PP'yi test eder; G-017 mevcut A* üzerinde CBS ekler. İkisi mevcut küçük senaryolarla bağımsız başlayabilir. Ortak A*/kısıt düzeltmeleri issue üzerinden koordine edilir.
+- G-018 üretici ve 27 JSON + manifest teslim eder. G-019 aynı manifest sözleşmesiyle fixture üzerinden başlayabilir; gerçek manifestle son kontrol G-018'e bağlıdır.
+- G-019, CBS olmadan PP ile doğrulanabilir. Gerçek iki yöntemli pilot entegrasyonu 10. haftada; ana deney ve analiz 11. haftada yürütülecek. CBS sonucu uydurulmaz.
+- Dosya ve ortak arayüz sınırları issue'larda belirtilmiştir: CBS planlayıcı kayıt tablosunu, harita görevi üretici/manifesti, deney görevi sonuç dosyalarını yönetir. Diğer görevler ortak dosyaları eşzamanlı değiştirmez.
+
+Hafta çıkışı: PP için genişletilmiş doğrulama kanıtı, küçük örneklerde çalışan temel CBS, tekrar üretilebilir 27 ana senaryo ve PP ile doğrulanmış deney kayıt altyapısı. Tam performans karşılaştırması bu hafta tamamlanmış sayılmaz.
+
 ## Yeni iş kaydı
 
 Kalıcı G-... kimliği, kapsam, sorumlu, gözden geçiren, durum, bağımlılıklar ve tamamlanma ölçütü ekle. İş sırasında değiştirilmesi beklenen dosya/bileşenleri belirt. Bitişte doğrulama kanıtını ve varsa inceleme sonucunu kaydet. Yeni uygulama işleri, problem ve arayüzler netleştikçe bu panoya eklenir.
