@@ -78,7 +78,7 @@ PP(senaryo, sıra):
 
 İki sırada da sonuç optimaldir (9), ama bekleyen ajan değişir. G-012 testleri ikisini de doğruluyor.
 
-**Projede ölçülen başarısızlık örneği (S-003-cep):** Yan cepli koridorda iki sıranın ikisinde de PP `COZUM_BULUNAMADI` veriyor, oysa referans çözücü 11 maliyetli bir çözüm buluyor (G-010, G-012). Önce planlanan ajan doğrudan gidip diğerinin başlangıcına park ediyor; ikinci ajan cebe zamanında giremiyor. Bu örnek iyi biçimlenmiş değil: her ajanın başlangıcı diğerinin hedefi ve tek koridor bu uç noktalardan geçmeden kullanılamıyor. Bu yüzden Teorem 3'le çelişmiyor, Teorem 1'in küçük bir örneği oluyor.
+**PP sınırını gösteren araştırma örneği (S-003-cep, G-005 pilot kapsamı dışında):** Yan cepli koridorda iki sıranın ikisinde de PP `COZUM_BULUNAMADI` veriyor, oysa referans çözücü 11 maliyetli bir çözüm buluyor (G-010, G-012). Önce planlanan ajan doğrudan gidip diğerinin başlangıcına park ediyor; ikinci ajan cebe zamanında giremiyor. Bu örnek iyi biçimlenmiş değil: her ajanın başlangıcı diğerinin hedefi ve tek koridor bu uç noktalardan geçmeden kullanılamıyor. Bu yüzden Teorem 3'le çelişmiyor, Teorem 1'in küçük bir örneği oluyor.
 
 ## 4. Çatışma Tabanlı Arama (CBS)
 
@@ -144,7 +144,7 @@ Bu, G-002 Bölüm 5'teki kanıtla aynı. CBS açısından: kök düğüm (8) ça
 **Zaman sınırıyla karıştırılmaması gerekenler:** CBS'nin tamlığı sınırsız zaman varsayar. 30 saniyelik sınırla durdurulan bir CBS koşusu `ZAMAN_ASIMI` olarak raporlanır; tamlık iddiasıyla çelişmez, ama bir çözüm de sayılmaz. Çözümsüz bir örnekte CBS sonsuza kadar dallanabilir; bu durumda sonucu süre sınırı belirler.
 
 **Koşu sonucu ile senaryo etiketi ayrı tutulur** (#14, G-005):
-- Bir koşunun sonucu, planlayıcının gerçekte ne yaptığını söyler. Çözülemeyen bir koşu her zaman `ZAMAN_ASIMI` ya da `COZUM_BULUNAMADI` olarak kalır.
+- Bir koşunun sonucu, planlayıcının gerçekte ne yaptığını söyler. Planlayıcının `ZAMAN_ASIMI` veya `COZUM_BULUNAMADI` sonucu korunur. Geçersiz çıktı, geçersiz senaryo ve hata ayrı sonuçlardır.
 - Kanıtlanmış çözümsüzlük, koşunun değil **senaryonun** bir özelliğidir. Senaryo dosyasındaki `known_unsolvable` alanında tutulur ve raporlarda ayrı bir sütun olarak verilir.
 - Böylece "CBS bu senaryoda süre sınırına takıldı" ile "bu senaryonun çözümü yok" bilgisi aynı tabloda, birbirine karışmadan okunur.
 
@@ -177,18 +177,20 @@ Mevcut sözleşme PP ve CBS için yeterli. CBS yazılırken şunlar gerekecek:
 - **Hedefte bekleyen ajanla çatışma:** Rotası bitmiş ajan, `path[-1]`'de sayılarak çatışma taramasına girer. Kısıt, hedefteki ajana `(ajan, hedef, t)` olarak konur; A* bu durumda R8 sayesinde hedefe daha geç varır.
 - **CT düğümü:** `{kısıtlar: ajan → AgentConstraints, rotalar, maliyet (SoC), çatışma sayısı}`. Eşitlik bozma: maliyet, sonra çatışma sayısı, sonra ekleme sırası.
 - **Sayaçlar.** "Üretilen" ve "genişletilen" düğüm her iki seviyede ayrı tutulur:
-  - **Genişletilen CT düğümü:** AÇIK listesinden çıkarılıp çatışması kontrol edilen düğüm. Kök dahil, çözüm olarak döndürülen düğüm de sayılır.
+  - **Genişletilen CT düğümü:** AÇIK listesinden alınıp çatışmayı çözmek için dallandırılan düğüm. Kuyrukta bekleyenler ve çözüm olarak döndürülen çatışmasız düğüm sayılmaz.
   - **Üretilen CT düğümü:** oluşturulup AÇIK listesine eklenen düğüm. Kök dahil; alt seviyede yolu bulunamadığı için eklenmeyen çocuklar sayılmaz.
-  - **Ortak tanım önerisi:** G-005'in birincil üst seviye sayacı **genişletilen** CT düğümü. `PlannerResult.stats`'taki `high_level_nodes` bu anlama gelir; üretilen düğüm `high_level_generated` olarak ayrıca kaydedilir. PP için ikisi de 0'dır.
+  - **G-005 ile ortak tanım:** `PlannerResult.stats.high_level_nodes` genişletilen CT düğümlerini sayar. Üretilen düğümler izlenecekse `high_level_generated` ayrı tutulur. Deney tablosunda CBS üst seviye sütunu PP için uygulanamaz.
   - **Alt seviye:** `low_level_expanded` ve `low_level_generated`, bütün A* çağrılarının toplamıdır. Tanımları G-011 ile aynı: genişletilen = açık listeden çıkarılıp komşuları üretilen düğüm; üretilen = açık listeye eklenen düğüm, başlangıç dahil.
-  - S-001'de CBS: üretilen 3 (kök + 2 çocuk), genişletilen 2 (kök + çözüm düğümü).
+  - S-001'de CBS 3 düğüm üretir (kök ve iki çocuk), 1 düğüm genişletir (çatışmalı kök). İlk çatışmasız çocuk çözüm olarak döner.
 
 ## 10. G-005 için karşılaştırma soruları
 
+Ana protokol 6 pilot ve 54 ana koşu içerir. Ortak sezgisel Manhattan, PP sırası ajan kimliğidir. BFS ve alternatif sıralar aşağıdaki ek deney sorularıdır ve 60 koşuya dahil edilmez.
+
 1. Ajan sayısı arttıkça iki yöntemin başarı oranı nasıl değişiyor? Hangi noktada CBS süre sınırına takılmaya başlıyor, hangi noktada PP yol bulamamaya başlıyor?
 2. İkisinin de çözdüğü senaryolarda PP'nin toplam maliyeti CBS'nin optimal maliyetinden ne kadar fazla?
-3. Darboğazlı haritalarda (S-003 türü) ile açık haritalarda sonuçlar farklılaşıyor mu? Sharon ve ark. darboğazlarda CBS'nin avantajlı, sıkı bağlı ajanlarda zayıf olduğunu söylüyor; bizde de öyle mi?
-4. PP'nin başarısı sıraya ne kadar bağlı? (`id` ve `longest_first` sıralarını, mümkünse birkaç rastgele sırayı karşılaştırmak.)
-5. BFS sezgiseli, Manhattan'a göre iki yöntemde de genişletilen alt seviye düğüm sayısını ve süreyi ne kadar azaltıyor?
+3. Cepsiz ve tek hücrelik geçidi olan ana darboğaz haritalarında sonuçlar rastgele engelli ve depo haritalarına göre nasıl değişiyor?
+4. **Ek deney:** PP'nin başarısı sıraya ne kadar bağlı? (`id` ve `longest_first` sıralarını, mümkünse birkaç rastgele sırayı karşılaştırmak.)
+5. **Ek deney:** BFS sezgiseli, Manhattan'a göre iki yöntemde de genişletilen alt seviye düğüm sayısını ve süreyi ne kadar azaltıyor?
 6. CBS'de genişletilen CT düğümü sayısı ile çalışma süresi arasındaki ilişki nedir? Bu, "çatışma sayısıyla üstel büyüme" iddiasının bizim haritalarımızdaki karşılığı olur.
 7. Başarısız koşular sonuç durumuna göre (`ZAMAN_ASIMI`, `COZUM_BULUNAMADI`) her yöntem için ayrı sayılmalı ve maliyet ortalamasına girmemeli. Senaryonun `known_unsolvable` etiketi koşu durumu değildir; raporda ayrı bir sütun olarak verilir (Bölüm 6, #14).
