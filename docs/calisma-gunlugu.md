@@ -142,3 +142,10 @@ Yiğit’in talebiyle #14 belge entegrasyonu tamamlandıktan sonra kapatıldı. 
 ## 2026-11-10 — Main birleştirme yetkisi
 
 Yiğit’in talebiyle GitHub’da main dalını güncelleme yetkisi PR üzerinden yönetici rolüne sınırlandı. K-012 karar kaydına ve AGENTS.md’ye işlendi. GitHub kurallarında main için etkin güncelleme kısıtı ve yöneticinin yalnızca PR istisnası doğrulandı. Ekip üyelerinin write yetkileri ve diğer dallardaki çalışma düzeni korundu.
+
+## 2026-11-10 — 7. hafta sırası ve G-013 kapsam ayrımı
+
+- Katkı: Kullanıcının kabul ettiği planı Agents görev kayıtlarına işledi (K-011).
+- Değişiklik: Görev panosu A/tek ajan ve B/çok ajan aşamalarına ayrıldı. #32, G-013'ün PP bağımsız tek ajan alt görevi olarak açıldı; #15–#20 kayıtları yeni aşamalarla hizalandı. Dört paralel iş paketi tanımlandı, kişi atanmadı.
+- Kanıt: PR #13 cfc575d sürümünde runner/komut arayüzünün PP bağımlılığı okundu; yalnızca --agents 0 seçmenin bu bağımlılığı kaldırmadığı görüldü. Mevcut kod PR'ları değiştirilmedi; kod testi çalıştırılmadı. Belge farkı ve yerel bağlantılar kontrol edildi.
+- Sonraki adım: #8–#11 kodlarını görev ölçütleriyle incelemek; #32 kapsamında ayrı tek ajan teslimini hazırlamak. PR tabanları her entegrasyonda tekrar doğrulanacak.

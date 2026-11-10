@@ -16,7 +16,7 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 
 - 6. haftanın dört belge teslimi ve [ortak tasarım](docs/tasarim.md) ana dalda. [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) Yiğit’in talebiyle kapatıldı. [6. hafta kapanış notları](docs/hafta-06/README.md#kapanış-notları) ekip teyidi ve anlatım durumunu kaydeder.
 - Veri katmanı (G-008), bağımsız plan doğrulayıcı (G-009), dört senaryo ve referans çözücü (G-010) ile tek ajanlı uzay-zaman A* (G-011) ana dalda. Çok ajanlı planlayıcılar sonraki PR’larda incelenecek.
-- 7. hafta kod PR’ları [görev panosundaki sırayla](docs/is-takibi.md#model-kararları-ve-kod-entegrasyonu) değerlendirilecek.
+- 7. hafta [iki aşamada](docs/is-takibi.md#model-kararları-ve-kod-entegrasyonu) yürütülür. Önce PP’den bağımsız tek ajanlı ilk bütün (#32), ardından PP ve çok ajan entegrasyonu.
 
 ## Dört kişilik çalışma düzeni
 
