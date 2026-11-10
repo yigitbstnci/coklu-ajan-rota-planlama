@@ -43,6 +43,13 @@ Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) orta
 
 Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/5) üzerinden izlenir. Teknik görevlerin durumu kendi teslimleri doğrulandığında değişir.
 
+## G-008 — tamamlanma kaydı
+
+- Durum: Tamamlandı. [PR #8](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/8), incelenen sürüm `61fb466`; birleştirme `1e59ccc`. Takip: [#15](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/15).
+- Katkı: PR yazarı berkay-yalcinn; kullanıcı komutuyla Agents incelemesi. Ayrı insan onayı şartı bulunmuyor.
+- Kanıt: `known_unsolvable` yalnızca boolean; harita satırları, ajan dizisi ve üretici meta verisi türleri denetleniyor. Sözleşme uyumu, S-001 okuma/geçerlilik ve JSON regresyonları incelendi. Güncel main ile çakışmasız birleşik ağaçta 56 test geçti; biçim kontrolü temiz.
+- Kapsam: Veri okuma ve girdi denetimi tamamlandı; rota doğrulayıcı ve algoritmalar bu sonucun kapsamı dışındadır. Sonraki PR'ların tabanları ve farkları kendi incelemelerinde yeniden doğrulanmalı.
+
 ## Tamamlanma ölçütleri ve kanıt
 
 ### G-001

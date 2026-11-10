@@ -15,7 +15,7 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 ## Mevcut durum
 
 - 6. haftanın dört belge teslimi ve [ortak tasarım](docs/tasarim.md) ana dalda. [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) Yiğit’in talebiyle kapatıldı. [6. hafta kapanış notları](docs/hafta-06/README.md#kapanış-notları) ekip teyidi ve anlatım durumunu kaydeder.
-- İlk uygulama açık PR’larda inceleniyor. Ana dal için çalıştırma bilgileri kod zinciri birleştirildikten sonra güncellenecek.
+- G-008 veri katmanı ana dalda; 56 testi doğrulandı. Doğrulayıcı, A* ve planlayıcılar sonraki PR’larda incelenecek.
 - 7. hafta kod PR’ları [görev panosundaki sırayla](docs/is-takibi.md#model-kararları-ve-kod-entegrasyonu) değerlendirilecek.
 
 ## Dört kişilik çalışma düzeni
@@ -54,4 +54,15 @@ Zamanlanmış kontrol ve GitHub auto-merge kullanılmaz. İnsan incelemesi gerek
 
 ## Çalıştırma
 
-Henüz çalıştırılabilir uygulama yok. İlk uygulama doğrulandığında bağımlılıklar, kurulum, örnek çalıştırma ve test komutları bu bölüme eklenecek.
+G-008 ile harita/ajan/senaryo veri katmanı ana dala alındı ([PR #8](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/8)). Henüz rota planlayan komut satırı uygulaması yok.
+
+Python 3.10 veya üstü gerekir. Depo kökünde ayrı bir ortam oluşturup testleri çalıştır:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install pytest
+python -m pytest -q
+```
+
+Windows'ta ortam etkinleştirme komutu `.venv\Scripts\activate` olur. macOS/Python 3.13 üzerinde güncel ana dalla birleştirilmiş G-008 ağacında 56 test geçti. Testler veri katmanı ve senaryo denetimini kapsar; A*, PP veya CBS'nin çalıştığını göstermez.
