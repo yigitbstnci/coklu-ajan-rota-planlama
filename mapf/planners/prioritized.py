@@ -66,7 +66,8 @@ def plan(scenario: Scenario, time_limit_s: float = 30.0, options: dict[str, Any]
     agents = {a.id: a for a in scenario.agents}
     table = ReservationTable()
     plan_: dict[int, list] = {}
-    stats = {"low_level_expanded": 0, "low_level_generated": 0, "low_level_calls": 0, "high_level_nodes": 0}
+    # high_level_nodes: K-009 gereği PP için uygulanamaz (None); 0 "hiç düğüm yok" demek olurdu.
+    stats = {"low_level_expanded": 0, "low_level_generated": 0, "low_level_calls": 0, "high_level_nodes": None}
     info: dict[str, Any] = {"priority_order": order, "failed_agent": None}
 
     def finish(result_status, result_plan):

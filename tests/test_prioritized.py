@@ -23,7 +23,8 @@ def test_s001_optimal_cozum(priority, heuristic):
     assert res.status == status.COZULDU
     report = validate(s, res.plan)
     assert report.valid and report.soc == 9 and report.makespan == 5
-    assert res.stats["low_level_calls"] == 2 and res.stats["high_level_nodes"] == 0
+    assert res.stats["low_level_calls"] == 2
+    assert res.stats["high_level_nodes"] is None  # K-009: PP için uygulanamaz
 
 
 def test_s001k_b_yol_verir():
