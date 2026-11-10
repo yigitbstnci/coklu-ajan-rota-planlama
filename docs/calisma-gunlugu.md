@@ -65,6 +65,10 @@ Kullanıcının komutuyla G-002 ve G-003 öneri belgeleri [PR #6](https://github
 
 Kod zinciri için #15–#20 açıldı ve PR #8–#13’e sıra ile inceleme notları yazıldı. Son dalda 416 test geçti. Ayrı örneklerde boolean alanının yanlış yorumlanması, başlangıçta hedefte olan ajanın referans maliyet farkı ve zaman aşımının üst sonuçta maskelenmesi doğrulandı. Bulgular ilgili görevlerde takip ediliyor.
 
+## 2026-11-10 — 6. hafta görev takibinin birleştirilmesi
+
+Kullanıcının isteğiyle 6. hafta takibi [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) altında toplandı. #1 ve #2 tamamlanan belge teslimleri olarak bağlantılandı. #3 ve #4’teki açık teslimler ve ölçütler ortak kayda taşındı. Eski kayıtlar taşıma notuyla kapatıldı. Kalan işler #14’ün kontrol listesinde izleniyor.
+
 ## Kayıt şablonu
 
 - Tarih ve kısa başlık:

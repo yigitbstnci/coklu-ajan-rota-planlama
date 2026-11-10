@@ -90,7 +90,7 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 
 ## Açık model kararı ve kod entegrasyonu
 
-G-014 ([#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14)) ekipçe model ve veri sözleşmesi kararlarının kaydedilmesini kapsar. Önce bu kararları netleştirin. Ardından aşağıdaki kod PR’larını sırayla, ilgili issue’daki ölçütlere göre inceleyin.
+[#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) 6. haftanın tek takip kaydıdır. G-014 model ve veri sözleşmesi kararları, G-007 algoritma araştırması ve G-005 deney planı burada izlenir. Önceki #3 ve #4 kayıtları taşıma nedeniyle kapatıldı. Önce bu kararları netleştirin. Ardından aşağıdaki kod PR’larını sırayla, ilgili issue’daki ölçütlere göre inceleyin.
 
 | Sıra | İş | Issue | PR |
 | --- | --- | --- | --- |

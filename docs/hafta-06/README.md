@@ -8,10 +8,10 @@ Durum: G-002 ve G-003 öneri teslimleri main dalına alındı. G-007 araştırma
 | --- | --- | --- |
 | Kişi 1 | G-002 — Problem kuralları ve amaç | [Issue #1](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/1) |
 | Kişi 2 | G-003 — Harita, veri ve arayüz | [Issue #2](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/2) |
-| Kişi 3 | G-007 — Algoritma araştırması | [Issue #3](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/3) |
-| Kişi 4 | G-005 — Deney ve ölçüm planı | [Issue #4](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/4) |
+| Kişi 3 | G-007 — Algoritma araştırması | [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) · [önceki #3](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/3) |
+| Kişi 4 | G-005 — Deney ve ölçüm planı | [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) · [önceki #4](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/4) |
 
-Issue #1 ve #2 belge teslimi olarak kapatıldı. Issue #3 ve #4 açık. Ekipteki kalıcı görev atamaları G-004 kapsamında belirlenecek.
+Issue #1 ve #2 belge teslimi olarak kapatıldı. G-007 ve G-005, [ortak 6. hafta kaydında](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) izlenir. Önceki #3 ve #4 kayıtları taşıma nedeniyle kapatıldı. Ekipteki kalıcı görev atamaları G-004 kapsamında belirlenecek.
 
 ## Ortak başlangıç
 
