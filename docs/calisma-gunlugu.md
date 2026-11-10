@@ -78,3 +78,7 @@ Kullanıcının isteğiyle 6. hafta takibi [#14](https://github.com/yigitbstnci/
 - Nasıl yapıldı ve neden:
 - Doğrulama, kanıt ve varsa sınırlamalar:
 - Kalan iş / sonraki adım:
+
+## 10 Kasım 2026 — G-005 tesliminin birleştirilmesi
+
+Codex, kullanıcının komutuyla PR #23’ün 1f148a7 sürümünü kontrol edip ana dala birleştirdi (1addb36). Belge hesabı 6 pilot + 54 ana = 60 koşu ve S-001 SoC 9 / makespan 5 ile tutarlı; git diff --check başarılı. GitHub’da kontrol koşusu ve inceleme talebi yoktu, birleştirme durumu clean idi. Deney çalıştırılmadı. Görev panosu ve deney kaydı teslim belgesine bağlandı. G-007’nin 782a414 sürümüne kalan sayaç ve deney kapsamı uyumu PR #22 üzerinde yazıldı. Sonraki adım #14 ortak sözleşme entegrasyonudur.

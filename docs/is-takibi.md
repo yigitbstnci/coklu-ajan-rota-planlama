@@ -34,7 +34,7 @@ Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) orta
 | G-002 | Problem kuralları ve amaç önerisi | Belge katkısı: berkay-yalcinn | Agents (komutla) | Tamamlandı ([#1](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/1), [PR #6](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/6)) | Model kararı G-014 |
 | G-003 | Veri ve bileşen sözleşmesi önerisi | Belge katkısı: berkay-yalcinn | Agents (komutla) | Tamamlandı ([#2](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/2), [PR #7](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/7)) | Nihai sözleşme G-014 |
 | G-004 | Dört kişilik iş dağılımı ve inceleme düzeni | Atanmadı | Atanmadı | Bekliyor | Üyelerin bilgileri |
-| G-005 | Deney protokolü ve metrik tanımları | Kişi 4 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Ortak oturum sonrası paralel; nihai uyum G-002/G-003/G-007 |
+| G-005 | Deney protokolü ve metrik tanımları — belge teslimi | Katkı: Yiğit ve Codex | Codex (komutla) | Tamamlandı ([PR #23](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/23)); ortak sözleşme entegrasyonu #14’te açık | G-002/G-003/G-007 uyumu #14 |
 | G-006 | Özel GitHub deposu ve PR çalışma düzenini kurma | İnsan ataması yok; uygulayan Codex | Atanmadı | Tamamlandı | K-002 |
 | G-007 | A*, Prioritized Planning ve CBS araştırması | Kişi 3 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Ortak başlangıç oturumu |
 
@@ -106,3 +106,5 @@ Berkay mevcut kod PR’larının yazarıdır. Ekipteki nihai iş atamaları G-00
 ## Yeni iş kaydı
 
 Kalıcı G-... kimliği, kapsam, sorumlu, gözden geçiren, durum, bağımlılıklar ve tamamlanma ölçütü ekle. İş sırasında değiştirilmesi beklenen dosya/bileşenleri belirt. Bitişte doğrulama kanıtını ve varsa inceleme sonucunu kaydet. Yeni uygulama işleri, problem ve arayüzler netleştikçe bu panoya eklenir.
+
+G-005 teslimi 10 Kasım 2026’da PR #23 ile birleştirildi. Deney planı teslim edildi; deney yürütme tamamlanmadı. G-007 sayaç uyumu ve sonuç akışı entegrasyonu #14 altında açık.

@@ -31,3 +31,7 @@ Henüz gerçekleştirilmiş deney yok. Bu belge deney protokolünü ve gerçekle
 ## Gerçekleştirilen deneyler
 
 Henüz kayıt yok. Gerçek koşu yapılmadan D-... kimliğiyle sonuç kaydı oluşturma.
+
+## G-005 belge teslimi — 10 Kasım 2026
+
+[PR #23](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/23) ile alınan [deney planı](hafta-06/g-005-deney-plani.md), güncel matris ve ölçüm tanımlarının asıl kaydıdır. Yukarıdaki başlangıç önerilerinin yerine teslimdeki kapsam esas alınır. Ortak model/sayaç uyumu #14 altında açık. Gerçek deney henüz yapılmadı.
