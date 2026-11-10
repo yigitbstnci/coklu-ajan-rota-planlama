@@ -56,6 +56,12 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 - Katkı: PR yazarı berkay-yalcinn; kullanıcı komutuyla Codex girdi denetimini düzeltti, testleri ve ortak kayıtları güncelledi.
 - Kanıt: Güncel `main` ile birleşik ağaçta 94 test geçti. Bağımsız doğrulama, S-001 ve S-001-K, iki çatışma türü, son varış maliyeti, başlangıçta hedefte kalan ajanın sıfır maliyeti ve bozuk plan girdileri doğrulandı. Rapor sözleşmesi [G-003](hafta-06/g-003-veri-sozlesmeleri.md#bağımsız-doğrulayıcı) içinde.
 
+## G-010 — tamamlanma kaydı
+
+- Durum: Tamamlandı. [PR #10](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/10), incelenen sürüm `77681f8`; birleştirme `3d74ffd`. Takip: [#17](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/17).
+- Katkı: PR yazarı berkay-yalcinn; kullanıcı komutuyla Codex referans çözücünün başlangıç maliyetini düzeltti, regresyon testlerini ve kayıtları ekledi.
+- Kanıt: Güncel `main` ile birleşik ağaçta 108 test geçti. Başlangıçta hedefte kalan tek ajanın maliyeti 0. Çözücü ve bağımsız doğrulayıcı S-001 için 9, S-001-K için 8, S-003-cep için 11 SoC verdi. S-002-koridor için arama uzayı çözüm bulunmadan tükendi.
+
 ## Tamamlanma ölçütleri ve kanıt
 
 ### G-001

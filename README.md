@@ -15,7 +15,7 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 ## Mevcut durum
 
 - 6. haftanın dört belge teslimi ve [ortak tasarım](docs/tasarim.md) ana dalda. [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) Yiğit’in talebiyle kapatıldı. [6. hafta kapanış notları](docs/hafta-06/README.md#kapanış-notları) ekip teyidi ve anlatım durumunu kaydeder.
-- G-008 veri katmanı ve G-009 bağımsız plan doğrulayıcı ana dalda. A* ve planlayıcılar sonraki PR’larda incelenecek.
+- Veri katmanı (G-008), bağımsız plan doğrulayıcı (G-009), dört senaryo ve test amaçlı referans çözücü (G-010) ana dalda. A* ve planlayıcılar sonraki PR’larda incelenecek.
 - 7. hafta kod PR’ları [görev panosundaki sırayla](docs/is-takibi.md#model-kararları-ve-kod-entegrasyonu) değerlendirilecek.
 
 ## Dört kişilik çalışma düzeni
@@ -65,4 +65,4 @@ python -m pip install pytest
 python -m pytest -q
 ```
 
-Windows'ta ortam etkinleştirme komutu `.venv\Scripts\activate` olur. G-009 entegrasyonunda macOS/Python 3.13.2 ile 94 test geçti. Testler veri katmanını, senaryo denetimini ve bağımsız plan doğrulayıcıyı kapsar.
+Windows'ta ortam etkinleştirme komutu `.venv\Scripts\activate` olur. G-010 entegrasyonunda macOS/Python 3.13.2 ile 108 test geçti. Testler veri katmanını, senaryo denetimini, bağımsız plan doğrulayıcıyı ve referans çözücüyü kapsar.
