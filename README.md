@@ -14,28 +14,24 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 
 ## Mevcut durum
 
-- Proje başlangıç (initial) aşamasında; 6. haftanın çalışmaları henüz başlamadı. Repo ve belge düzeninin kurulmuş olması haftalık teknik hedeflerin tamamlandığı anlamına gelmez.
-- Başlangıç belgesi okundu ve dokümantasyon düzeni oluşturuldu.
-- Uygulama kodu, doğrulanmış çalıştırma komutu veya gerçekleştirilmiş deney henüz yok.
-- Kaynak belgedeki teknik öneriler ve performans iddiaları, uygulama ve araştırmayla doğrulanmayı bekliyor.
-- Sonraki iş: problem kurallarını netleştirmek ve dört kişilik görev dağılımını belirlemek. Ayrıntılar görev panosunda.
+- 6. haftanın dört belge teslimi ve [ortak tasarım](docs/tasarim.md) ana dalda. [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) Yiğit’in talebiyle kapatıldı. [6. hafta kapanış notları](docs/hafta-06/README.md#kapanış-notları) ekip teyidi ve anlatım durumunu kaydeder.
+- Veri katmanı (G-008), bağımsız plan doğrulayıcı (G-009), dört senaryo ve referans çözücü (G-010) ile tek ajanlı uzay-zaman A* (G-011) ana dalda. Çok ajanlı planlayıcılar sonraki PR’larda incelenecek.
+- 7. hafta kod PR’ları [görev panosundaki sırayla](docs/is-takibi.md#model-kararları-ve-kod-entegrasyonu) değerlendirilecek.
 
 ## Dört kişilik çalışma düzeni
 
-Aşağıdaki alanlar iş bölümü önerisidir; kişi ataması veya kabul edilmiş sabit rol dağılımı değildir. Ekip üyeleri inceleme ve entegrasyon sırasında birbirinin alanına katkı verebilir.
+Ekip üyeleri işleri haftanın ihtiyacına ve müsaitliğe göre farklı alanlardan üstlenir. Aşağıdaki alanlar işlerin kapsamını gösterir. [K-010](docs/kararlar.md#k-010--görev-bazında-esnek-iş-paylaşımı) uyarınca ekip için önceden isim listesi veya sabit rol dağılımı gerekmez.
 
-Çalışma modeli: Ana sorumluluk alanları korunur; her haftanın somut işleri, önceki haftanın gerçek çıktısına ve ekip üyelerinin müsaitliğine göre dört kişiye dağıtılır. Sohbette verilen 7. hafta dağılımı yalnızca örnektir; aktif veya atanmış görev değildir. [6. hafta dağılımı](docs/hafta-06/README.md) hazırdır; Kişi 1–4 geçici etiketlerdir ve gerçek isim atamaları beklenmektedir.
-
-| Önerilen iş alanı | Ana çıktı | İnsan sorumlu |
-| --- | --- | --- |
-| Ortam ve doğrulama | Harita üretimi, senaryo biçimi, bağımsız rota/çatışma doğrulayıcısı | Atanmadı |
-| Ortak yol bulucu ve temel yöntem | Uzay-zaman A* ve Prioritized Planning | Atanmadı |
-| CBS | Ortak yol bulucuyu kullanan CBS ve kısıt yönetimi | Atanmadı |
-| Deneyler ve raporlama | Tekrarlanabilir deney çalıştırma, sonuç analizi ve rapor bütünlüğü | Atanmadı |
+| İş alanı | Ana çıktı |
+| --- | --- |
+| Ortam ve doğrulama | Harita üretimi, senaryo biçimi, bağımsız rota/çatışma doğrulayıcısı |
+| Ortak yol bulucu ve temel yöntem | Uzay-zaman A* ve Prioritized Planning |
+| CBS | Ortak yol bulucuyu kullanan CBS ve kısıt yönetimi |
+| Deneyler ve raporlama | Tekrarlanabilir deney çalıştırma, sonuç analizi ve rapor bütünlüğü |
 
 Her aktif hafta küçük PR’larla ilerlenir. Kullanıcı hafta ortasında ve sonunda inceleme komutu verebilir. Ekip haftalık kısa anlatımda birbirinin katkısını örnek üzerinden takip eder. 6. haftanın ortak başlangıcı ve 7. haftanın ilk çalışan bütün hedefi [S-001 belgesindedir](docs/hafta-06/ortak-senaryo.md).
 
-Her iş için görev panosuna tek sorumlu yazılır. PR incelemesini Agents, repo sahibinin komutuyla yürütür; ayrıca insan incelemesi gerekiyorsa gözden geçiren kaydedilir. Herkes yaptığı işin belgelerini günceller; dokümantasyon yalnızca raporlama alanına bırakılmaz. Ortak yol bulucu ve veri sözleşmeleri diğer alanların bağımlılıklarıdır.
+Bir iş üstlenildiğinde sorumlusu görev kaydında belirtilir. PR incelemesini Agents, repo sahibinin komutuyla yürütür; ayrıca insan incelemesi gerekiyorsa gözden geçiren kaydedilir. Herkes yaptığı işin belgelerini günceller; dokümantasyon yalnızca raporlama alanına bırakılmaz. Ortak yol bulucu ve veri sözleşmeleri diğer alanların bağımlılıklarıdır.
 
 ### İş akışı
 
@@ -58,4 +54,15 @@ Zamanlanmış kontrol ve GitHub auto-merge kullanılmaz. İnsan incelemesi gerek
 
 ## Çalıştırma
 
-Henüz çalıştırılabilir uygulama yok. İlk uygulama doğrulandığında bağımlılıklar, kurulum, örnek çalıştırma ve test komutları bu bölüme eklenecek.
+G-008 ile harita/ajan/senaryo veri katmanı ana dala alındı ([PR #8](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/8)). Henüz rota planlayan komut satırı uygulaması yok.
+
+Python 3.10 veya üstü gerekir. Depo kökünde ayrı bir ortam oluşturup testleri çalıştır:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install pytest
+python -m pytest -q
+```
+
+Windows'ta ortam etkinleştirme komutu `.venv\Scripts\activate` olur. G-011 entegrasyonunda macOS/Python 3.13.2 ile 430 test geçti. Testler veri katmanını, bağımsız doğrulayıcıyı, referans çözücüyü, kısıtları ve uzay-zaman A*'ı kapsar.

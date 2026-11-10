@@ -1,44 +1,54 @@
 # Teknik Tasarım
 
-## Kaynak ve durum
+Bu belge [G-002 problem kurallarını](hafta-06/g-002-problem-kurallari.md), [G-003 veri sözleşmesini](hafta-06/g-003-veri-sozlesmeleri.md), [G-005 deney planını](hafta-06/g-005-deney-plani.md) ve [G-007 algoritma araştırmasını](hafta-06/g-007-algoritmalar.md) birleştirir. [proje.docx](../proje.docx) başlangıç kaynağıdır. Kararların durumu ve gerekçesi [karar kaydında](kararlar.md), ekip onayı ve uygulama durumu [görev panosunda](is-takibi.md) tutulur.
 
-Kaynak: [proje.docx](../proje.docx). Aşağıdaki teknik çerçeve bu başlangıç belgesinin özetidir; henüz uygulanmış sistem veya doğrulanmış deney sonucu değildir. Kabul edilen değişikliklerin gerekçesi [kararlar.md](kararlar.md) dosyasında tutulur.
+## Amaç
 
-## Amaç ve başlangıç kapsamı
+İki boyutlu bir ızgarada robotlar için çatışmasız rotalar üretmek ve ortak uzay-zaman A* kullanan Öncelikli Planlama (PP) ile Çatışma Tabanlı Arama (CBS) yöntemlerini aynı senaryolarda karşılaştırmak.
 
-Merkezi bir planlayıcıyla birden fazla robotu iki boyutlu ızgarada çarpışmadan hedeflerine ulaştırmak; Prioritized Planning ile Conflict-Based Search (CBS) yöntemlerini hesaplama süresi, başarı oranı ve toplam yol maliyeti bakımından karşılaştırmak.
+## Hareket, hedef ve maliyet
 
-Başlangıç taslağında:
+- **Hedef davranışı (K-005, kabul edildi — #30).** Ajan hedefe erken uğrayabilir ve oradan ayrılabilir. Rotasını bitirdiği son varışından itibaren hedefte kalır ve hücreyi işgal eder. PP, önceden planladığı rotaları yeniden planlamaz ve onların bitişlerini kalıcı olarak rezerve eder. CBS, hedefte bekleyen ajanla olan çatışmayı da görür ve ilgili dalda yeniden planlama yapabilir.
+- **Zaman ve takip (K-007, kabul edildi — #30).** `t=0` başlangıç konumudur. Tüm ajanlar aynı anda birer eylem yapar. Bir eylem `t → t+1` aralığında dört komşudan birine geçmek veya beklemektir. Engeller ve harita dışı hücreler geçilemez. Aynı anda aynı hücrede bulunma ve aynı adımda karşılıklı yer değiştirme yasaktır. Bir ajanın o adımda boşalttığı hücreyi diğerinin kullanması serbesttir. Plan adımları ile planlama süresi (saniye) ayrı ölçülür.
+- **Amaç ve ölçüm (K-007, kabul edildi — #30).** Ajan maliyeti `C_i`, hedefe son kez vardığı ve oradan artık ayrılmadığı zaman adımıdır. O ana kadarki hareketler ve beklemeler birer maliyettir. Kalıcı varıştan sonraki bekleme maliyete eklenmez. Birincil amaç `SoC = Σ C_i`, ikincil raporlama metriği `makespan = max C_i` olur. [S-001](hafta-06/ortak-senaryo.md) için geçerli beklemeli rotada varışlar 5 ve 4, **SoC 9, makespan 5**.
 
-- Ajanlar haritada hareket eden robotlardır. Eylemler yukarı, aşağı, sağa, sola ve beklemedir.
-- Aynı zaman adımında aynı hücrede bulunmak düğüm çatışmasıdır; aynı adımda karşılıklı yer değiştirmek kenar çatışmasıdır.
-- İki yöntem için ortak alt seviye yol bulucu uzay-zaman A*; sezgisel işlev önerisi Manhattan mesafesidir.
-- Python/NumPy ile rastgele engelli, depo düzeninde ve darboğazlı sentetik haritalar önerilmiştir.
-- Deney önerisi 32×32 haritalar, %10/%20/%30 engel oranları, 2/4/8/12/16/20 ajan ve 30 saniye zaman sınırıdır.
-- Uzun yola öncelik ve kritik çatışmaları önce ele alma, temel yöntemler kurulduktan sonra değerlendirilebilecek geliştirme fikirleridir; uygulanmış özellik değildir.
+## Kısıtların zamanı ve arama ufku
 
-## Kesinleştirilecek problem kuralları
+- **R8 (K-006, sınır düzeltmesi).** Düğüm kısıtı `(ajan, hücre, t)`, `path[t]` için geçerlidir. Kenar kısıtı `(ajan, kaynak, hedef, t)`, `path[t] → path[t+1]` geçişini yasaklar ve kalkış zamanıyla indekslenir. A* başlangıç düğümünü de `t=0` kısıtlarına karşı kontrol eder.
+- `T_son = last_block_time(hedef)`, o ajan için hedefteki en geç düğüm yasağı veya rezervasyon zamanıdır. Yasak `T_son` anını kapsar. Hedef testi `konum == hedef` ve **`t > T_son`** ister. Kısıt yoksa `T_son = -1`, kalıcı rezervasyon varsa `T_son = ∞` olur. Kalıcı rezervasyon `t_park` dahil sonrasını kapatır.
+- **R13 (K-007, kabul edildi — #30).** Her iki yöntem aynı varsayılan alt seviye ufkunu kullanır. `T_max = constraints.max_time() + serbest_hücre_sayısı`; yalnızca `t ≤ T_max` durumları aranır. `max_time()` hedefe özel değildir. Boş tabloda 0, aksi hâlde tüm düğüm zamanlarının, kenar yasaklarının varış adımlarının (`t+1`) ve kalıcı rezervasyon başlangıçlarının en büyüğüdür. Sonlu bir değerdir. Alt seviye arama ufkunda yol bulamazsa `YOL_YOK`, duvar saati sınırına ulaşırsa `ZAMAN_ASIMI` döner. `YOL_YOK` çok ajanlı senaryonun çözümsüzlüğünü kanıtlamaz.
 
-| Konu | Netleştirilecek soru | İlgili iş |
-| --- | --- | --- |
-| Hedef davranışı | Robot hedefe varınca kalır mı, kaybolur mu; geçici olarak ayrılabilir mi? | G-002 |
-| Maliyet ve amaç | Bekleme maliyeti nedir; toplam maliyet ne zaman biter; toplam yol maliyeti mi son ajanın bitiş zamanı mı optimize edilir? | G-002 |
-| Zaman modeli | Eylemler eş süreli mi; zaman adımı ile gerçek hesaplama süresi nasıl ayrılır; arama ufku sınırı var mı? | G-002 |
-| Senaryo geçerliliği | Başlangıç/hedef çakışmaları, erişilemez hedefler ve ajan sayısı nasıl denetlenir? | G-002 |
-| Sonuç durumları | Çözüm, zaman aşımı, arama sınırı ve çözümsüzlük kanıtı hangi durumlarla temsil edilir? | G-002 |
+## Veri ve bileşen sözleşmeleri
 
-## Bileşenler ve ortak sözleşmeler
+[G-003](hafta-06/g-003-veri-sozlesmeleri.md) ayrıntılı imzaları ve JSON örneğini tutar. Harita biçimi ve arayüzler K-008 ([#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30)) ile kabul edildi.
 
-Önerilen akış: senaryo üretimi → seçilen planlayıcı → bağımsız çözüm doğrulama → ölçüm ve ham sonuç kaydı. İki planlayıcı aynı senaryoları ve aynı problem kurallarını kullanmalıdır.
+| Bileşen | Ortak biçim |
+| --- | --- |
+| Senaryo ve harita | `scenarios/` altında JSON. `grid` içinde `width`, `height` ve `rows` (`#` engel, `.` serbest). Hücre kodda `(x, y)`, JSON'da `[x, y]`. Sol üst `(0,0)`, x sağa ve y aşağı artar. Erişim `rows[y][x]`. Ajan kimliği tamsayı, başlangıç ve hedef ayrı alanlardır. Üretilen senaryolarda üretici, sürüm, parametreler ve tohum saklanır. |
+| Girdi denetimi | `check_scenario(scenario)` G-002'nin V1–V3 koşullarını denetler. Girdi geçerliyse planlayıcı çalışır. |
+| Rota ve plan | Rota `path[0]=start` ile başlar ve hedefte biter. İndeks zamandır. Bekleme aynı hücrenin tekrarıdır. Plan, ajan kimliğini rotasına eşler. Planlayıcı kalıcı varıştan sonraki gereksiz hedef beklemelerini kırpar. |
+| Ortak A* | `ConstraintTable` düğüm ve yönlü kenar yasaklarını, `last_block_time(cell)` ve `max_time()` değerlerini sağlar. PP önceki rotaların düğümlerini, ters kenar geçişlerini ve kalıcı parkı rezerve eder. CBS dal başına yalnızca ilgili ajana kısıt ekler. A* sonucu durum, varsa rota, üretilen ve genişletilen düğüm sayılarını taşır. |
+| Planlayıcı | `plan(scenario, time_limit_s, options) -> PlannerResult`. Sonuç durum, varsa plan, sayaçlar ve yönteme özgü bilgileri içerir. |
+| Bağımsız doğrulayıcı | `validate(scenario, plan) -> ValidationReport`. Planlayıcı kodunu içe aktarmadan başlangıç/hedef, hücre, hareket ve çatışmaları denetler. Kısa rotaları en uzun rotanın sonuna kadar hedefte varsayar. `valid`, `violations`, `soc` ve `makespan` döndürür. Maliyetleri rota üzerinden yeniden hesaplar ve yalnızca geçerli plan için verir. |
 
-G-003 kapsamında aşağıdaki sözleşmeler yazılacak; henüz dosya adı, sınıf adı veya fonksiyon imzası belirlenmedi:
+## Koşu sonucu ve ölçümler
 
-- Harita koordinatları, engeller, ajan kimlikleri, başlangıç/hedefler ve rastgelelik tohumu.
-- Zaman adımlı rota, bekleme ve hedef sonrası doluluk temsili.
-- Düğüm/kenar kısıtları ve rezervasyon tablosunun kapsamı.
-- Ortak A* girdileri, çıktıları, başarısızlık durumları ve sayaçları.
-- Planlayıcı sonuç biçimi, süre ölçümü ve bağımsız doğrulayıcının bulguları.
+- **Sonuç sözleşmesi (K-009).** Çalıştırıcı, planı ancak bağımsız doğrulamadan geçerse `COZULDU`, ihlal varsa `GECERSIZ_CIKTI` olarak raporlar. Plansız koşuda planlayıcının `ZAMAN_ASIMI` veya `COZUM_BULUNAMADI` durumu korunur. Geçersiz girdi `GECERSIZ_SENARYO`, beklenmeyen hata `HATA` olur. `known_unsolvable` kanıta dayalı ayrı bir senaryo alanıdır. Maliyetler doğrulanmış plan yoksa boş kalır.
+- **Sayaç sözleşmesi (K-009).** `low_level_expanded`, tüm A* çağrılarında komşuları üretilen düğümleri toplar. `high_level_nodes`, CBS kuyruğundan çıkarılıp çatışmayı çözmek için dallandırılan düğümleri sayar. Çatışmasız son çözüm düğümü sayılmaz. Üretilen CT düğümleri izlenirse ayrı sayaç kullanılır. PP için üst seviye ölçümü uygulanamaz.
+- **Deneyler.** Protokolün ve raporlama koşullarının asıl kaydı [G-005 deney planıdır](hafta-06/g-005-deney-plani.md). [Deney kayıtları](deneyler.md) uygulama ve koşu kanıtlarını izler.
 
-## Doğrulama bekleyen iddialar
+## Uygulama durumu — G-008
 
-Başlangıç belgesindeki CBS çözüm/optimallik garantileri, belirli harita boyutlarının uygunluğu ve ajan sayısına bağlı performans ifadeleri araştırma ve deneyle desteklenmelidir. Bunları ölçülmüş sonuç olarak kullanma. Algoritmanın çözüm bulamaması tek başına senaryonun çözümsüzlüğünü kanıtlamaz.
+[PR #8](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/8) ile `mapf/core/grid.py` ve `mapf/core/scenario.py` ana dala alındı. JSON'daki diziler içeride değiştirilemez tuple olarak tutulur. G-003'te önerilen `blocked` dizisi yerine engel sorgusu doğrudan `rows[y][x]` üzerinden `is_free` ile yapılır; NumPy bağımlılığı yoktur. Bu iç temsil, kabul edilen harita/koordinat sözleşmesini korur. `load_scenario` yapı hatalarını `ScenarioFormatError` ile, `check_scenario` V1–V3 ve kimlik ihlallerini hata listesiyle bildirir. Geçerli girdi çok ajanlı çözüm garantisi değildir. Doğrulanmış test komutları README'dedir.
+
+## Uygulama durumu — G-009
+
+[PR #9](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/9) ile `mapf/validate.py` ana dala alındı. Doğrulayıcı çekirdek veri tiplerini kullanır, hareketleri ve çatışmaları denetler ve geçerli planın maliyetini rotadan hesaplar. Plan JSON'u ile doğrudan doğrulama çağrısının hata davranışı ve rapor alanları [G-003'te](hafta-06/g-003-veri-sozlesmeleri.md#bağımsız-doğrulayıcı) tanımlanır.
+
+## Uygulama durumu — G-010
+
+[PR #10](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/10) dört senaryo dosyasını ve `tests/oracle.py` referans çözücüsünü ana dala aldı. Referans çözücü küçük senaryolarda bütün ajanların ortak durumlarını Dijkstra ile tarar ve bağımsız doğrulayıcıyla karşılaştırılır. Hedefte başlayan ajan `t=0`'da kalıcı varış yapabilir veya daha sonra ayrılabilir. Arama uzayının tükenmesi çözümsüzlüğü kanıtlar. Durum sınırının aşılması arama hatası olarak bildirilir.
+
+## Uygulama durumu — G-011
+
+[PR #11](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/11) kısıt ve rezervasyon tablolarını, Manhattan ve BFS sezgisellerini ve tek ajanlı uzay-zaman A*'ı ana dala aldı. R8 sınırı ve R13 varsayılan ufku [yukarıdaki kurallarla](#kısıtların-zamanı-ve-arama-ufku) uyumludur. Arama girişleri, süre ve sayaç davranışı [G-003](hafta-06/g-003-veri-sozlesmeleri.md#uzay-zaman-a) içinde tanımlanır.

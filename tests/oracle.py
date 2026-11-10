@@ -10,12 +10,13 @@ Kurallar doğrulayıcıyla aynıdır (G-002): bekle + 4 yön; düğüm ve kenar
 ayrılabilir.
 
 Maliyet modeli (R9): Her ajanın "kalıcı vardı" bayrağı vardır. Ajan hedefteyken
-bayrağı açabilir; açıldıktan sonra hedefte beklemek zorundadır. Her adımda
-bayrağı kapalı ajan sayısı kadar maliyet eklenir. Böylece C_i tam olarak
-"hedefe son kez varılan zaman" olur.
+bayrağı açabilir; açıldıktan sonra hedefte beklemek zorundadır. Başlangıçta
+hedefte olan ajan t=0'da bayrağını açabilir veya kapalı tutup daha sonra
+yol verebilir. Her adımda bayrağı kapalı ajan sayısı kadar
+maliyet eklenir. Böylece C_i kalıcı varış zamanına eşit olur.
 
-Durum uzayı sonlu olduğu için arama çözüm bulamadan biterse senaryo kanıtlı
-olarak çözümsüzdür (COZUMSUZ).
+Durum uzayı tükenirse senaryo kanıtlı olarak çözümsüzdür. Durum sınırı
+aşılırsa arama hata verir ve çözümsüzlük sonucu üretmez.
 """
 
 from __future__ import annotations
@@ -29,17 +30,18 @@ MAX_STATES = 2_000_000
 
 
 def solve_optimal(scenario: Scenario) -> tuple[int, dict[int, list[tuple[int, int]]]] | None:
-    """(SoC, plan) döndürür; çözüm yoksa None."""
+    """(SoC, plan) döndürür. Arama uzayı tükenirse None döndürür."""
     grid = scenario.grid
     agents = sorted(scenario.agents, key=lambda a: a.id)
     goals = tuple(a.goal for a in agents)
     k = len(agents)
 
-    start = (tuple(a.start for a in agents), tuple(False for _ in agents))
-    dist = {start: 0}
-    parent: dict = {start: None}
+    start_positions = tuple(a.start for a in agents)
+    initial_flags = [(False, True) if a.start == a.goal else (False,) for a in agents]
+    dist = {(start_positions, flags): 0 for flags in itertools.product(*initial_flags)}
+    parent = dict.fromkeys(dist)
     tie = itertools.count()
-    heap = [(0, next(tie), start)]
+    heap = [(0, next(tie), state) for state in dist]
 
     while heap:
         cost, _, state = heapq.heappop(heap)
@@ -92,8 +94,7 @@ def _build_plan(parent, state, agents):
         states.append(state)
         state = parent[state]
     states.reverse()
-    # İlk durum (t=0) ile bayrağın açıldığı adım aynı konumu tekrarlayabilir;
-    # rota = her ajanın konum dizisi, sondaki hedef beklemeleri kırpılır.
+    # Her ajanın konum dizisinden kalıcı varış sonrası hedef beklemelerini kırp.
     plan = {}
     for idx, agent in enumerate(agents):
         path = [s[0][idx] for s in states]

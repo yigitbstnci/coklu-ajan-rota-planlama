@@ -32,14 +32,11 @@ BULUNDU = "BULUNDU"
 YOL_YOK = "YOL_YOK"  # ufuk içinde açık liste tükendi; çözümsüzlük kanıtı değildir
 ZAMAN_ASIMI = "ZAMAN_ASIMI"
 
-_DEADLINE_CHECK_EVERY = 256
-
-
 @dataclass(frozen=True)
 class SearchResult:
     status: str
     path: list[Cell] | None
-    expanded: int  # açık listeden çıkarılıp komşuları üretilen düğüm sayısı
+    expanded: int  # ardılları aranan düğüm sayısı (hedef ve ufuk kesimleri hariç)
     generated: int  # açık listeye eklenen düğüm sayısı (başlangıç dahil)
 
     @property
@@ -62,8 +59,11 @@ def space_time_astar(
 ) -> SearchResult:
     """Tek ajan için kısıtlara uyan en erken varış rotasını bulur.
 
-    ``deadline`` bir ``time.perf_counter()`` değeridir; geçilirse ZAMAN_ASIMI.
+    ``deadline`` bir ``time.perf_counter()`` değeridir; ulaşılırsa ZAMAN_ASIMI.
     """
+    if deadline is not None and time.perf_counter() >= deadline:
+        return SearchResult(ZAMAN_ASIMI, None, 0, 0)
+
     h = heuristic or manhattan(goal)
     if t_max is None:
         t_max = default_t_max(grid, constraints)
@@ -86,7 +86,12 @@ def space_time_astar(
     expanded = 0
     generated = 1
 
-    while open_heap:
+    while True:
+        if deadline is not None and time.perf_counter() >= deadline:
+            return SearchResult(ZAMAN_ASIMI, None, expanded, generated)
+        if not open_heap:
+            return SearchResult(YOL_YOK, None, expanded, generated)
+
         _, _, _, state = heapq.heappop(open_heap)
         if state in closed:
             continue
@@ -95,14 +100,11 @@ def space_time_astar(
         if cell == goal and t > goal_free_after:
             return SearchResult(BULUNDU, _reconstruct(parent, state), expanded, generated)
 
-        closed.add(state)
-        expanded += 1
-        if deadline is not None and expanded % _DEADLINE_CHECK_EVERY == 0 and time.perf_counter() > deadline:
-            return SearchResult(ZAMAN_ASIMI, None, expanded, generated)
-
         nt = t + 1
         if nt > t_max:
             continue
+        closed.add(state)
+        expanded += 1
         for dx, dy in MOVES:
             nxt = (cell[0] + dx, cell[1] + dy)
             if not grid.is_free(nxt):
@@ -121,8 +123,6 @@ def space_time_astar(
             # Öncelik: f, sonra -g (büyük g önce), sonra ekleme sırası.
             heapq.heappush(open_heap, (nt + hn, -nt, next(tie), new_state))
             generated += 1
-
-    return SearchResult(YOL_YOK, None, expanded, generated)
 
 
 def _reconstruct(parent, state) -> list[Cell]:

@@ -1,16 +1,12 @@
 # Deney Kayıtları
 
-Henüz gerçekleştirilmiş deney yok. Bu belge deney protokolünü ve gerçekleştirilen koşuların kayıtlarını tutacak. Başlangıç belgesindeki sayılar plan önerisidir; sonuç değildir.
+Henüz gerçekleştirilmiş deney yok. Bu belge deney protokolünü ve gerçekleştirilen koşuların kayıtlarını tutacak. Planlanan ve gerçekleşen koşular ayrı izlenir.
 
-## Protokol taslağı
+## Güncel protokol
 
-- Kaynak önerisi: 32×32 haritalar; rastgele engel, depo ve darboğaz düzenleri; %10/%20/%30 engel oranları; 2/4/8/12/16/20 ajan; 30 saniye zaman sınırı.
-- Aynı karşılaştırmada iki yöntem aynı haritayı, ajan başlangıç/hedeflerini, maliyet modelini ve zaman sınırını kullanmalı.
-- Tohumlar, senaryo üretimi, tekrar sayısı, çalışma ortamı ve yöntemlerin seçenekleri önceden kaydedilmeli. Rastgele üretimin yeniden oluşturulamadığı durumlar için gerçek senaryo verisi de saklanmalı.
-- Başarı yalnızca bağımsız rota/çatışma doğrulamasından geçen çözüm için sayılmalı. Doğrulayıcı henüz uygulanmadı.
-- Başarı oranının paydası, süre ölçümünün kapsamı, düğüm sayacının hangi seviyeye ait olduğu, toplam yol maliyetinde bekleme/hedef sonrası davranışı ve tekrarların özetlenme yöntemi G-005 kapsamında kesinleştirilecek.
-- Zaman aşımı, uygulama hatası, arama ufku sınırı ve algoritmanın çözüm bulamaması ayrı kaydedilmeli. Çözümsüzlük ancak dayanak/kanıt varsa bu adla raporlanmalı.
-- Başarısız koşulara sıfır yol maliyeti yazılmamalı; ortak çözülen senaryolarla yapılan maliyet karşılaştırmasının kapsamı açık olmalı.
+[PR #23](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/23) ile alınan [G-005 deney planı](hafta-06/g-005-deney-plani.md), matris, sabit ayarlar, tekrar üretim bilgileri ve raporlamanın asıl kaydıdır. Plan **6 pilot + 54 ana = 60 koşu** içerir. Manhattan sezgiseli ve PP için ajan kimliği sırası sabittir. BFS ve diğer sıralar ek deney kapsamındadır. S-003-cep [G-007 araştırma örneği](hafta-06/g-007-algoritmalar.md) olarak kalır.
+
+[Ortak tasarım](tasarim.md#koşu-sonucu-ve-ölçümler) koşu durumu, ayrı senaryo bilgisi ve sayaç sözleşmesini tanımlar. S-001 için **SoC 9, makespan 5** el hesabıdır. Pilot ve ana deneyler uygulama doğrulandıktan sonra kaydedilecek.
 
 ## Deney şablonu
 
