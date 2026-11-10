@@ -54,7 +54,7 @@ Zamanlanmış kontrol ve GitHub auto-merge kullanılmaz. İnsan incelemesi gerek
 
 ## Çalıştırma
 
-G-008 ile harita/ajan/senaryo veri katmanı ana dala alındı ([PR #8](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/8)). Henüz rota planlayan komut satırı uygulaması yok.
+G-008 ile harita/ajan/senaryo veri katmanı ana dala alındı ([PR #8](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/8)). Öncelikli planlama ([PR #12](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/12)) ve komut satırı çalıştırıcısı ([PR #13](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/13)) ile bir senaryo tek komutla planlanıp bağımsız olarak doğrulanabilir.
 
 Python 3.10 veya üstü gerekir. Depo kökünde ayrı bir ortam oluşturup testleri çalıştır:
 
@@ -66,3 +66,67 @@ python -m pytest -q
 ```
 
 Windows'ta ortam etkinleştirme komutu `.venv\Scripts\activate` olur. G-011 entegrasyonunda macOS/Python 3.13.2 ile 430 test geçti. Testler veri katmanını, bağımsız doğrulayıcıyı, referans çözücüyü, kısıtları ve uzay-zaman A*'ı kapsar.
+
+### Bir senaryoyu çalıştırmak
+
+```sh
+python -m mapf scenarios/S-001.json --agents 0     # tek ajan (S-001'in A ajanı)
+python -m mapf scenarios/S-001.json                # iki ajan, öncelikli planlama (PP)
+python -m mapf scenarios/S-001.json --frames       # her zaman adımında haritayı çiz
+python -m mapf scenarios/S-001.json --json sonuc.json
+python -m mapf --help                              # bütün seçenekler
+```
+
+Seçenekler: `--planner pp`, `--heuristic manhattan|bfs`, `--priority id|longest_first`, `--time-limit SN` (varsayılan 30, duvar saati). Planlayıcının döndürdüğü plan her zaman bağımsız doğrulayıcıdan geçirilir. Durumlar [K-009](docs/kararlar.md#k-009--koşu-durumu-ve-genişletme-sayaçları) ile aynıdır: `COZULDU`, `COZUM_BULUNAMADI`, `ZAMAN_ASIMI`, `GECERSIZ_CIKTI`, `GECERSIZ_SENARYO`, `HATA`. Senaryonun kanıtlı çözümsüz olması (`known_unsolvable`) koşunun durumunu değiştirmez; çıktıda ayrı bir "Senaryo etiketi" satırı, JSON'da ayrı bir `known_unsolvable` alanı olarak verilir. Çıkış kodu 0 koşunun tamamlandığını (`COZULDU`, `COZUM_BULUNAMADI`, `ZAMAN_ASIMI`), 1 geçersiz senaryo, geçersiz çıktı ya da hata olduğunu gösterir.
+
+Örnek, tek ajan (`python -m mapf scenarios/S-001.json --agents 0`):
+
+```
+Senaryo: S-001[A] (5x5, 1 ajan)
+Planlayıcı: pp (sezgisel: manhattan, öncelik: id)
+
+Harita (büyük harf = başlangıç, küçük harf = hedef):
+  .....
+  .#.#.
+  A...a
+  .#.#.
+  .....
+
+Sonuç: COZULDU
+  SoC = 4, makespan = 4
+  ...
+Rota haritada (* = geçilen hücre):
+  .....
+  .#.#.
+  A***a
+  .#.#.
+  .....
+```
+
+Örnek, iki ajan (`python -m mapf scenarios/S-001.json`): B, (2,1)'de bir adım bekler; A merkezden t=2'de, B t=3'te geçer.
+
+```
+Sonuç: COZULDU
+  SoC = 9, makespan = 5
+  ...
+Rotalar:
+   t |    A     |    B
+   0 |  (0,2)   |  (2,0)
+   1 |  (1,2)   |  (2,1)
+   2 |  (2,2)   |  (2,1)
+   3 |  (3,2)   |  (2,2)
+   4 |  (4,2)   |  (2,3)
+   5 |  (4,2).  |  (2,4)
+```
+
+Satır sonundaki nokta, ajanın rotasını bitirip hedefinde beklediğini gösterir.
+
+| Yol | İçerik |
+| --- | --- |
+| `mapf/core/` | Harita, senaryo, kısıtlar (`ConstraintTable`), sonuç durumları |
+| `mapf/search/` | Sezgiseller (Manhattan, BFS) ve uzay-zaman A* |
+| `mapf/planners/` | Koordinatörler: `prioritized.py` (PP); CBS buraya eklenecek |
+| `mapf/validate.py` | Bağımsız plan doğrulayıcı (planlayıcı kodunu içe aktarmaz) |
+| `mapf/runner.py` | Senaryo → planlayıcı → doğrulama akışı ve nihai durum |
+| `scenarios/` | Elle kurulmuş senaryolar ve beklenen optimal maliyetleri |
+| `tests/` | Testler; `tests/oracle.py` küçük senaryolar için kesin referans çözücü |

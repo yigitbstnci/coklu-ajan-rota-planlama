@@ -6,7 +6,7 @@
     python -m mapf scenarios/S-003-cep.json --frames    # her zaman adımını çiz
     python -m mapf scenarios/S-001.json --json sonuc.json
 
-Çıkış kodu: 0 = koşu tamamlandı (COZULDU, COZUM_BULUNAMADI, ZAMAN_ASIMI, COZUMSUZ);
+Çıkış kodu: 0 = koşu tamamlandı (COZULDU, COZUM_BULUNAMADI, ZAMAN_ASIMI);
 1 = GECERSIZ_SENARYO, GECERSIZ_CIKTI veya HATA; 2 = dosya/argüman hatası.
 """
 
@@ -23,7 +23,7 @@ from mapf.planners.prioritized import PRIORITIES
 from mapf.runner import RunResult, run_scenario, select_agents
 from mapf.search.heuristics import NAMES as HEURISTICS
 
-OK_STATUSES = {status.COZULDU, status.COZUM_BULUNAMADI, status.ZAMAN_ASIMI, status.COZUMSUZ}
+OK_STATUSES = {status.COZULDU, status.COZUM_BULUNAMADI, status.ZAMAN_ASIMI}
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -84,6 +84,9 @@ def render(scenario: Scenario, result: RunResult, options: dict, frames: bool = 
     starts, goals = _marks(scenario)
     out.append(_indent(grid.render({**goals, **starts})))
     out += ["", f"Sonuç: {result.status}"]
+    if result.known_unsolvable:
+        # Senaryo etiketi; koşunun sonucunu değiştirmez (K-009).
+        out.append("  Senaryo etiketi: kanıtlı çözümsüz (known_unsolvable)")
 
     if result.status == status.COZULDU:
         out.append(f"  SoC = {result.soc}, makespan = {result.makespan}")
@@ -103,9 +106,8 @@ def render(scenario: Scenario, result: RunResult, options: dict, frames: bool = 
         )
         if pr.info.get("failed_agent") is not None:
             failed = next(a for a in scenario.agents if a.id == pr.info["failed_agent"])
-            out.append(f"  Yol bulunamayan ajan: {failed.label} (öncelik sırası: {pr.info.get('priority_order')})")
-        if scenario.known_unsolvable and result.status == status.COZUMSUZ:
-            out.append("  Senaryo kanıtlı olarak çözümsüz (known_unsolvable).")
+            label = "Süre dolduğunda planlanan ajan" if pr.status == status.ZAMAN_ASIMI else "Yol bulunamayan ajan"
+            out.append(f"  {label}: {failed.label} (öncelik sırası: {pr.info.get('priority_order')})")
 
     if result.status == status.COZULDU:
         out += ["", "Rotalar:"] + _path_table(scenario, pr.plan)

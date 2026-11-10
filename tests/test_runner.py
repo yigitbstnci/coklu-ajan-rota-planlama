@@ -36,8 +36,37 @@ def test_cozum_bulunamadi_maliyet_yok():
     assert r.status == status.COZUM_BULUNAMADI and r.soc is None
 
 
-def test_bilinen_cozumsuz_senaryo():
-    assert run_scenario(scen("S-002-koridor")).status == status.COZUMSUZ
+def test_bilinen_cozumsuz_senaryoda_koşu_durumu_korunur():
+    # K-009: kanıtlı çözümsüzlük senaryo bilgisidir; koşunun durumu değiştirilmez.
+    r = run_scenario(scen("S-002-koridor"))
+    assert r.status == status.COZUM_BULUNAMADI
+    assert r.planner_result.status == status.COZUM_BULUNAMADI
+    assert r.known_unsolvable is True
+    assert r.soc is None and r.makespan is None
+
+
+def test_regresyon_s002_zaman_asimi_korunur():
+    # İnceleme bulgusu (PR #13): S-002, time_limit_s=0 ile planlayıcıda ZAMAN_ASIMI
+    # iken çalıştırıcı COZUMSUZ raporluyordu. Zaman aşımı aynen korunmalı.
+    r = run_scenario(scen("S-002-koridor"), time_limit_s=0)
+    assert r.planner_result.status == status.ZAMAN_ASIMI
+    assert r.status == status.ZAMAN_ASIMI
+    assert r.known_unsolvable is True
+    d = r.to_dict()
+    assert d["status"] == "ZAMAN_ASIMI" and d["known_unsolvable"] is True
+    assert d["soc"] is None and d["makespan"] is None
+
+
+@pytest.mark.parametrize("path", sorted((ROOT / "scenarios").glob("*.json")), ids=lambda p: p.stem)
+@pytest.mark.parametrize("limit", [0, 30])
+def test_calistirici_hicbir_senaryoda_cozumsuz_uretmez(path, limit):
+    s = load_scenario(path)
+    r = run_scenario(s, time_limit_s=limit)
+    assert r.status != status.COZUMSUZ
+    assert r.known_unsolvable is s.known_unsolvable
+    assert r.to_dict()["known_unsolvable"] is s.known_unsolvable
+    if r.planner_result is not None and r.planner_result.plan is None:
+        assert r.status == r.planner_result.status  # plansız koşuda durum aynen korunur
 
 
 def test_gecersiz_senaryo_planlayici_calismaz():
@@ -112,6 +141,30 @@ def test_cli_kareler(capsys):
 def test_cli_cozum_bulunamadi_cikis_0(capsys):
     code = cli.main([str(ROOT / "scenarios" / "S-003-cep.json")])
     assert code == 0 and "Yol bulunamayan ajan: B" in capsys.readouterr().out
+
+
+def test_cli_bilinen_cozumsuz_etiket_ayri_satirda(capsys):
+    code = cli.main([str(ROOT / "scenarios" / "S-002-koridor.json")])
+    out = capsys.readouterr().out
+    assert code == 0
+    assert "Sonuç: COZUM_BULUNAMADI" in out
+    assert "Senaryo etiketi: kanıtlı çözümsüz (known_unsolvable)" in out
+    assert "COZUMSUZ" not in out
+
+
+def test_cli_bilinen_cozumsuz_zaman_asimi(capsys, tmp_path):
+    target = tmp_path / "s002.json"
+    code = cli.main([str(ROOT / "scenarios" / "S-002-koridor.json"), "--time-limit", "0", "--json", str(target)])
+    out = capsys.readouterr().out
+    assert code == 0 and "Sonuç: ZAMAN_ASIMI" in out
+    assert "Süre dolduğunda planlanan ajan: A" in out and "Yol bulunamayan" not in out
+    data = json.loads(target.read_text(encoding="utf-8"))
+    assert data["status"] == "ZAMAN_ASIMI" and data["known_unsolvable"] is True
+
+
+def test_cli_cozulebilir_senaryoda_etiket_satiri_yok(capsys):
+    cli.main([str(S001)])
+    assert "Senaryo etiketi" not in capsys.readouterr().out
 
 
 def test_cli_dosya_yok(capsys):

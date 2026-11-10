@@ -5,8 +5,10 @@ Nihai durum G-003 Bölüm 4'teki akışa göre burada verilir:
     check_scenario --hata--> GECERSIZ_SENARYO
     planner.plan  --istisna--> HATA
     plan var      --> validate --> COZULDU | GECERSIZ_CIKTI
-    plan yok      --> COZUM_BULUNAMADI | ZAMAN_ASIMI
-                      (senaryo known_unsolvable ise COZUMSUZ)
+    plan yok      --> COZUM_BULUNAMADI | ZAMAN_ASIMI (planlayıcının durumu aynen)
+
+Kanıtlı çözümsüzlük koşunun değil senaryonun bilgisidir (K-009): durum
+değiştirilmez, ``known_unsolvable`` sonuçta ayrı bir alan olarak raporlanır.
 
 Deney altyapısı da bu fonksiyonu kullanacak; iki yöntem aynı akıştan geçer.
 """
@@ -34,6 +36,7 @@ class RunResult:
     scenario_errors: list[str] | None = None
     error: str | None = None
     wall_time_s: float = 0.0
+    known_unsolvable: bool = False  # senaryo etiketi; koşu durumunu etkilemez (K-009)
 
     @property
     def soc(self) -> int | None:
@@ -49,6 +52,7 @@ class RunResult:
             "scenario": self.scenario_id,
             "planner": self.planner,
             "status": self.status,
+            "known_unsolvable": self.known_unsolvable,
             "soc": self.soc,
             "makespan": self.makespan,
             "planner_status": pr.status if pr else None,
@@ -80,7 +84,9 @@ def run_scenario(
     options: dict[str, Any] | None = None,
 ) -> RunResult:
     started = time.perf_counter()
-    result = RunResult(scenario_id=scenario.id, planner=planner, status=status.HATA)
+    result = RunResult(
+        scenario_id=scenario.id, planner=planner, status=status.HATA, known_unsolvable=scenario.known_unsolvable
+    )
 
     errors = check_scenario(scenario)
     if errors:
@@ -98,10 +104,8 @@ def run_scenario(
             if pr.plan is not None:
                 result.report = validate(scenario, pr.plan)
                 result.status = status.COZULDU if result.report.valid else status.GECERSIZ_CIKTI
-            elif scenario.known_unsolvable:
-                result.status = status.COZUMSUZ
             else:
-                result.status = pr.status
+                result.status = pr.status  # ZAMAN_ASIMI / COZUM_BULUNAMADI korunur
 
     result.wall_time_s = time.perf_counter() - started
     return result
