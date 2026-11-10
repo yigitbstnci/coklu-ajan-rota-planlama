@@ -52,3 +52,9 @@ Bu belge [G-002 problem kurallarını](hafta-06/g-002-problem-kurallari.md), [G-
 ## Uygulama durumu — G-011
 
 [PR #11](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/11) kısıt ve rezervasyon tablolarını, Manhattan ve BFS sezgisellerini ve tek ajanlı uzay-zaman A*'ı ana dala aldı. R8 sınırı ve R13 varsayılan ufku [yukarıdaki kurallarla](#kısıtların-zamanı-ve-arama-ufku) uyumludur. Arama girişleri, süre ve sayaç davranışı [G-003](hafta-06/g-003-veri-sozlesmeleri.md#uzay-zaman-a) içinde tanımlanır.
+
+## Uygulama durumu — G-012 ve G-013
+
+- `tek` ortak A*'ı doğrudan çağırır. `pp` aynı A*'ı önceki ajanların sabit rotaları ve kalıcı hedef rezervasyonlarıyla çağırır. Çözülebilir S-003-cep örneğinde PP'nin iki sırada da `COZUM_BULUNAMADI` vermesi yöntemin sıra bağımlılığını gösterir.
+- PP varsayılan olarak Manhattan, ajan kimliği sırası ve 30 saniye kullanır. BFS, `longest_first` ve API'de açık kimlik listesi ek seçeneklerdir. A* sayaçları toplanır. `high_level_nodes` PP ve tek ajan için `None` olur. Ana deney matrisi [G-005](hafta-06/g-005-deney-plani.md) altında tanımlanır.
+- İki koordinatör aynı `PlannerResult`, çalıştırıcı ve bağımsız doğrulayıcıyı kullanır. `known_unsolvable` terminal ve JSON çıktısında ayrı senaryo alanıdır. [Doğrulanmış komutlar](../README.md#çalıştırma).

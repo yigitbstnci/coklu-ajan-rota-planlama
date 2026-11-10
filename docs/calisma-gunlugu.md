@@ -157,3 +157,10 @@ Yiğit’in isteğiyle [#36](https://github.com/yigitbstnci/coklu-ajan-rota-plan
 ## 2026-11-11 — G-015 manuel kabul sonucu
 
 Berkay, Windows PowerShell ve Python 3.14.6 ile PR #13'ün `cfc575d` prototipinde S-001'i terminalde sınadı. Tek ajan beş karede SoC 4 ve makespan 4 verdi. İki ajan altı karede SoC 9 ve makespan 5 verdi; B'nin beklemesi t=2 ve t=3 karelerinde görüldü. [Manuel kabul çıktısı](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/36#issuecomment-6777317956) kaydedildi.
+
+## 2026-11-11 — 7. hafta A ve B aşamalarının entegrasyonu
+
+- Katkı: Berkay #41, #12 ve #13’ü hazırladı. Kullanıcı komutuyla Codex görev ölçütlerini karşılaştırdı, güncel ana dalla çakışmaları çözdü ve doğrulamaları çalıştırdı.
+- Yapılan: Tek ajan çıktısında boş ajan adı kimlikle gösterildi. PP kaydı tek ajan çağrısında yüklenmeyecek biçimde eklendi. Çok ajanlı CLI, ortak çalıştırıcıyı kullanıyor ve `--planner pp` ile seçiliyor. Geçici `COZUMSUZ` koşu adı kaldırıldı.
+- Doğrulama: macOS, Python 3.13.2 ve pytest 9.2.0. #41 için 477, #12 için 503, #13 için 515 test geçti. S-001 tek ajan SoC 4 / makespan 4, iki ajan SoC 9 / makespan 5. S-002 zaman aşımı ve çözüm bulunamadı durumları ayrı kanıt etiketiyle raporlandı. S-003 PP sonucunda senaryo kanıtı üretilmedi.
+- Kayıt: [7. hafta bütünleştirme kanıtı](is-takibi.md#7-hafta--bütünleştirme-kanıtı). Birleştirme PR üzerinden K-012 kuralıyla yapıldı.
