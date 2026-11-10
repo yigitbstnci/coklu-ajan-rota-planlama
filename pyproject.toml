@@ -1,0 +1,13 @@
+[project]
+name = "mapf"
+version = "0.1.0"
+description = "Çoklu ajan rota planlama: Prioritized Planning ve CBS karşılaştırması"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
