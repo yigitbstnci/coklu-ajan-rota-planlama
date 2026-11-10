@@ -8,7 +8,7 @@ Ekip işleri farklı alanlardan görev bazında üstlenir (K-010). İş alanlar�
 
 ## Genel yol haritası — 6–12. haftalar
 
-**Güncel aşama: 7. hafta.** 6. haftanın teslimleri, ekip teyidi ve kapanış kayıtları tamamlandı (#14, #30). Kod işleri aşağıdaki iki aşamada yürütülecek; henüz uygulama entegrasyonu tamamlanmadı.
+**Güncel aşama: 7. hafta.** 6. haftanın teslimleri ve ekip teyidi tamamlandı (#14, #30). Tek ajanlı bütün ve çok ajanlı PP prototipi ana dala alındı.
 
 Proje: Çoklu Ajan Rota Planlama. Hedef: 6–12. haftaları kapsayan takvimin sonunda, 13. haftaya sunuma hazır girmek. Kullanıcının isteğiyle 8. hafta vizeye ayrılmıştır; altı aktif proje haftası vardır. Aşağıdaki takvim önerilen yol haritasıdır; tamamlanmış işleri göstermez.
 
@@ -140,11 +140,15 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 | B | G-012 · Öncelikli planlama | [#19](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/19) | PR #12 |
 | B — bütünleştirme | G-013 · Çok ajanlı çalıştırma ve gösterim | [#20](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/20) | PR #13; #32 ve G-012 sonrası |
 
-**Çalışma sırası ile PR taban zinciri farklıdır.** Mevcut PR'lar #8 → #9 → #10 → #11 → #12 → #13 şeklinde birbirinin dalına açılmıştır. Bu, tüm geliştirme işlerinin sırayla yapılmasını gerektirmez. Mevcut katkılar korunur; #8–#11 sırayla incelenip ana dala alınırken her PR'ın tabanı ve kalan farkı yeniden kontrol edilir. Sonra #32'nin tek ajan teslimi, ardından #12 ve #13 değerlendirilir. #13 yalnızca tabloda öne taşınmaz: çalıştırıcı PP kayıt tablosuna, komut arayüzü PP öncelik seçeneklerine bağlıdır. Ayrıntılı ayrıştırma ölçütleri #32'dedir. Tek ajan ayrıştırması PR #41’de incelemede.
+**Çalışma sırası ile PR taban zinciri farklıydı.** İlk katkılar #8–#13 zincirine açıldı. Entegrasyonda önce #8–#11, sonra PP’den bağımsız #41 ve ardından #12 ile #13 ana dala alındı. #13’ün farkı, #41’in üzerine çok ajanlı kullanım ve ilgili testleri ekleyecek biçimde güncellendi.
 
 **Dört kişilik paylaşım:** Veri/senaryo (G-008/G-010), doğrulayıcı (G-009), A* (G-011), çalıştırma entegrasyonu (G-013) ayrı iş paketleridir. İnsan sorumlular henüz atanmadı; işi üstlenen kişi ilgili issue'ya kaydedilir. Mevcut katkılar yeniden yaptırılmaz; üstlenen kişi kodu anlayıp test eder ve eksikleri tamamlar. A aşamasından sonra PP ve çok ajan entegrasyonu görev bazında paylaşılır.
 
-Berkay mevcut kod PR'larının yazarıdır. Kod zinciri incelemededir; bu plan kodların doğrulandığı anlamına gelmez. G-013'ün koşu durumunu `known_unsolvable` nedeniyle değiştirmeme ve regresyon testi şartı hem #32 hem #20 için geçerlidir (K-009).
+### 7. hafta — bütünleştirme kanıtı
+
+- **G-013 tek ajan alt görevi (#32) tamamlandı.** Berkay’ın [PR #41’i](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/41) `fefe882` ile birleşti. 477 test geçti. S-001 A ajanı PP modülü yüklenmeden doğrulandı (SoC 4, makespan 4). Başlangıçta hedefte kalma, geçersiz girdi ve zaman aşımı sınandı.
+- **G-012 öncelikli planlama (#19) tamamlandı.** Berkay’ın [PR #12’si](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/12) `5f77d18` ile birleşti. 503 test geçti. S-001 doğrulandı; çözülebilir S-003-cep için PP sonucu `COZUM_BULUNAMADI`. G-005 seçenekleri ve K-009 sayaçları [tasarımda](tasarim.md#uygulama-durumu--g-012-ve-g-013) kayıtlı.
+- **G-013 çok ajanlı çalıştırma (#20) tamamlandı.** Berkay’ın [PR #13’ü](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/13) `ccf7d73` ile birleşti. 515 test geçti. S-001 tek ve iki ajan komutları çalıştı. S-002’nin zaman aşımı ve çözüm bulunamadı durumları korunurken kanıt etiketi ayrı raporlandı.
 
 ## Yeni iş kaydı
 

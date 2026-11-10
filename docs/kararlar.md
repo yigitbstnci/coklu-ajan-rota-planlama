@@ -76,7 +76,7 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 
 ## K-009 — Koşu durumu ve genişletme sayaçları
 
-- Tarih ve durum: 2026-11-10. #14 talebiyle belge sözleşmesine işlendi. Kod uyarlaması bekliyor.
+- Tarih ve durum: 2026-11-10. #14 talebiyle belge sözleşmesine işlendi. Tek ajan ve PP çalıştırıcısında uygulama 2026-11-11’de #41, #12 ve #13 ile doğrulandı. CBS üst seviye sayacı CBS uygulamasında doğrulanacak.
 - Seçenekler: Kanıtlı senaryoda koşu durumunu `COZUMSUZ` yapmak veya senaryo bilgisini ayrı taşımak. CBS için üretilen, kuyruktan alınan veya dallandırılan düğümleri saymak.
 - Karar ve gerekçe: `known_unsolvable` ayrı tutulur, koşunun gerçek durumu korunur. Böylece süre sınırında duran koşular doğru sayılır. `high_level_nodes` yalnızca dallandırılan CBS düğümlerini sayar, PP için uygulanamaz. Bu sayaç çatışma çözmek için yapılan üst seviye işi ölçer.
 - Etki: G-002, G-003, G-005 ve G-007; G-013 çalıştırıcısı ve deney çıktısı. [#20](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/20) PR #13'teki durum değişimini ve regresyon testini izler.
@@ -89,7 +89,7 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 
 ## K-011 — 7. haftada önce tek ajanlı bütün
 
-- Tarih ve durum: 2026-11-10. Kullanıcı kabul etti; görev planı güncellendi, kod ayrıştırması bekliyor.
+- Tarih ve durum: 2026-11-10. Kullanıcı kabul etti. Tek ajan ayrıştırması #41, PP ve çok ajan entegrasyonu #12 ve #13 ile 2026-11-11’de tamamlandı.
 - Bağlam: Mevcut PR taban zinciri, haftalık geliştirme sırası gibi sunulmuştu. G-013 tek ajan seçilse bile PP'ye bağlı olduğundan ilk çalışan bütün G-012'nin bitmesini bekliyordu.
 - Karar: A aşamasında veri okuma, bağımsız doğrulama, senaryolar ve ortak A* ile PP'den bağımsız tek ajan teslimi (#32); B aşamasında PP (#19) ve çok ajan entegrasyonu (#20). Mevcut PR'lar ve katkılar korunur. #13'ün tek ajan kısmı ayrı PR'a çıkarılır; çok ajan kısmı mevcut PR'da devam eder.
 - Gerekçe: İlk bütünün risklerini erken görmek ve dört iş paketinde paralel ilerlemek. PP tamamlanması 9. hafta, 8. hafta vize olarak kalır.
