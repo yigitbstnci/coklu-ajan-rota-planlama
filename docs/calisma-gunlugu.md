@@ -34,6 +34,31 @@ Bu belge anlamlı proje değişikliklerinin geçmişini tutar. Güncel iş durum
 - Doğrulama: GitHub görünürlüğü özel, varsayılan dal main; ilk yükleme commit'i `c1dae16` yerel ve uzakta eşleşti. 10 dosya sürüm kontrolünde; .DS_Store dahil edilmedi. Belge bağlantıları kontrol edildi. Algoritma/test altyapısı henüz yok. Dal koruması veya CI kurulmuş olarak değerlendirilmemeli.
 - Sonraki adım: Ekip üyelerinin GitHub kullanıcı adlarıyla erişimleri düzenlemek ve görev atamalarını netleştirmek.
 
+## 2026-10-30 — Başlangıç durumunun netleştirilmesi
+
+- Katkı: Kullanıcının açıklaması üzerine Codex.
+- Güncel durum: Proje initial aşamasında; 6. hafta çalışmaları henüz başlamadı. Tamamlanan işler yalnızca repo ve dokümantasyon kurulumudur.
+- Çalışma modeli: Ana sorumluluk alanları ile haftalık dört kişilik iş dağılımı birlikte kullanılacak. Önceki 7. hafta örneği aktif görev ataması değildir.
+- Yapılan: README ve görev panosunda başlangıç aşaması açıkça belirtildi. Yerel değişiklikler `docs/baslangic-durumu` dalında hazırlandı; PR incelemesi veya ana dala birleştirme yapılmadı.
+- Sonraki adım: 6. haftanın kapsamını ekip için somut işlere bölmek.
+
+## 2026-10-30 — 6. haftanın dört paralel görevi
+
+- Katkı: Kullanıcının isteği üzerine Codex; ilgili karar K-003.
+- Yapılan: Problem kuralları (G-002), veri/arayüz tasarımı (G-003), algoritma araştırması (G-007) ve deney planı (G-005) için dört bağımsız başlangıç işi tanımlandı. GitHub issue #1–#4 açıldı; her biri ayrı teslim dosyası, ölçüt ve kapsam sınırlarına sahip.
+- Nasıl ve neden: Ortak başlangıç belgesiyle bağımsız taslaklar hazırlanacak; hafta ortası ve sonunda model/veri/algoritma/ölçüm uyumu sağlanacak. Ayrı teslim dosyaları dört kişinin ortak belgelerde çakışmasını önleyecek.
+- Durum: Dört issue açık, insan atamaları yok; görevler bekliyor. Başlangıç durumu düzeltmesi de bu plan dalına dahil edildi. Planı yayımlamak araştırma veya uygulama görevlerini tamamlamaz.
+- Doğrulama: Issue oluşturma yanıtlarında dört ayrı numara ve açık durum doğrulandı. Yerel belge bağlantıları ve değişiklik biçimi kontrol edildi; plan PR olarak yayımlanmak üzere hazırlandı. Kullanıcı PR kontrolü istemediği için inceleme veya birleştirme yapılmadı.
+- Sonraki adım: Kişi 1–4 rollerini gerçek üyelerle eşleştirmek ve plan PR'ını komutla incelemek.
+
+## 2026-11-10 — Ortak örnekle haftalık çalışma düzeni
+
+Kullanıcının kabul ettiği öneriler K-004 olarak kaydedildi. 6. haftaya ortak karar oturumu ve dört teslimin kullanacağı S-001 eklendi. 7. haftanın çıktısı tek ajan için senaryo okuma, A*, bağımsız doğrulama ve sonuç gösterimini birleştiren ilk çalışan bütün olarak somutlaştırıldı. Küçük PR’lar, komutla inceleme ve ekip içi kısa anlatım plana işlendi. S-001 başlangıç modeli öneridir ve oturum yapılmış olarak kaydedilmedi. Değişiklikler GitHub görevleri #1–#4 ve plan PR’ı #5 kapsamında yönetilir. Yerel belge bağlantıları ve S-001 aday rotalarının engel/çatışma örneği doğrulandı.
+
+## 2026-11-10 — Plan PR’ının birleştirme incelemesi
+
+Kullanıcının komutuyla [PR #5](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/5) incelendi. Yedi dosyalık plan/belge kapsamı, dört paralel görev, S-001, 7. hafta bütünleştirme hedefi ve README adlandırması taleplerle uyumlu bulundu. Yerel belge bağlantıları, değişiklik biçimi ve ortak senaryonun çatışma örneği doğrulandı. GitHub’da zorunlu CI kontrolü veya bekleyen inceleme talebi bulunmuyor. Birleştirme son sürüm kimliğiyle gerçekleştirilecek ve sonucu PR kaydında izlenecek. G-002, G-003, G-007 ve G-005 araştırma/teslim işleri bekliyor.
+
 ## Kayıt şablonu
 
 - Tarih ve kısa başlık:

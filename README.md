@@ -8,11 +8,13 @@ Bu proje, birden fazla robotun ızgara haritada çarpışmadan hedeflerine ulaş
 2. Güncel işleri ve bağımlılıkları [görev panosundan](docs/is-takibi.md) kontrol et.
 3. Bir tercihin nedenini [karar kaydından](docs/kararlar.md), yapılan değişiklikleri [çalışma günlüğünden](docs/calisma-gunlugu.md) takip et.
 4. Ölçüm düzeni ve sonuçlar için [deney kayıtlarını](docs/deneyler.md) kullan.
+5. İlk çalışma haftasının paralel görevleri için [6. hafta görev dağılımını](docs/hafta-06/README.md) aç.
 
 Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi, görev panosu güncel iş durumunu, günlük geçmişte yapılanları, deney kayıtları ise ölçüm kanıtını tutar.
 
 ## Mevcut durum
 
+- Proje başlangıç (initial) aşamasında; 6. haftanın çalışmaları henüz başlamadı. Repo ve belge düzeninin kurulmuş olması haftalık teknik hedeflerin tamamlandığı anlamına gelmez.
 - Başlangıç belgesi okundu ve dokümantasyon düzeni oluşturuldu.
 - Uygulama kodu, doğrulanmış çalıştırma komutu veya gerçekleştirilmiş deney henüz yok.
 - Kaynak belgedeki teknik öneriler ve performans iddiaları, uygulama ve araştırmayla doğrulanmayı bekliyor.
@@ -22,6 +24,8 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 
 Aşağıdaki alanlar iş bölümü önerisidir; kişi ataması veya kabul edilmiş sabit rol dağılımı değildir. Ekip üyeleri inceleme ve entegrasyon sırasında birbirinin alanına katkı verebilir.
 
+Çalışma modeli: Ana sorumluluk alanları korunur; her haftanın somut işleri, önceki haftanın gerçek çıktısına ve ekip üyelerinin müsaitliğine göre dört kişiye dağıtılır. Sohbette verilen 7. hafta dağılımı yalnızca örnektir; aktif veya atanmış görev değildir. [6. hafta dağılımı](docs/hafta-06/README.md) hazırdır; Kişi 1–4 geçici etiketlerdir ve gerçek isim atamaları beklenmektedir.
+
 | Önerilen iş alanı | Ana çıktı | İnsan sorumlu |
 | --- | --- | --- |
 | Ortam ve doğrulama | Harita üretimi, senaryo biçimi, bağımsız rota/çatışma doğrulayıcısı | Atanmadı |
@@ -29,7 +33,9 @@ Aşağıdaki alanlar iş bölümü önerisidir; kişi ataması veya kabul edilmi
 | CBS | Ortak yol bulucuyu kullanan CBS ve kısıt yönetimi | Atanmadı |
 | Deneyler ve raporlama | Tekrarlanabilir deney çalıştırma, sonuç analizi ve rapor bütünlüğü | Atanmadı |
 
-Her iş için görev panosuna tek sorumlu yazılır. PR incelemesini Codex, repo sahibinin komutuyla yürütür; ayrıca insan incelemesi gerekiyorsa gözden geçiren kaydedilir. Herkes yaptığı işin belgelerini günceller; dokümantasyon yalnızca raporlama alanına bırakılmaz. Ortak yol bulucu ve veri sözleşmeleri diğer alanların bağımlılıklarıdır.
+Her aktif hafta küçük PR’larla ilerlenir. Kullanıcı hafta ortasında ve sonunda inceleme komutu verebilir. Ekip haftalık kısa anlatımda birbirinin katkısını örnek üzerinden takip eder. 6. haftanın ortak başlangıcı ve 7. haftanın ilk çalışan bütün hedefi [S-001 belgesindedir](docs/hafta-06/ortak-senaryo.md).
+
+Her iş için görev panosuna tek sorumlu yazılır. PR incelemesini Agents, repo sahibinin komutuyla yürütür; ayrıca insan incelemesi gerekiyorsa gözden geçiren kaydedilir. Herkes yaptığı işin belgelerini günceller; dokümantasyon yalnızca raporlama alanına bırakılmaz. Ortak yol bulucu ve veri sözleşmeleri diğer alanların bağımlılıklarıdır.
 
 ### İş akışı
 
@@ -45,10 +51,10 @@ Ortak özel depo: [yigitbstnci/coklu-ajan-rota-planlama](https://github.com/yigi
 1. Güncel `main` dalından `g-002-kisa-aciklama` gibi görev kimlikli bir dal aç.
 2. Küçük değişikliklerle ilerle; kodla birlikte ilgili test ve belgeleri güncelle.
 3. `main` dalına PR aç; görev bağlantısını, karşılanan ölçütleri ve doğrulama sonuçlarını şablona yaz.
-4. Repo sahibi Codex'e “PR'ları kontrol et” komutu verir. Codex gereksinimleri, değişiklikleri ve kontrolleri inceler; eksik varsa PR'a geri bildirim yazar, uygunsa repo kurallarına uyarak incelenen sürümü birleştirir.
+4. Repo sahibi Agents üzerinden “PR'ları kontrol et” komutu verir. Agents gereksinimleri, değişiklikleri ve kontrolleri inceler; eksik varsa PR'a geri bildirim yazar, uygunsa repo kurallarına uyarak incelenen sürümü birleştirir.
 5. Birleştirme sonrasında görev kaydı ve çalışma günlüğü güncellenir; ekip güncel `main` üzerinden devam eder.
 
-Zamanlanmış kontrol ve GitHub auto-merge kullanılmaz. İnsan incelemesi gereken durumlarda bu şart korunur; Codex değerlendirmesi bağımsız bir insan hesabının onayı gibi gösterilmez. Ayrıntılı agent kuralları [AGENTS.md](AGENTS.md) dosyasındadır. Ekip üyelerinin repo erişimi, GitHub kullanıcı adları belirlendiğinde ayrıca düzenlenecek.
+Zamanlanmış kontrol ve GitHub auto-merge kullanılmaz. İnsan incelemesi gereken durumlarda bu şart korunur; Agents değerlendirmesi bağımsız bir insan hesabının onayı gibi gösterilmez. Ayrıntılı agent kuralları [AGENTS.md](AGENTS.md) dosyasındadır. Ekip üyelerinin repo erişimi, GitHub kullanıcı adları belirlendiğinde ayrıca düzenlenecek.
 
 ## Çalıştırma
 
