@@ -131,3 +131,10 @@ Yiğit’in talebiyle #14 belge entegrasyonu tamamlandıktan sonra kapatıldı. 
 - Yapılan: Referans çözücü hedefte başlayan ajan için sıfır maliyetli kalıcı varış durumunu `t=0`'da aramaya dahil ediyor. Aynı ajan daha sonra yol vermek için ayrılabiliyor. Bu değişiklik, ilk adımın hedefte kalan ajana yanlışlıkla maliyet yazmasını önlüyor.
 - Doğrulama: `77681f8` güncel `main` ile çakışmasız birleşti. macOS, Python 3.13.2 ve pytest 9.2.0 ile 108 test geçti. Dört senaryonun referans sonuçları korundu ve başlangıç regresyonları bağımsız doğrulayıcıyla çapraz denetlendi.
 - Kayıt: [PR #10](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/10) `3d74ffd` ile birleştirildi. Senaryo meta verisi [G-003](hafta-06/g-003-veri-sozlesmeleri.md#ajan-ve-senaryo-agent-scenario) içinde belgelendi. Sonraki inceleme G-011 / PR #11.
+
+## 2026-11-10 — G-011 son inceleme ve entegrasyon
+
+- Katkı: berkay-yalcinn PR #11; kullanıcı komutuyla Codex sayaç ve süre düzeltmelerini ve ilgili testleri ekledi.
+- Yapılan: Süre sınırı arama başında ve döngü içinde kontrol ediliyor. Ardılları aranmayan ufuk düğümleri `expanded` sayacına dahil edilmiyor. R8 sınırı `t > T_son` olarak korundu.
+- Doğrulama: `f6ac294` güncel `main` ile çakışmasız birleşti. macOS, Python 3.13.2 ve pytest 9.2.0 ile 430 test geçti. 300 bağımsız BFS karşılaştırması iki sezgisel için, R8 sınır testleri `T_son` ve `T_son+1` için geçti.
+- Kayıt: [PR #11](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/11) `4a626fa` ile birleştirildi. [G-003](hafta-06/g-003-veri-sozlesmeleri.md#uzay-zaman-a) ve G-005 sayaç sözleşmesi eşlendi. Çalıştırıcının senaryo bilgisini koşu sonucundan ayırması G-013 / #20 kapsamında.

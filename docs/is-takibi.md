@@ -62,6 +62,12 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 - Katkı: PR yazarı berkay-yalcinn; kullanıcı komutuyla Codex referans çözücünün başlangıç maliyetini düzeltti, regresyon testlerini ve kayıtları ekledi.
 - Kanıt: Güncel `main` ile birleşik ağaçta 108 test geçti. Başlangıçta hedefte kalan tek ajanın maliyeti 0. Çözücü ve bağımsız doğrulayıcı S-001 için 9, S-001-K için 8, S-003-cep için 11 SoC verdi. S-002-koridor için arama uzayı çözüm bulunmadan tükendi.
 
+## G-011 — tamamlanma kaydı
+
+- Durum: Tamamlandı. [PR #11](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/11), incelenen sürüm `f6ac294`; birleştirme `4a626fa`. Takip: [#18](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/18).
+- Katkı: PR yazarı berkay-yalcinn; kullanıcı komutuyla Codex süre sınırı ve sayaç düzeltmelerini, R8 sınır testlerini ve kayıtları ekledi.
+- Kanıt: Güncel `main` ile birleşik ağaçta 430 test geçti. 300 tohumda Manhattan ve BFS sezgiselleri bağımsız zaman katmanlı BFS ile aynı sonucu verdi. R8 için son yasak zamanı ve sonraki adım, R13 ufku, duvar saati sınırı ve [G-005 sayaç uyumu](hafta-06/g-005-deney-plani.md#ölçüm-ve-durum-kuralları) doğrulandı.
+
 ## Tamamlanma ölçütleri ve kanıt
 
 ### G-001
