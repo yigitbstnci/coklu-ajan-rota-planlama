@@ -97,3 +97,7 @@ Codex, kullanıcı talebiyle PR #22’nin 7c30b55 sürümündeki düzeltmeleri k
 ## 2026-11-10 — Esnek görev paylaşımı
 
 Yiğit, ekip üyelerinin işleri farklı alanlardan görev bazında üstlendiğini belirtti. K-010 ile isim ve sabit rol listesi şartı kaldırıldı. G-004, README, ekip kuralları ve 6. hafta kapanış ölçütleri bu karara göre güncellendi. #14’te ekip model kararları ve anlatım kaydı bekliyor.
+
+## 2026-11-10 — 6. hafta kapanış notları
+
+Yiğit’in talebiyle #14 belge entegrasyonu tamamlandıktan sonra kapatıldı. Model kararlarının durumu ve S-001 üzerinden kısa anlatım [6. hafta belgesine](hafta-06/README.md#kapanış-notları) eklendi. Ekip onayı ve anlatımın yapıldığına dair kayıt bulunmadığı ayrıca belirtildi. 7. hafta kod işleri #15–#20’de izleniyor.
