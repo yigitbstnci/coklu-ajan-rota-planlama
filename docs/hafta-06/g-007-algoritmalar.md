@@ -108,7 +108,14 @@ CBS(senaryo):
 1. **Kök:** A ve B doğrudan, 4'er adım, SoC 8. İlk çatışma: düğüm çatışması, A ve B, (2,2), t=2.
 2. **Çocuk 1:** `(A, (2,2), 2)` kısıtı. A yeniden planlanır, 1 adım bekler (5 adım); SoC 9; çatışma yok.
 3. **Çocuk 2:** `(B, (2,2), 2)` kısıtı. Simetrik; SoC 9; çatışma yok.
-4. İki çocuk da 9 maliyetli ve çatışmasız. En iyi önce arama ilkini seçer ve geçerli çözümü döndürür. Kökün maliyeti 8 olduğu için 9'dan daha ucuz bir çözüm yoktur; bu, G-002'deki elle yapılan kanıtla aynı sonuç.
+4. İki çocuk da 9 maliyetli ve çatışmasız. En iyi önce arama ilkini seçer ve geçerli çözümü döndürür.
+
+**Neden 9 optimal?** Kökün 8 olması tek başına yeterli bir gerekçe değil; asıl gerekçe şu:
+- Her ajanın maliyeti en az 4'tür, çünkü en kısa yolları 4 adımdır. Bu yüzden SoC ≥ 8.
+- SoC = 8 olabilmesi için iki ajanın da beklemeden kendi **tek** en kısa yolunu kullanması gerekir. Bu iki yol t=2'de (2,2)'de çatışır, yani SoC = 8 geçerli bir çözüm değildir.
+- Maliyetler tam sayı olduğu için alt sınır 9'dur. Bulunan çözüm 9 olduğuna göre optimum 9'dur.
+
+Bu, G-002 Bölüm 5'teki kanıtla aynı. CBS açısından: kök düğüm (8) çatışmalı olduğu için çözüm olamaz. Çocukların maliyeti ebeveyninden küçük olamaz ve en iyi önce arama maliyeti en küçük düğümü seçer. Bu yüzden çatışmasız ilk 9'luk düğüm optimal çözümdür.
 
 ## 5. Rezervasyon ile kısıt farkı
 
@@ -134,7 +141,12 @@ CBS(senaryo):
 | PP her sırayla tamdır | Yalnızca iyi biçimlenmiş örneklerde | Ma ve ark. 2019, Teorem 3 |
 | PP toplam maliyette optimal değildir | Genel MAPF | Ma ve ark. 2019, Teorem 4 |
 
-**Zaman sınırıyla karıştırılmaması gerekenler:** CBS'nin tamlığı sınırsız zaman varsayar. 30 saniyelik sınırla durdurulan bir CBS koşusu `ZAMAN_ASIMI` olarak raporlanır; tamlık iddiasıyla çelişmez, ama bir çözüm de sayılmaz. Çözümsüz bir örnekte CBS sonsuza kadar dallanabilir; bu durumda sonucu süre sınırı belirler. Bu yüzden `COZUMSUZ` yalnızca kanıtlanmış senaryolarda (`known_unsolvable`) kullanılır (G-002, G-003).
+**Zaman sınırıyla karıştırılmaması gerekenler:** CBS'nin tamlığı sınırsız zaman varsayar. 30 saniyelik sınırla durdurulan bir CBS koşusu `ZAMAN_ASIMI` olarak raporlanır; tamlık iddiasıyla çelişmez, ama bir çözüm de sayılmaz. Çözümsüz bir örnekte CBS sonsuza kadar dallanabilir; bu durumda sonucu süre sınırı belirler.
+
+**Koşu sonucu ile senaryo etiketi ayrı tutulur** (#14, G-005):
+- Bir koşunun sonucu, planlayıcının gerçekte ne yaptığını söyler. Çözülemeyen bir koşu her zaman `ZAMAN_ASIMI` ya da `COZUM_BULUNAMADI` olarak kalır.
+- Kanıtlanmış çözümsüzlük, koşunun değil **senaryonun** bir özelliğidir. Senaryo dosyasındaki `known_unsolvable` alanında tutulur ve raporlarda ayrı bir sütun olarak verilir.
+- Böylece "CBS bu senaryoda süre sınırına takıldı" ile "bu senaryonun çözümü yok" bilgisi aynı tabloda, birbirine karışmadan okunur.
 
 ## 7. Kaynaklar ve destekledikleri iddialar
 
@@ -164,7 +176,12 @@ Mevcut sözleşme PP ve CBS için yeterli. CBS yazılırken şunlar gerekecek:
 - **Kenar çatışmasından kısıt üretimi:** `a1` için `EdgeConstraint(a1, from, to, t)`, `a2` için ters yön `EdgeConstraint(a2, to, from, t)`.
 - **Hedefte bekleyen ajanla çatışma:** Rotası bitmiş ajan, `path[-1]`'de sayılarak çatışma taramasına girer. Kısıt, hedefteki ajana `(ajan, hedef, t)` olarak konur; A* bu durumda R8 sayesinde hedefe daha geç varır.
 - **CT düğümü:** `{kısıtlar: ajan → AgentConstraints, rotalar, maliyet (SoC), çatışma sayısı}`. Eşitlik bozma: maliyet, sonra çatışma sayısı, sonra ekleme sırası.
-- **Sayaçlar:** `high_level_nodes` = açılan CT düğümü; `low_level_*` = bütün A* çağrılarının toplamı (G-012'deki `PlannerResult.stats` ile aynı).
+- **Sayaçlar.** "Üretilen" ve "genişletilen" düğüm her iki seviyede ayrı tutulur:
+  - **Genişletilen CT düğümü:** AÇIK listesinden çıkarılıp çatışması kontrol edilen düğüm. Kök dahil, çözüm olarak döndürülen düğüm de sayılır.
+  - **Üretilen CT düğümü:** oluşturulup AÇIK listesine eklenen düğüm. Kök dahil; alt seviyede yolu bulunamadığı için eklenmeyen çocuklar sayılmaz.
+  - **Ortak tanım önerisi:** G-005'in birincil üst seviye sayacı **genişletilen** CT düğümü. `PlannerResult.stats`'taki `high_level_nodes` bu anlama gelir; üretilen düğüm `high_level_generated` olarak ayrıca kaydedilir. PP için ikisi de 0'dır.
+  - **Alt seviye:** `low_level_expanded` ve `low_level_generated`, bütün A* çağrılarının toplamıdır. Tanımları G-011 ile aynı: genişletilen = açık listeden çıkarılıp komşuları üretilen düğüm; üretilen = açık listeye eklenen düğüm, başlangıç dahil.
+  - S-001'de CBS: üretilen 3 (kök + 2 çocuk), genişletilen 2 (kök + çözüm düğümü).
 
 ## 10. G-005 için karşılaştırma soruları
 
@@ -172,6 +189,6 @@ Mevcut sözleşme PP ve CBS için yeterli. CBS yazılırken şunlar gerekecek:
 2. İkisinin de çözdüğü senaryolarda PP'nin toplam maliyeti CBS'nin optimal maliyetinden ne kadar fazla?
 3. Darboğazlı haritalarda (S-003 türü) ile açık haritalarda sonuçlar farklılaşıyor mu? Sharon ve ark. darboğazlarda CBS'nin avantajlı, sıkı bağlı ajanlarda zayıf olduğunu söylüyor; bizde de öyle mi?
 4. PP'nin başarısı sıraya ne kadar bağlı? (`id` ve `longest_first` sıralarını, mümkünse birkaç rastgele sırayı karşılaştırmak.)
-5. BFS sezgiseli, Manhattan'a göre iki yöntemde de açılan düğüm sayısını ve süreyi ne kadar azaltıyor?
-6. CBS'de açılan CT düğümü sayısı ile çalışma süresi arasındaki ilişki nedir? Bu, "çatışma sayısıyla üstel büyüme" iddiasının bizim haritalarımızdaki karşılığı olur.
-7. `COZUM_BULUNAMADI`, `ZAMAN_ASIMI` ve `COZUMSUZ` her yöntem için ayrı sayılmalı. Başarısız koşular maliyet ortalamasına girmemeli.
+5. BFS sezgiseli, Manhattan'a göre iki yöntemde de genişletilen alt seviye düğüm sayısını ve süreyi ne kadar azaltıyor?
+6. CBS'de genişletilen CT düğümü sayısı ile çalışma süresi arasındaki ilişki nedir? Bu, "çatışma sayısıyla üstel büyüme" iddiasının bizim haritalarımızdaki karşılığı olur.
+7. Başarısız koşular sonuç durumuna göre (`ZAMAN_ASIMI`, `COZUM_BULUNAMADI`) her yöntem için ayrı sayılmalı ve maliyet ortalamasına girmemeli. Senaryonun `known_unsolvable` etiketi koşu durumu değildir; raporda ayrı bir sütun olarak verilir (Bölüm 6, #14).
