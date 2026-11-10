@@ -1,5 +1,6 @@
 """Doğrulayıcı testleri. Örnekler G-002 Bölüm 2-6 ve G-003 Bölüm 5'ten."""
 
+import json
 from pathlib import Path
 
 import pytest
@@ -11,6 +12,7 @@ from mapf.validate import (
     EKSIK_AJAN,
     ENGEL,
     GECERSIZ_HAREKET,
+    GECERSIZ_PLAN_BICIMI,
     KENAR_CATISMASI,
     SINIR_DISI,
     YANLIS_BASLANGIC,
@@ -28,6 +30,11 @@ S001_ROWS = (".....", ".#.#.", ".....", ".#.#.", ".....")
 @pytest.fixture
 def s001():
     return load_scenario(ROOT / "scenarios" / "S-001.json")
+
+
+@pytest.fixture
+def s001k():
+    return make([Agent(0, (0, 2), (3, 2), "A"), Agent(1, (3, 2), (0, 2), "B")])
 
 
 def make(agents, rows=S001_ROWS):
@@ -62,15 +69,24 @@ def test_s001_dogrudan_rotalar_dugum_catismasi(s001):
     }
 
 
-def test_s001k_kenar_catismasi_dugum_catismasi_yok():
-    scen = make([Agent(0, (0, 2), (3, 2), "A"), Agent(1, (3, 2), (0, 2), "B")])
+def test_s001k_kenar_catismasi_dugum_catismasi_yok(s001k):
     plan = plan_from_dict({
         "0": [[0, 2], [1, 2], [2, 2], [3, 2]],
         "1": [[3, 2], [2, 2], [1, 2], [0, 2]],
     })
-    assert validate(scen, plan).to_dict() == {
+    assert validate(s001k, plan).to_dict() == {
         "valid": False, "soc": None, "makespan": None,
         "violations": [{"kind": "KENAR_CATISMASI", "a1": 0, "a2": 1, "from": [1, 2], "to": [2, 2], "t": 1}],
+    }
+
+
+def test_s001k_yan_gecit_gecerli(s001k):
+    plan = {
+        0: [(0, 2), (1, 2), (2, 2), (3, 2)],
+        1: [(3, 2), (2, 2), (2, 1), (2, 2), (1, 2), (0, 2)],
+    }
+    assert validate(s001k, plan).to_dict() == {
+        "valid": True, "violations": [], "soc": 8, "makespan": 5,
     }
 
 
@@ -103,14 +119,20 @@ def test_takip_serbest():
     assert validate(scen, plan).valid
 
 
-def test_uc_ajanli_donus_gecerli():
-    # Yer değiştirme (iki ajan) yasak, üç ajanlı döngü değil.
+def test_dort_ajanli_dongu_gecerli():
     scen = make(
-        [Agent(0, (0, 0), (1, 0)), Agent(1, (1, 0), (1, 1)), Agent(2, (1, 1), (0, 1))],
+        [
+            Agent(0, (0, 0), (1, 0)),
+            Agent(1, (1, 0), (1, 1)),
+            Agent(2, (1, 1), (0, 1)),
+            Agent(3, (0, 1), (0, 0)),
+        ],
         rows=("..", ".."),
     )
-    plan = {0: [(0, 0), (1, 0)], 1: [(1, 0), (1, 1)], 2: [(1, 1), (0, 1)]}
-    assert validate(scen, plan).valid
+    plan = {agent.id: [agent.start, agent.goal] for agent in scen.agents}
+    assert validate(scen, plan).to_dict() == {
+        "valid": True, "violations": [], "soc": 4, "makespan": 1,
+    }
 
 
 def test_ikiden_fazla_ajan_ayni_hucrede():
@@ -201,13 +223,34 @@ def test_gecersiz_planda_maliyet_yok(s001):
     assert not report.valid and report.soc is None and report.makespan is None
 
 
+@pytest.mark.parametrize(
+    "plan, details",
+    [
+        ([], {}),
+        ({False: [(0, 2), (1, 2)]}, {}),
+        ({"0": [(0, 2), (1, 2)]}, {}),
+        ({0: None}, {"agent": 0}),
+        ({0: ""}, {"agent": 0}),
+        ({0: [(False, 2)]}, {"agent": 0, "t": 0}),
+        ({0: [(0, 2), (1.0, 2)]}, {"agent": 0, "t": 1}),
+        ({0: [(0, 2, 3)]}, {"agent": 0, "t": 0}),
+    ],
+)
+def test_bozuk_python_plani_gecersiz_raporlanir(s001, plan, details):
+    assert validate(s001, plan).to_dict() == {
+        "valid": False,
+        "violations": [{"kind": GECERSIZ_PLAN_BICIMI, **details}],
+        "soc": None,
+        "makespan": None,
+    }
+
+
 # ---- JSON ---------------------------------------------------------------------
 
 
 def test_plan_json_gidis_donus(tmp_path, s001):
     plan = {0: [(0, 2), (0, 2), (1, 2), (2, 2), (3, 2), (4, 2)], 1: [(2, 0), (2, 1), (2, 2), (2, 3), (2, 4)]}
     p = tmp_path / "plan.json"
-    import json
     p.write_text(json.dumps(plan_to_dict(plan)), encoding="utf-8")
     assert load_plan(p) == plan
     assert validate(s001, load_plan(p)).soc == 9
@@ -218,6 +261,27 @@ def test_bozuk_plan_json():
         plan_from_dict({"A": [[0, 0]]})
     with pytest.raises(ValueError):
         plan_from_dict({"0": [[0]]})
+
+
+@pytest.mark.parametrize(
+    "contents",
+    [
+        "[]",
+        '{"0": [[0.9, 0], [1, 0]]}',
+        '{"0": [[false, 0], [1, 0]]}',
+        '{"0": [[0, 0], [1, 0, 99]]}',
+        '{"0": ["00", "10"]}',
+        '{"0": {}}',
+        '{"0": [[0, 0]], "00": [[0, 0], [1, 0]]}',
+        '{"0": [[0, 0]], "0": [[0, 0], [1, 0]]}',
+    ],
+)
+def test_bozuk_plan_dosyasi_reddedilir(tmp_path, contents):
+    path = tmp_path / "plan.json"
+    path.write_text(contents, encoding="utf-8")
+
+    with pytest.raises(ValueError):
+        load_plan(path)
 
 
 def test_dogrulayici_planlayici_ice_aktarmaz():

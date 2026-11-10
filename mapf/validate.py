@@ -27,9 +27,10 @@ from mapf.core.scenario import Scenario
 Path_ = list[Cell]
 Plan = Mapping[int, Sequence[Cell]]
 
-# İhlal türleri (G-003 Bölüm 3). BILINMEYEN_AJAN bu PR'da eklendi.
+# İhlal türleri (G-003 Bölüm 3).
 EKSIK_AJAN = "EKSIK_AJAN"
 BILINMEYEN_AJAN = "BILINMEYEN_AJAN"
+GECERSIZ_PLAN_BICIMI = "GECERSIZ_PLAN_BICIMI"
 YANLIS_BASLANGIC = "YANLIS_BASLANGIC"
 YANLIS_HEDEF = "YANLIS_HEDEF"
 SINIR_DISI = "SINIR_DISI"
@@ -93,6 +94,20 @@ class ValidationReport:
 
 def validate(scenario: Scenario, plan: Plan) -> ValidationReport:
     """Planı senaryoya göre doğrular; ihlalleri ve geçerliyse maliyeti döndürür."""
+    if not isinstance(plan, Mapping) or any(not _is_int(key) for key in plan):
+        return ValidationReport(False, (Violation(GECERSIZ_PLAN_BICIMI),))
+
+    format_violations: list[Violation] = []
+    for agent_id, path in plan.items():
+        if not isinstance(path, Sequence) or isinstance(path, (str, bytes, bytearray)):
+            format_violations.append(Violation(GECERSIZ_PLAN_BICIMI, agent=agent_id))
+            continue
+        for t, cell in enumerate(path):
+            if not _is_cell(cell):
+                format_violations.append(Violation(GECERSIZ_PLAN_BICIMI, agent=agent_id, t=t))
+    if format_violations:
+        return ValidationReport(False, tuple(format_violations))
+
     violations: list[Violation] = []
     grid = scenario.grid
     agents = {a.id: a for a in scenario.agents}
@@ -142,13 +157,27 @@ def validate(scenario: Scenario, plan: Plan) -> ValidationReport:
 
 def plan_from_dict(data: Mapping[str, Any]) -> dict[int, Path_]:
     """JSON'dan gelen planı (``{"0": [[x, y], ...]}``) Python tiplerine çevirir."""
+    if not isinstance(data, Mapping):
+        raise ValueError("Plan bir JSON nesnesi olmalı")
+
     plan: dict[int, Path_] = {}
     for key, cells in data.items():
+        if not isinstance(key, str):
+            raise ValueError(f"Ajan anahtarı geçersiz: {key!r}")
         try:
             agent_id = int(key)
-            plan[agent_id] = [(int(c[0]), int(c[1])) for c in cells]
-        except (TypeError, ValueError, IndexError) as exc:
-            raise ValueError(f"Plan biçimi hatalı (ajan {key!r}): {exc}") from exc
+        except ValueError as exc:
+            raise ValueError(f"Ajan anahtarı geçersiz: {key!r}") from exc
+        if str(agent_id) != key:
+            raise ValueError(f"Ajan anahtarı geçersiz: {key!r}")
+        if not isinstance(cells, list):
+            raise ValueError(f"Ajan {key} rotası bir JSON dizisi olmalı")
+        path: Path_ = []
+        for t, cell in enumerate(cells):
+            if not isinstance(cell, list) or not _is_cell(cell):
+                raise ValueError(f"Ajan {key}, t={t}: hücre iki tam sayı içeren JSON dizisi olmalı")
+            path.append((cell[0], cell[1]))
+        plan[agent_id] = path
     return plan
 
 
@@ -158,10 +187,27 @@ def plan_to_dict(plan: Plan) -> dict[str, list[list[int]]]:
 
 def load_plan(path: str | Path) -> dict[int, Path_]:
     with open(path, encoding="utf-8") as f:
-        return plan_from_dict(json.load(f))
+        return plan_from_dict(json.load(f, object_pairs_hook=_unique_json_object))
 
 
 # ---- yardımcılar ----------------------------------------------------------
+
+
+def _is_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _is_cell(value: Any) -> bool:
+    return isinstance(value, (list, tuple)) and len(value) == 2 and all(_is_int(n) for n in value)
+
+
+def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    data: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in data:
+            raise ValueError(f"Plan JSON'unda tekrarlanan anahtar: {key!r}")
+        data[key] = value
+    return data
 
 
 def _at(path: Path_, t: int) -> Cell:
