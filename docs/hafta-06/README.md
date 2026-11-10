@@ -1,6 +1,6 @@
 # 6. Hafta — Dört Kişilik Paralel Hazırlık
 
-Durum: G-002, G-003, G-005 (PR #23) ve G-007 (PR #22) belge teslimleri main dalında. [Ekip kararları ve kapanış](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) açık. Kişi 1–4, iş alanı etiketleridir. Bu haftanın hedefi ortak problem tanımı, veri sözleşmesi, algoritma anlayışı ve deney planıdır.
+Durum: G-002, G-003, G-005 (PR #23) ve G-007 (PR #22) belge teslimleri main dalında. [Ekip kararları ve kapanış](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) açık. Kişi 1–4, ilk planın iş alanı etiketleridir. Ekip üyeleri işleri görev bazında üstlenir (K-010). Bu haftanın hedefi ortak problem tanımı, veri sözleşmesi, algoritma anlayışı ve deney planıdır.
 
 ## GitHub görevleri
 
@@ -11,7 +11,7 @@ Durum: G-002, G-003, G-005 (PR #23) ve G-007 (PR #22) belge teslimleri main dal�
 | Kişi 3 | G-007 — Algoritma araştırması | [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) · [önceki #3](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/3) |
 | Kişi 4 | G-005 — Deney ve ölçüm planı | [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) · [önceki #4](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/4) |
 
-Issue #1 ve #2 belge teslimi olarak kapatıldı. G-007 ve G-005, [ortak 6. hafta kaydında](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) izlenir. Önceki #3 ve #4 kayıtları taşıma nedeniyle kapatıldı. Ekipteki kalıcı görev atamaları G-004 kapsamında belirlenecek.
+Issue #1 ve #2 belge teslimi olarak kapatıldı. G-007 ve G-005, [ortak 6. hafta kaydında](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) izlenir. Önceki #3 ve #4 kayıtları taşıma nedeniyle kapatıldı.
 
 ## Ortak başlangıç
 
@@ -22,7 +22,7 @@ Dört kişi önce [ortak başlangıç oturumunu ve S-001 örneğini](ortak-senar
 - Ortak başlangıç kaynakları: `proje.docx`, `docs/tasarim.md`, `docs/deneyler.md` ve bu görevler. Kaynaktaki teknik iddiaları doğrulanmış kabul etmeyin.
 - Ortak başlangıç oturumundan sonra dört iş aynı anda taslak olarak başlayabilir. Bilinmeyen noktalarda gerekçeli öneri yazın; başka görevin bitmesini beklemek yerine varsayımı ve etkilenen görevi belirtin.
 - Haftanın ortasında hedef davranışı, maliyet, koordinatlar ve sonuç durumlarını karşılaştırın. Haftanın sonunda dört teslimi birlikte tutarlı hâle getirin; temel model kararlarını ekipçe netleştirin.
-- Her kişi aşağıda kendisine ayrılan **tek teslim belgesini** kendi görev dalında oluşturup PR açsın. Planlanan dosyalar henüz oluşturulmuş teslimler değildir. Ortak tasarım, görev panosu ve karar kaydı bu PR'ların inceleme/entegrasyon aşamasında Agents tarafından güncellenecek; bu hafta dört kişi aynı ortak dosyalarda çalışmayacak.
+- Her ekip üyesi üstlendiği işin **tek teslim belgesini** kendi görev dalında oluşturup PR açsın. Planlanan dosyalar henüz oluşturulmuş teslimler değildir. Ortak tasarım, görev panosu ve karar kaydı bu PR'ların inceleme/entegrasyon aşamasında Agents tarafından güncellenecek; bu hafta dört kişi aynı ortak dosyalarda çalışmayacak.
 - PR'da görev/issue bağlantısı, karşılanan ölçütler, kaynaklar, varsayımlar ve açık sorular bulunsun. Kullanıcı komutuyla Agents incelemesi yapılacak. Görevin nihai tamamlanması, ortak sözleşmelerle uyum ve kabul edilen sonuçların asıl belgelere işlenmesini de içerir.
 
 ## G-002 — Kişi 1: Problem Kuralları ve Amaç
@@ -104,8 +104,7 @@ Aktif haftaların sonunda herkes kendi katkısını yaklaşık beş dakikada S-0
 - Dört teslim S-001 için aynı kuralları ve tutarlı rota/maliyet hesabını kullanmalı.
 - Ekip içi anlatım ve dört teslimin incelemesi tamamlanmış olmalı.
 - Kabul edilen sonuçlar `docs/tasarim.md`, `docs/kararlar.md` ve `docs/deneyler.md` belgelerine aktarılmalı.
-- G-004 kapsamında gerçek kişiler ve GitHub hesaplarıyla görev atamaları netleşmeli.
 
 ## G-005 ve G-007 teslimleri
 
-[Deney planı](g-005-deney-plani.md) PR #23, [algoritma araştırması](g-007-algoritmalar.md) PR #22 ile birleştirildi. Belge teslimleri incelendi ve [ortak tasarımda](../tasarim.md) eşleştirildi. Ekip onayı, anlatım ve gerçek görev atamaları #14 kapsamında bekliyor. Kod uygulaması #15–#20’de izleniyor.
+[Deney planı](g-005-deney-plani.md) PR #23, [algoritma araştırması](g-007-algoritmalar.md) PR #22 ile birleştirildi. Belge teslimleri incelendi ve [ortak tasarımda](../tasarim.md) eşleştirildi. Ekip onayı ve anlatım #14 kapsamında bekliyor. Kod uygulaması #15–#20’de izleniyor.
