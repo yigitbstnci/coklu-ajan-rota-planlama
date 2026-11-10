@@ -29,7 +29,7 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 ## K-003 — Ana sorumluluk alanları ve haftalık paralel görevler
 
 - Tarih: 2026-10-30
-- Durum: Kabul edildi
+- Durum: İş paylaşımı kısmının yerine K-010 geçti. Haftalık paralel görev ve ayrı teslim düzeni geçerli.
 - Kararı veren: Kullanıcı; haftalık görev ayrıntıları Codex tarafından hazırlandı.
 - Seçenekler: Baştan sona sabit iş bölümü; her hafta tamamen değişen roller; ana alanları koruyup haftalık işleri yeniden dağıtmak.
 - Karar ve gerekçe: Ana sorumluluk alanları korunur; haftalık işler önceki çıktı, bağımlılıklar ve müsaitliğe göre paylaştırılır. Böylece sahiplik korunurken iş yükü dengelenir.
@@ -45,6 +45,47 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 - Gerekçe: Varsayım farklılıklarını erken görmek, birleştirme yükünü haftalara yaymak ve ekip üyelerinin ortak anlayışını geliştirmek.
 - Etki: K-003 iş bölümü ayrıntılarını günceller. G-002, G-003, G-007 ve G-005 ortak oturumdan sonra paralel ilerler. 8. hafta vize, 12. hafta sunuma hazırlık olarak kalır.
 - Durum ayrımı: Oturum henüz yapılmadı. S-001’in koordinat, bekleme ve hedef modeli ekipçe değerlendirilecek başlangıç önerisidir. Teknik modelin kabulü ayrıca kaydedilecek.
+
+## K-005 — Hedefte kalma ve erken varış
+
+- Tarih ve durum: 2026-11-10. Kabul edildi. Yiğit’in başlangıçtaki çalışma kararı [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30) kapsamında ekipçe (`yigitbstnci`, `berkay-yalcinn`, `canfidan`, `Melhisk03`) teyit edildi. Durum [6. hafta kapanış notlarında](hafta-06/README.md#kapanış-notları) kayıtlı.
+- Seçenekler: Hedefte kaybolma, ilk varışta kalıcı park ve son varışta kalıcı park.
+- Karar ve gerekçe: Hedefte kalıcı işgal son varışta başlar. Ajan ilk uğrayıştan sonra başka bir ajana yol verebilir. Böylece hedefte duran robotun fiziksel işgali korunurken geçici geçişler mümkün kalır.
+- Etki: R6–R8, doğrulayıcının rota sonu davranışı, CBS'nin yeniden planlaması ve PP'nin kalıcı rezervasyonu. PP'nin daha önce planlanmış rotaları sabit tutması yöntemin sınırıdır.
+
+## K-006 — Hedefteki son düğüm yasağı dahil
+
+- Tarih ve durum: 2026-11-10. Teknik düzeltme, #14 talebiyle uygulandı.
+- Seçenekler: `t ≥ T_son` ve `t > T_son`.
+- Karar ve gerekçe: Düğüm kısıtı `T_son` anını kapsar. O anda kalıcı varış yasak olduğundan ilk olası zaman `T_son + 1` olur. G-003 ve G-007 ile aynı sınır kullanılır.
+- Etki: G-002 R8 ve ortak A* hedef testi. İndeksler ve sonsuz rezervasyon [tasarımda](tasarim.md#kısıtların-zamanı-ve-arama-ufku). 7. hafta uygulama doğrulaması G-011'de.
+
+## K-007 — Zaman, takip, amaç ve ufuk
+
+- Tarih ve durum: 2026-11-10. Kabul edildi (ilk entegrasyonda öneriydi; [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30) kapsamında ekipçe teyit edildi).
+- Seçenekler: Takibi yasaklamak veya serbest bırakmak, SoC ya da makespan'i birincil amaç yapmak, sabit veya kısıta bağlı alt seviye ufku kullanmak.
+- Karar ve gerekçe: Ayrık ve eşzamanlı birim adımlar, yer değiştirme ve düğüm çatışması yasağı, serbest takip. Böylece S-001'de bir ajan diğerinin boşalttığı merkeze sonraki adımda girebilir. Birincil amaç son varış maliyetlerinin toplamı SoC, ikincil ölçüm makespan. G-007'nin karşılaştırma modeliyle uyumlu ortak ufuk (`T_max = constraints.max_time() + serbest_hücre_sayısı`), son zamanlı kısıt etkisinden sonra statik ızgarada hedefe ilerlemek için pay bırakır ve algoritmanın aradığı ayrık zaman adımını sınırlar. Deneydeki 30 saniyelik duvar saati sınırı (`ZAMAN_ASIMI`) bundan ayrı olarak uygulanır.
+- Etki: G-002 R1–R5 ve R9–R13, doğrulayıcı, A*, PP ve CBS. S-001 hesabı bu öneriye göre yapıldı.
+
+## K-008 — Ortak senaryo biçimi ve arayüzler
+
+- Tarih ve durum: 2026-11-10. Kabul edildi (ilk entegrasyonda öneriydi; [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30) kapsamında ekipçe teyit edildi).
+- Seçenekler: Haritayı senaryo JSON'unda satır içi tutmak veya ayrı harita dosyasına referans vermek. Her yönteme özel veri/denetim kullanmak veya ortak arayüzleri paylaşmak.
+- Karar ve gerekçe: G-003'ün satır içi haritası, `(x, y)` koordinatı, zaman indeksli rota ve ortak kısıt/sonuç arayüzleri kullanılsın. Tek dosya aynı senaryoyu tekrar çalıştırmayı kolaylaştırır. Bağımsız doğrulayıcı iki yöntemi aynı kurallarla denetler.
+- Etki: [Ortak tasarım](tasarim.md#veri-ve-bileşen-sözleşmeleri), G-008–G-013 ve CBS. 7. hafta imzaları ve testleri ilgili PR'larda doğrulanacak.
+
+## K-009 — Koşu durumu ve genişletme sayaçları
+
+- Tarih ve durum: 2026-11-10. #14 talebiyle belge sözleşmesine işlendi. Kod uyarlaması bekliyor.
+- Seçenekler: Kanıtlı senaryoda koşu durumunu `COZUMSUZ` yapmak veya senaryo bilgisini ayrı taşımak. CBS için üretilen, kuyruktan alınan veya dallandırılan düğümleri saymak.
+- Karar ve gerekçe: `known_unsolvable` ayrı tutulur, koşunun gerçek durumu korunur. Böylece süre sınırında duran koşular doğru sayılır. `high_level_nodes` yalnızca dallandırılan CBS düğümlerini sayar, PP için uygulanamaz. Bu sayaç çatışma çözmek için yapılan üst seviye işi ölçer.
+- Etki: G-002, G-003, G-005 ve G-007; G-013 çalıştırıcısı ve deney çıktısı. [#20](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/20) PR #13'teki durum değişimini ve regresyon testini izler.
+
+## K-010 — Görev bazında esnek iş paylaşımı
+
+- Tarih ve durum: 2026-11-10. Yiğit kabul etti.
+- Karar ve gerekçe: Ekip üyeleri işleri ihtiyaca göre farklı alanlardan üstlenir. İş alanları görevleri gruplar. Üstlenilen iş görev kaydı veya PR üzerinden izlenir.
+- Etki: K-003’ün ana sorumluluk alanlarını kişilere bağlayan kısmının yerine geçer. G-004 ve #14 için dört kişinin adını, GitHub hesabını ve sabit rolünü listeleme şartı kaldırıldı. K-002 inceleme düzeni uygulanır.
 
 ## Yeni karar şablonu
 

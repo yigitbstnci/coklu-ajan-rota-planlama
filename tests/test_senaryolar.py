@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 from oracle import solve_optimal
 
-from mapf.core import check_scenario, load_scenario
+from mapf.core import Agent, Grid, Scenario, check_scenario, load_scenario
 from mapf.validate import plan_from_dict, validate
 
 SCENARIOS = sorted((Path(__file__).resolve().parent.parent / "scenarios").glob("*.json"))
@@ -59,12 +59,31 @@ def test_s001k_dogrudan_rotalar_yalnizca_kenar_catismasi():
     assert [v.kind for v in validate(scen, plan).violations] == ["KENAR_CATISMASI"]
 
 
+@pytest.mark.parametrize(
+    "rows, agents, costs",
+    [
+        (["."], (Agent(0, (0, 0), (0, 0)),), {0: 0}),
+        (["..."], (Agent(0, (0, 0), (0, 0)), Agent(1, (1, 0), (2, 0))), {0: 0, 1: 1}),
+        (["...", "#.#"], (Agent(0, (1, 0), (1, 0)), Agent(1, (0, 0), (2, 0))), {0: 2, 1: 2}),
+    ],
+    ids=["tek-ajan", "diger-ajan-ilerlerken-kalir", "yol-verip-hedefe-doner"],
+)
+def test_baslangicta_hedefte_olan_ajan(rows, agents, costs):
+    scen = Scenario(id="hedefte-baslangic", grid=Grid.from_rows(rows), agents=agents)
+    assert check_scenario(scen) == []
+    result = solve_optimal(scen)
+    assert result is not None
+    soc, plan = result
+    report = validate(scen, plan)
+    assert report.valid
+    assert report.costs == costs
+    assert soc == report.soc == sum(costs.values())
+
+
 def test_cep_kaldirilinca_cozumsuz():
     # S-003'ün cebi kapatılırsa S-002 gibi çözümsüz olmalı: cebin işe yaradığının kanıtı.
     scen = load_scenario(SCENARIOS[0].parent / "S-003-cep.json")
     from dataclasses import replace
-
-    from mapf.core import Grid
 
     closed = replace(scen, grid=Grid.from_rows([".....", "#####"]))
     assert solve_optimal(closed) is None

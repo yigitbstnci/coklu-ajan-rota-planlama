@@ -13,6 +13,12 @@ Sınırlamalar (bilerek; raporda PP'nin özelliği olarak ele alınır):
 - Önce planlanan ajan sonrakilere yol vermek için hedefinden ayrılmaz
   (G-002 açık soru 2'deki öneri).
 
+Sonuç durumu ile senaryo etiketi ayrıdır (#14, K-008, G-005, G-007 §6):
+PP yalnızca COZULDU, COZUM_BULUNAMADI veya ZAMAN_ASIMI döndürür; asla
+COZUMSUZ döndürmez. Senaryonun kanıtlı çözümsüz olup olmadığı
+(``known_unsolvable``) PP'nin kararı değildir ve ona bakılmaz; senaryonun bir
+etiketi olarak raporda ayrıca verilir.
+
 Seçenekler (``options``):
 - ``priority``: ``"id"`` (varsayılan, kimlik sırası), ``"longest_first"``
   (tek başına en kısa yolu en uzun olan önce; eşitlikte kimlik sırası) veya
@@ -60,7 +66,8 @@ def plan(scenario: Scenario, time_limit_s: float = 30.0, options: dict[str, Any]
     agents = {a.id: a for a in scenario.agents}
     table = ReservationTable()
     plan_: dict[int, list] = {}
-    stats = {"low_level_expanded": 0, "low_level_generated": 0, "low_level_calls": 0, "high_level_nodes": 0}
+    # high_level_nodes: K-009 gereği PP için uygulanamaz (None); 0 "hiç düğüm yok" demek olurdu.
+    stats = {"low_level_expanded": 0, "low_level_generated": 0, "low_level_calls": 0, "high_level_nodes": None}
     info: dict[str, Any] = {"priority_order": order, "failed_agent": None}
 
     def finish(result_status, result_plan):

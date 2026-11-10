@@ -1,6 +1,6 @@
 # 6. Hafta — Dört Kişilik Paralel Hazırlık
 
-Durum: Görevler planlandı; uygulama ve araştırma çalışmaları henüz başlamadı. Kişi 1–4 geçici rol etiketleridir, gerçek isim/GitHub ataması değildir. Bu hafta hedefimiz 7. haftanın kodlamasına yetecek ortak problem tanımı, veri sözleşmesi, algoritma anlayışı ve deney planıdır. Çalışan algoritma veya deney sonucu teslimi beklenmez.
+Durum: G-002, G-003, G-005 (PR #23) ve G-007 (PR #22) belge teslimleri main dalında. [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) Yiğit’in talebiyle kapatıldı. Kişi 1–4, ilk planın iş alanı etiketleridir. Ekip üyeleri işleri görev bazında üstlenir (K-010). Bu haftanın hedefi ortak problem tanımı, veri sözleşmesi, algoritma anlayışı ve deney planıdır.
 
 ## GitHub görevleri
 
@@ -8,10 +8,10 @@ Durum: Görevler planlandı; uygulama ve araştırma çalışmaları henüz baş
 | --- | --- | --- |
 | Kişi 1 | G-002 — Problem kuralları ve amaç | [Issue #1](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/1) |
 | Kişi 2 | G-003 — Harita, veri ve arayüz | [Issue #2](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/2) |
-| Kişi 3 | G-007 — Algoritma araştırması | [Issue #3](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/3) |
-| Kişi 4 | G-005 — Deney ve ölçüm planı | [Issue #4](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/4) |
+| Kişi 3 | G-007 — Algoritma araştırması | [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) · [önceki #3](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/3) |
+| Kişi 4 | G-005 — Deney ve ölçüm planı | [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) · [önceki #4](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/4) |
 
-Görev kayıtları açık ve gerçek GitHub hesaplarına atanmamıştır. İsimler belirlendiğinde bu rol etiketleri kişilerle eşleştirilecek.
+Issue #1 ve #2 belge teslimi olarak kapatıldı. G-007 ve G-005, [ortak 6. hafta kaydında](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) izlenir. Önceki #3 ve #4 kayıtları taşıma nedeniyle kapatıldı.
 
 ## Ortak başlangıç
 
@@ -22,7 +22,7 @@ Dört kişi önce [ortak başlangıç oturumunu ve S-001 örneğini](ortak-senar
 - Ortak başlangıç kaynakları: `proje.docx`, `docs/tasarim.md`, `docs/deneyler.md` ve bu görevler. Kaynaktaki teknik iddiaları doğrulanmış kabul etmeyin.
 - Ortak başlangıç oturumundan sonra dört iş aynı anda taslak olarak başlayabilir. Bilinmeyen noktalarda gerekçeli öneri yazın; başka görevin bitmesini beklemek yerine varsayımı ve etkilenen görevi belirtin.
 - Haftanın ortasında hedef davranışı, maliyet, koordinatlar ve sonuç durumlarını karşılaştırın. Haftanın sonunda dört teslimi birlikte tutarlı hâle getirin; temel model kararlarını ekipçe netleştirin.
-- Her kişi aşağıda kendisine ayrılan **tek teslim belgesini** kendi görev dalında oluşturup PR açsın. Planlanan dosyalar henüz oluşturulmuş teslimler değildir. Ortak tasarım, görev panosu ve karar kaydı bu PR'ların inceleme/entegrasyon aşamasında Agents tarafından güncellenecek; bu hafta dört kişi aynı ortak dosyalarda çalışmayacak.
+- Her ekip üyesi üstlendiği işin **tek teslim belgesini** kendi görev dalında oluşturup PR açsın. Planlanan dosyalar henüz oluşturulmuş teslimler değildir. Ortak tasarım, görev panosu ve karar kaydı bu PR'ların inceleme/entegrasyon aşamasında Agents tarafından güncellenecek; bu hafta dört kişi aynı ortak dosyalarda çalışmayacak.
 - PR'da görev/issue bağlantısı, karşılanan ölçütler, kaynaklar, varsayımlar ve açık sorular bulunsun. Kullanıcı komutuyla Agents incelemesi yapılacak. Görevin nihai tamamlanması, ortak sözleşmelerle uyum ve kabul edilen sonuçların asıl belgelere işlenmesini de içerir.
 
 ## G-002 — Kişi 1: Problem Kuralları ve Amaç
@@ -98,10 +98,20 @@ Aktif haftaların sonunda herkes kendi katkısını yaklaşık beş dakikada S-0
 
 ## Hafta sonu ortak çıkış ölçütü
 
-6. haftanın tamamlanması için aşağıdaki çıktılar birlikte kontrol edilir.
+Aşağıdaki ölçütler ilk hafta planına aittir. #14’ün fiilî kapanış durumu aşağıdaki notlarda kayıtlıdır.
 
 - Ortak karar oturumunun sonuçları kaydedilmiş ve temel model tercihleri netleşmiş olmalı.
 - Dört teslim S-001 için aynı kuralları ve tutarlı rota/maliyet hesabını kullanmalı.
 - Ekip içi anlatım ve dört teslimin incelemesi tamamlanmış olmalı.
 - Kabul edilen sonuçlar `docs/tasarim.md`, `docs/kararlar.md` ve `docs/deneyler.md` belgelerine aktarılmalı.
-- G-004 kapsamında gerçek kişiler ve GitHub hesaplarıyla görev atamaları netleşmeli.
+
+## G-005 ve G-007 teslimleri
+
+[Deney planı](g-005-deney-plani.md) PR #23, [algoritma araştırması](g-007-algoritmalar.md) PR #22 ile birleştirildi. Belge teslimleri incelendi ve [ortak tasarımda](../tasarim.md) eşleştirildi. Kod uygulaması #15–#20’de izleniyor.
+
+## Kapanış notları
+
+- **Model ve arayüz.** İlk kapanışta K-005 Yiğit’in çalışma kararı, K-007 ve K-008 ise öneri olarak kaydedilmişti. [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30) kapsamında dört ekip üyesinin (`yigitbstnci`, `berkay-yalcinn`, `canfidan`, `Melhisk03`) yazılı değerlendirmesi `canfidan` tarafından toplandı: K-005 (erken uğrayıp ayrılabilme ve son varışta kalıcı hedef işgali), K-007 (ayrık eşzamanlı adımlar, serbest takip, birincil amaç SoC / ikincil makespan, kısıta bağlı zaman adımı ufku `T_max` ile 30 sn duvar saati sınırının ayrımı) ve K-008 (satır içi JSON senaryo, `(x, y)` koordinatı, ortak `ConstraintTable`/`PlannerResult` arayüzleri ve bağımsız doğrulayıcı) [karar kaydında](../kararlar.md) kabul edildi.
+- **Ekip içi anlatım.** Kısa anlatım örneği [S-001](ortak-senaryo.md). Doğrudan rotalar merkezde t=2’de çakışır. Bir ajan bir adım bekleyince geçerli planın SoC’si 9, makespan’i 5 olur. PP, ilk planlanan rotayı sabit tutar. CBS, merkez çatışması için iki ayrı kısıt dalı açar (`VertexConstraint(A, (2,2), 2)` ve `VertexConstraint(B, (2,2), 2)`). [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30) altında dört teslimin (`G-002`, `G-003`, `G-007`, `G-005`) S-001 üzerindeki bağlantıları, `SoC = 8` alt sınırının imkânsızlığı / `SoC = 9` tekrar hesabı ve R8 (`t > T_son`) ile R13 (`T_max` vs. 30 sn süre sınırı) soru-cevap kontrolü kaydedildi.
+
+Yiğit’in talebiyle #14 belge entegrasyonu tamamlandıktan sonra kapatıldı; açık kalan ekip teyidi ve anlatım kaydı [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30) üzerinden tamamlandı.

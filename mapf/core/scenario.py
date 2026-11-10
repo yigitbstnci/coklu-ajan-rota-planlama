@@ -52,12 +52,18 @@ class Scenario:
     def from_dict(cls, data: dict[str, Any]) -> Scenario:
         try:
             grid_data = data["grid"]
+            rows = grid_data["rows"]
+            if not isinstance(rows, list) or any(not isinstance(row, str) for row in rows):
+                raise ScenarioFormatError("grid.rows metin dizisi olmalı")
             grid = Grid(
                 width=_int(grid_data["width"], "grid.width"),
                 height=_int(grid_data["height"], "grid.height"),
-                rows=tuple(grid_data["rows"]),
+                rows=tuple(rows),
             )
-            agents = tuple(_agent_from_dict(a, i) for i, a in enumerate(data["agents"]))
+            agents_data = data["agents"]
+            if not isinstance(agents_data, list):
+                raise ScenarioFormatError("agents dizi olmalı")
+            agents = tuple(_agent_from_dict(a, i) for i, a in enumerate(agents_data))
             scenario_id = data["id"]
         except KeyError as exc:
             raise ScenarioFormatError(f"Eksik alan: {exc.args[0]}") from exc
@@ -67,13 +73,22 @@ class Scenario:
             raise ScenarioFormatError(f"Alan türü hatalı: {exc}") from exc
         if not isinstance(scenario_id, str):
             raise ScenarioFormatError("id metin olmalı")
+        generator = data.get("generator")
+        if generator is not None and not isinstance(generator, dict):
+            raise ScenarioFormatError("generator nesne veya null olmalı")
+        known_unsolvable = data.get("known_unsolvable", False)
+        if not isinstance(known_unsolvable, bool):
+            # bool("false") == True olduğu için dönüştürme yapılmaz; yalnızca JSON true/false kabul edilir.
+            raise ScenarioFormatError(
+                f"known_unsolvable JSON boolean (true veya false) olmalı, bulunan: {known_unsolvable!r}"
+            )
         known = {"id", "grid", "agents", "generator", "known_unsolvable"}
         return cls(
             id=scenario_id,
             grid=grid,
             agents=agents,
-            generator=data.get("generator"),
-            known_unsolvable=bool(data.get("known_unsolvable", False)),
+            generator=generator,
+            known_unsolvable=known_unsolvable,
             extra={k: v for k, v in data.items() if k not in known},
         )
 

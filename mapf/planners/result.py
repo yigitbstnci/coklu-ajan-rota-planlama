@@ -19,7 +19,9 @@ class PlannerResult:
     - ``runtime_s``: yalnızca planlama süresi (senaryo okuma ve doğrulama hariç).
     - ``low_level_expanded`` / ``low_level_generated``: bütün A* çağrılarının toplamı.
     - ``low_level_calls``: A* çağrı sayısı.
-    - ``high_level_nodes``: genişletilen kısıt ağacı düğümü (CBS); PP için 0.
+    - ``high_level_nodes``: çatışmayı çözmek için dallandırılan kısıt ağacı düğümü
+      (CBS; çatışmasız son düğüm ve yalnızca üretilenler sayılmaz). PP için
+      uygulanamaz: ``None`` (K-009, G-005).
     """
 
     status: str

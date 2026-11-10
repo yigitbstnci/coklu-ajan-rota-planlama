@@ -59,6 +59,16 @@ Kullanıcının kabul ettiği öneriler K-004 olarak kaydedildi. 6. haftaya orta
 
 Kullanıcının komutuyla [PR #5](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/5) incelendi. Yedi dosyalık plan/belge kapsamı, dört paralel görev, S-001, 7. hafta bütünleştirme hedefi ve README adlandırması taleplerle uyumlu bulundu. Yerel belge bağlantıları, değişiklik biçimi ve ortak senaryonun çatışma örneği doğrulandı. GitHub’da zorunlu CI kontrolü veya bekleyen inceleme talebi bulunmuyor. Birleştirme son sürüm kimliğiyle gerçekleştirilecek ve sonucu PR kaydında izlenecek. G-002, G-003, G-007 ve G-005 araştırma/teslim işleri bekliyor.
 
+## 2026-11-10 — 6. hafta belge teslimleri ve kod PR sırası
+
+Kullanıcının komutuyla G-002 ve G-003 öneri belgeleri [PR #6](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/6) ve [PR #7](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/7) ile main dalına birleştirildi. Issue #1 ve #2 belge teslimi olarak kapatıldı. Algoritma araştırması ve deney planı (#3 ve #4) açık. Model ve veri sözleşmesinin ekipçe kesinleştirilmesi #14’e taşındı.
+
+Kod zinciri için #15–#20 açıldı ve PR #8–#13’e sıra ile inceleme notları yazıldı. Son dalda 416 test geçti. Ayrı örneklerde boolean alanının yanlış yorumlanması, başlangıçta hedefte olan ajanın referans maliyet farkı ve zaman aşımının üst sonuçta maskelenmesi doğrulandı. Bulgular ilgili görevlerde takip ediliyor.
+
+## 2026-11-10 — 6. hafta görev takibinin birleştirilmesi
+
+Kullanıcının isteğiyle 6. hafta takibi [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) altında toplandı. #1 ve #2 tamamlanan belge teslimleri olarak bağlantılandı. #3 ve #4’teki açık teslimler ve ölçütler ortak kayda taşındı. Eski kayıtlar taşıma notuyla kapatıldı. Kalan işler #14’ün kontrol listesinde izleniyor.
+
 ## Kayıt şablonu
 
 - Tarih ve kısa başlık:
@@ -68,3 +78,63 @@ Kullanıcının komutuyla [PR #5](https://github.com/yigitbstnci/coklu-ajan-rota
 - Nasıl yapıldı ve neden:
 - Doğrulama, kanıt ve varsa sınırlamalar:
 - Kalan iş / sonraki adım:
+
+## 10 Kasım 2026 — G-005 tesliminin birleştirilmesi
+
+Codex, kullanıcının komutuyla PR #23’ün 1f148a7 sürümünü kontrol edip ana dala birleştirdi (1addb36). Belge hesabı 6 pilot + 54 ana = 60 koşu ve S-001 SoC 9 / makespan 5 ile tutarlı; git diff --check başarılı. GitHub’da kontrol koşusu ve inceleme talebi yoktu, birleştirme durumu clean idi. Deney çalıştırılmadı. Görev panosu ve deney kaydı teslim belgesine bağlandı. G-007’nin 782a414 sürümüne kalan sayaç ve deney kapsamı uyumu PR #22 üzerinde yazıldı. Sonraki adım #14 ortak sözleşme entegrasyonudur.
+
+## 10 Kasım 2026 — G-007 araştırma teslimi
+
+Codex, kullanıcı talebiyle PR #22’nin 7c30b55 sürümündeki düzeltmeleri kontrol etti. CBS sayaç tanımı, PP için uygulanamaz gösterimi, sonuç/senaryo ayrımı, S-001 optimallik gerekçesi ve 60 koşuluk G-005 kapsamıyla uyum sağlandı. git diff --check başarılı; GitHub birleştirme durumu clean, inceleme talebi ve kontrol koşusu yoktu. PR #22 ana dala alındı. Kod ve deney çalıştırılmadı; makalelerin bütün teorem atıfları bu takip incelemesinde yeniden doğrulanmadı. Görev panosu ve haftalık belge teslim durumu güncellendi. Sonraki adım #14 model kararları ve kod entegrasyonudur.
+
+## 2026-11-10 — G-014 belge ve model entegrasyonu
+
+- Katkı: Berkay’ın R8 düzeltmesi PR #26 ile ana dala alındı. Codex, Yiğit’in talebiyle G-002/G-003/G-005/G-007 teslimlerini ortak tasarımda eşleştirdi ve K-005–K-009 kayıtlarını ekledi.
+- Değişiklik: Kalıcı hedef işgali son varışta başlar. R8’de son düğüm yasağı dahil sınır ile R13’teki sonlu arama ufku ayrıldı. Koşu sonucu senaryo bilgisinden ayrıldı, CBS sayaçları ortaklaştırıldı. Deney kaydı 60 koşuluk G-005 planına bağlandı.
+- Doğrulama: Belge bağlantıları ve diff biçimi denetlendi. G-003’teki S-001 rotasının çarpışmasız olduğu, SoC 9 ve makespan 5 verdiği ve deney matrisinin 60 koşuya ulaştığı kontrol edildi. Kod zinciri ve deneyler çalıştırılmadı. Akademik teorem atıflarının tamamı yeniden doğrulanmadı.
+- Kalan: [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) ekip kararı, anlatım ve G-004 atamaları için açık. PR #13’teki sonuç dönüşümü ve regresyon kontrolü G-013 / [#20](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/20) altında izleniyor.
+
+## 2026-11-10 — Esnek görev paylaşımı
+
+Yiğit, ekip üyelerinin işleri farklı alanlardan görev bazında üstlendiğini belirtti. K-010 ile isim ve sabit rol listesi şartı kaldırıldı. G-004, README, ekip kuralları ve 6. hafta kapanış ölçütleri bu karara göre güncellendi. #14’te ekip model kararları ve anlatım kaydı bekliyor.
+
+## 2026-11-10 — 6. hafta kapanış notları
+
+Yiğit’in talebiyle #14 belge entegrasyonu tamamlandıktan sonra kapatıldı. Model kararlarının durumu ve S-001 üzerinden kısa anlatım [6. hafta belgesine](hafta-06/README.md#kapanış-notları) eklendi. Ekip onayı ve anlatımın yapıldığına dair kayıt bulunmadığı ayrıca belirtildi. 7. hafta kod işleri #15–#20’de izleniyor.
+
+## 2026-11-10 — Issue #30 ekip model teyidi ve S-001 ortak anlatım kaydı
+
+- İlgili iş/karar: G-014, [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30), K-005, K-007, K-008.
+- Katkı: İşi üstlenen `canfidan` (dört ekip üyesi `yigitbstnci`, `berkay-yalcinn`, `canfidan`, `Melhisk03` katkıları ve yazılı değerlendirmesi üzerinden).
+- Yapılan: [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30) altında K-005, K-007 ve K-008 kararlarının ekip teyidi ile G-002, G-003, G-007 ve G-005 teslimlerinin S-001 örneği üzerindeki ortak anlatım, soru-cevap ve tekrar hesap kaydı şablona uygun olarak eklendi. `docs/kararlar.md`, `docs/hafta-06/README.md`, `docs/tasarim.md` ve `docs/is-takibi.md` içindeki karar durumları geçmiş korunarak güncellendi.
+- Doğrulama: S-001 için doğrudan rotaların `t=2` `(2,2)` düğüm çatışması nedeniyle `SoC=8` olamayacağı, beklemeli çözümün `SoC=9, makespan=5` verdiği, R8 (`t > T_son`) ve R13 (`T_max` ayrık zaman adımı ufku ile 30 sn duvar saati sınırının ayrımı) kurallarının dört teslimle uyumu kontrol edildi. Yerel belge bağlantıları ve `git diff --check` doğrulandı.
+- Sonraki adım: 7. hafta kod zincirindeki (#15–#20 / PR #8–#13) kalan düzeltmelerin ve sıralı birleştirmelerin tamamlanması.
+
+## 2026-11-10 — G-008 son inceleme ve entegrasyon
+
+- Katkı: berkay-yalcinn PR #8; kullanıcı komutuyla Agents incelemesi ve ortak kayıt güncellemesi.
+- İncelenen sürüm: `61fb466`; PR #8 `1e59ccc` ile main dalına birleştirildi. PR açıklaması ve sözleşme özeti güncellendi; known_unsolvable ve diğer JSON alan türleri regresyonları kontrol edildi.
+- Doğrulama: Güncel ana dalla yerel birleştirme çakışmasız. macOS/Python 3.13 üzerinde 56 test geçti; git diff --check temiz. Yalnızca G-008'in sekiz dosyası değişti. Gerekli ayrı insan onayı veya CI koşusu tanımlı değildi; koruma kuralları aşılmadı.
+- Ortak kayıtlar: README test kullanımı, tasarımın iç veri temsili ve görev panosunun G-008 tamamlanma kanıtı güncellendi. Algoritma veya deney koşusu tamamlanmış sayılmadı.
+- Sonraki adım: G-009 / PR #9 bağımsız doğrulayıcı; yeni main tabanı ve kalan PR farkı yeniden incelenecek.
+
+## 2026-11-10 — G-009 son inceleme ve entegrasyon
+
+- Katkı: berkay-yalcinn PR #9; kullanıcı komutuyla Codex plan biçimi denetimlerini ve regresyon testlerini ekledi.
+- Yapılan: JSON okuyucuda sayı ve kimlik dönüştürmesinden kaynaklanan sessiz kabul önlendi. Doğrudan doğrulamada biçim hataları raporlanıyor. PR tabanı `main` olarak değiştirildi ve farkın doğrulayıcı ile test dosyasından oluştuğu doğrulandı.
+- Doğrulama: `4500edf` güncel `main` ile çakışmasız birleşti. macOS, Python 3.13.2 ve pytest 9.2.0 ile 94 test geçti. S-001-K yan geçit planı SoC 8 ve makespan 5 verdi. Dört ajanlı döngü ile bozuk JSON ve doğrudan plan girdileri ayrıca sınandı.
+- Kayıt: [PR #9](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/9) `ce829bb` ile birleştirildi. Rapor sözleşmesi [G-003](hafta-06/g-003-veri-sozlesmeleri.md#bağımsız-doğrulayıcı) içinde güncellendi. Sonraki inceleme G-010 / PR #10.
+
+## 2026-11-10 — G-010 son inceleme ve entegrasyon
+
+- Katkı: berkay-yalcinn PR #10; kullanıcı komutuyla Codex başlangıç maliyeti düzeltmesini ve üç regresyon örneğini ekledi.
+- Yapılan: Referans çözücü hedefte başlayan ajan için sıfır maliyetli kalıcı varış durumunu `t=0`'da aramaya dahil ediyor. Aynı ajan daha sonra yol vermek için ayrılabiliyor. Bu değişiklik, ilk adımın hedefte kalan ajana yanlışlıkla maliyet yazmasını önlüyor.
+- Doğrulama: `77681f8` güncel `main` ile çakışmasız birleşti. macOS, Python 3.13.2 ve pytest 9.2.0 ile 108 test geçti. Dört senaryonun referans sonuçları korundu ve başlangıç regresyonları bağımsız doğrulayıcıyla çapraz denetlendi.
+- Kayıt: [PR #10](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/10) `3d74ffd` ile birleştirildi. Senaryo meta verisi [G-003](hafta-06/g-003-veri-sozlesmeleri.md#ajan-ve-senaryo-agent-scenario) içinde belgelendi. Sonraki inceleme G-011 / PR #11.
+
+## 2026-11-10 — G-011 son inceleme ve entegrasyon
+
+- Katkı: berkay-yalcinn PR #11; kullanıcı komutuyla Codex sayaç ve süre düzeltmelerini ve ilgili testleri ekledi.
+- Yapılan: Süre sınırı arama başında ve döngü içinde kontrol ediliyor. Ardılları aranmayan ufuk düğümleri `expanded` sayacına dahil edilmiyor. R8 sınırı `t > T_son` olarak korundu.
+- Doğrulama: `f6ac294` güncel `main` ile çakışmasız birleşti. macOS, Python 3.13.2 ve pytest 9.2.0 ile 430 test geçti. 300 bağımsız BFS karşılaştırması iki sezgisel için, R8 sınır testleri `T_son` ve `T_son+1` için geçti.
+- Kayıt: [PR #11](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/11) `4a626fa` ile birleştirildi. [G-003](hafta-06/g-003-veri-sozlesmeleri.md#uzay-zaman-a) ve G-005 sayaç sözleşmesi eşlendi. Çalıştırıcının senaryo bilgisini koşu sonucundan ayırması G-013 / #20 kapsamında.
