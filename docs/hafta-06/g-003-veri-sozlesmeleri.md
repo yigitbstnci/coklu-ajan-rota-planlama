@@ -31,6 +31,7 @@
 | `id` | str | Senaryo kimliği, örn. `"S-001"` veya `"random-p20-k8-s3"`. |
 | `grid` | Grid | Satır içi harita. |
 | `agents` | list[Agent] | Her biri `{id, name?, start: Cell, goal: Cell}`. |
+| `known_unsolvable` | bool | Çözümsüzlüğü kanıtlanmış senaryolar için ayrı meta veri. Alan yoksa varsayılan `false`. |
 | `generator` | obj \| null | Üretilen senaryolarda `{type, params, seed, version}`; elle yazılanlarda `null`. |
 
 Senaryo dosyası JSON'dır, `scenarios/` altında saklanır. Üretilen senaryolar da diske yazılır. Böylece deneyler üretici kodu değişse bile aynı veriyle tekrar edilebilir (deneyler.md: "gerçek senaryo verisi de saklanmalı").
@@ -69,8 +70,8 @@ PP rezervasyon tablosu üç şey tutar:
 ConstraintTable
   is_vertex_blocked(cell, t) -> bool
   is_edge_blocked(from_cell, to_cell, t) -> bool
-  last_block_time(cell) -> int     # cell'e konmuş son kısıtın zamanı; yoksa -1 (G-002 R8)
-  max_time() -> int                # tablodaki en büyük t; T_max hesabı için (G-002 R13)
+  last_block_time(cell) -> int | ∞ # son düğüm yasağı; yoksa -1, kalıcıysa ∞ (R8)
+  max_time() -> int                # sonlu ufuk hesabı (R13, bkz. ortak tasarım)
 ```
 
 Kalıcı rezervasyon `t ≥ t_park` için `is_vertex_blocked = True` döner. Bu yüzden `last_block_time` sonsuzdur ve A* o hücrede duramaz.
@@ -89,7 +90,7 @@ status ∈ { BULUNDU, YOL_YOK, ZAMAN_ASIMI }
 
 - **Durum:** `(cell, t)`. Bekleme `(cell, t) → (cell, t+1)` geçişidir, maliyeti 1'dir.
 - **Hedef testi (R8):** `cell == goal` ve `t > constraints.last_block_time(goal)`.
-- **Arama ufku (R13):** `t > t_max` olan düğümler açılmaz. Önerilen hesap `t_max = constraints.max_time() + serbest_hücre_sayısı`.
+- **Arama ufku (R13, [ortak tasarım](../tasarim.md#kısıtların-zamanı-ve-arama-ufku)):** `t > t_max` olan düğümler açılmaz. Önerilen hesap `t_max = constraints.max_time() + serbest_hücre_sayısı`.
 - **`YOL_YOK`:** Açık liste ufuk içinde tükendi. Çözümsüzlük kanıtı değildir.
 - **`ZAMAN_ASIMI`:** `deadline` duvar saati geçildi. Koordinatörün kalan süresiyle hesaplanır.
 - **Sayaçlar:** `expanded` = açık listeden çıkarılıp genişletilen düğüm sayısı; `generated` = açık listeye eklenen düğüm sayısı. Tanımlar G-005 ile birlikte kesinleşmeli.
@@ -116,7 +117,7 @@ PlannerResult = {
 `*` Planlayıcının `COZULDU` demesi bir **iddiadır**. Nihai durumu çalıştırıcı (runner), doğrulayıcının sonucuna göre verir (Bölüm 4).
 
 - **PP:** `options.priority` (öncelik sırası). Varsayılan: kimlik sırası. 6. haftada değerlendirilecek alternatif: "uzun yol önce". Bir ajan `YOL_YOK` alırsa durum `COZUM_BULUNAMADI` olur ve `failed_agent` kaydedilir.
-- **CBS:** Kök düğümde her ajan kısıtsız planlanır. İlk çatışma bulunur. İki çocuk düğüm oluşur, her biri çatışan ajanlardan birine `VertexConstraint` veya `EdgeConstraint` ekler. Yalnızca o ajan yeniden planlanır. Düğümler SoC'ye göre seçilir. `high_level_nodes` = genişletilen kısıt ağacı (CT) düğümü sayısı. PP için bu değer 0'dır.
+- **CBS:** Kök düğümde her ajan kısıtsız planlanır. İlk çatışma bulunur. İki çocuk düğüm oluşur, her biri çatışan ajanlardan birine `VertexConstraint` veya `EdgeConstraint` ekler. Yalnızca o ajan yeniden planlanır. Düğümler SoC'ye göre seçilir. `high_level_nodes` = genişletilen kısıt ağacı (CT) düğümü sayısı. Sadece çatışmayı çözmek için dallandırılan düğümler sayılır. PP için ölçüm uygulanamaz (raporda boş).
 
 ### Bağımsız doğrulayıcı
 
@@ -156,7 +157,7 @@ scenario.json ─► check_scenario ──hata──► GECERSIZ_SENARYO
  (+soc, makespan)
 ```
 
-`COZUMSUZ` çalıştırıcı tarafından otomatik atanmaz. Yalnızca elle kanıtlanmış senaryolarda (G-002 Bölüm 6'daki koridor gibi) senaryo meta verisine `known_unsolvable: true` yazılarak kullanılır. Böylece "çözüm bulunamadı" ile "çözümsüz" hiçbir zaman karışmaz.
+Kanıtlı çözümsüzlük (G-002 Bölüm 6’daki koridor gibi) senaryo meta verisinde `known_unsolvable: true` olarak ayrı taşınır. Çalıştırıcı bu bilgiye bakarak planlayıcının `COZUM_BULUNAMADI` veya `ZAMAN_ASIMI` sonucunu değiştirmez.
 
 ## 5. S-001 örneği
 

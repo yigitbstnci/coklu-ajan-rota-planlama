@@ -1,6 +1,6 @@
 # G-005 Deney Planı
 
-Bu taslak, Öncelikli Planlama (PP) ve CBS'yi aynı senaryolarda karşılaştırmak için hazırlanmıştır. Araştırma sorusu, **harita düzeni ve ajan sayısı değiştikçe başarı oranı, planlama süresi ve toplam rota maliyetinin nasıl değiştiğidir**. Protokol Yiğit ile hazırlandı. Sonuç durumları ve maliyet modeli, ekip [issue #14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) kapsamında karar verdiğinde son kez eşleştirilecek.
+Bu taslak, Öncelikli Planlama (PP) ve CBS'yi aynı senaryolarda karşılaştırmak için hazırlanmıştır. Araştırma sorusu, **harita düzeni ve ajan sayısı değiştikçe başarı oranı, planlama süresi ve toplam rota maliyetinin nasıl değiştiğidir**. Protokol Yiğit ile hazırlandı. Sonuç durumları ve maliyet tanımları [ortak tasarımla](../tasarim.md) eşleştirildi. Maliyet modelinin ekip onayı [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) kapsamında bekliyor.
 
 ## Deney matrisi
 
