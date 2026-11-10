@@ -6,14 +6,17 @@ Bu taslak, Öncelikli Planlama (PP) ve CBS'yi aynı senaryolarda karşılaştır
 
 | Grup | Senaryolar | Koşu sayısı | Amaç |
 | --- | --- | ---: | --- |
-| Pilot | S-001, S-001-K, S-002-koridor, S-003-cep | 4 × 2 = **8** | Rota doğrulaması, maliyet hesabı ve sonuç durumlarının doğru kaydedildiğini kontrol etmek. |
+| Pilot | S-001, S-001-K, S-002-koridor | 3 × 2 = **6** | Rota doğrulaması, maliyet hesabı ve sonuç durumlarının doğru kaydedildiğini kontrol etmek. |
 | Ana deney | 32×32 rastgele engelli, depo ve darboğaz haritaları. 2, 4 veya 8 ajan. Her ayar için 3 tohum. | 3 × 3 × 3 × 2 = **54** | Harita düzeni ve ajan sayısına göre yöntemleri karşılaştırmak. |
 
-Toplam **62 koşu** planlandı. Ana deneyde her harita türü, ajan sayısı ve tohum birleşimi bir senaryo üretir. Her yöntem o dosyada bir kez çalışır. Tohumlar farklı senaryolar üretmek içindir. Aynı senaryoda ek zaman ölçümü tekrarları bu sayıya dahil değildir.
+Toplam **60 koşu** planlandı. Ana deneyde her harita türü, ajan sayısı ve tohum birleşimi bir senaryo üretir. Her yöntem o dosyada bir kez çalışır. Tohumlar farklı senaryolar üretmek içindir. Aynı senaryoda ek zaman ölçümü tekrarları bu sayıya dahil değildir.
 
-- Rastgele haritada engel oranı **%20**. Depo ve darboğazda raf ve geçit düzeni kendi parametreleriyle sabitlenir. Harita düzeni ve doğal engel yoğunluğu birlikte değişebileceğinden sonuçlar her düzenin bütünü için yorumlanır.
+- Rastgele haritada engel oranı **%20**.
+- Depo haritasında raflar **2×6 hücre** (2 sütun, 6 satır). Raflar arası koridor ve çevre koridoru **1 hücre** genişliğinde.
+- Darboğaz haritasında iki oda, ortadaki dikey duvarda **1 hücrelik tek geçitle** bağlanır. **Bekleme cebi sayısı 0**. Başlangıç ve hedefler duvarın karşı taraflarından seçilir. Robotlar geçit öncesi odalarda bekleyebilir.
+- Harita düzeni ve doğal engel yoğunluğu birlikte değişebileceğinden sonuçlar her düzenin bütünü için yorumlanır.
 - Önerilen tohumlar **11, 22, 33**. Üretici sürümü ve ayarları kaydedilir. Her senaryo JSON olarak saklanır ve planlayıcılardan önce geçerliliği denetlenir.
-- %10/%30 engel ve daha yüksek ajan sayıları, ana matris tamamlandıktan sonra ayrı bir genişletme olarak değerlendirilebilir.
+- %10/%30 engel, daha yüksek ajan sayıları, BFS sezgiseli ve farklı öncelik sıraları ayrı genişletme deneyleri olabilir. Bu seçenekler 60 koşuluk matrise dahil değildir.
 
 ## Karşılaştırma koşulları
 
@@ -29,7 +32,7 @@ Toplam **62 koşu** planlandı. Ana deneyde her harita türü, ajan sayısı ve 
 | Başarı oranı | Her yöntem ve ana deney grubu için bağımsız doğrulayıcıdan geçen `COZULDU` koşuları ÷ ana deneyin geçerli senaryo koşuları. Geçerli bir senaryodaki zaman aşımı, çözüm bulunamaması, geçersiz çıktı ve hata paydada kalır. Geçersiz girdi ayrı kaydedilir. |
 | Planlama süresi | Planlayıcı çağrısının başından dönüşüne kadar duvar saati, saniye. Dosya okuma, bağımsız doğrulama ve gösterim hariç. Başarılı sürelerin medyanı, başarı ve zaman aşımı sayısıyla birlikte verilir. |
 | SoC ve makespan | Her ajanın hedefe kalıcı varış zamanı maliyetidir. Varış öncesi bekleme sayılır, sonrasındaki bekleme sayılmaz. SoC maliyetlerin toplamı, makespan en büyük varış zamanıdır. Maliyet karşılaştırması iki yöntemin de doğrulanmış çözüm verdiği aynı senaryolarda yapılır. |
-| Genişletilen düğümler | Bir koşudaki tüm A* çağrılarının genişletmeleri toplanır. CBS'nin genişlettiği üst seviye kısıt ağacı düğümleri ayrı kaydedilir. PP için bu sütun uygulanamaz. |
+| Genişletilen düğümler | Bir koşudaki tüm A* çağrılarının genişletmeleri toplanır. CBS üst seviye sayacı, kuyruktan alınıp çatışmayı çözmek için dallandırılan kısıt ağacı düğümlerini sayar. Yalnızca üretilen veya kuyrukta bekleyen düğümler ve çözüm olarak döndürülen çatışmasız son düğüm sayılmaz. PP için bu sütun uygulanamaz. |
 
 Sonuçlar `COZULDU`, `COZUM_BULUNAMADI`, `ZAMAN_ASIMI`, `GECERSIZ_CIKTI`, `GECERSIZ_SENARYO` ve `HATA` olarak ayrı tutulur. Kanıtlı çözümsüzlük senaryoya ait bir bilgidir. S-002 gibi kanıtlı örnekler pilotta ayrı raporlanır. Bir koşunun zaman aşımı, senaryonun bilinen özelliği yüzünden başka bir durumla değiştirilmez. Doğrulanmış plan yoksa maliyet alanları boş kalır.
 
