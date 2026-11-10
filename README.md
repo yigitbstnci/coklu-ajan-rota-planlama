@@ -14,11 +14,9 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 
 ## Mevcut durum
 
-- Proje başlangıç (initial) aşamasında; 6. haftanın çalışmaları henüz başlamadı. Repo ve belge düzeninin kurulmuş olması haftalık teknik hedeflerin tamamlandığı anlamına gelmez.
-- Başlangıç belgesi okundu ve dokümantasyon düzeni oluşturuldu.
-- Uygulama kodu, doğrulanmış çalıştırma komutu veya gerçekleştirilmiş deney henüz yok.
-- Kaynak belgedeki teknik öneriler ve performans iddiaları, uygulama ve araştırmayla doğrulanmayı bekliyor.
-- Sonraki iş: problem kurallarını netleştirmek ve dört kişilik görev dağılımını belirlemek. Ayrıntılar görev panosunda.
+- 6. hafta problem modeli ve veri sözleşmesi önerileri ana dalda. [Ekip kararları](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14), algoritma araştırması ve deney planı açık.
+- İlk uygulama açık PR’larda inceleniyor. Ana dal için çalıştırma bilgileri kod zinciri birleştirildikten sonra güncellenecek.
+- Sıradaki adım ortak model kararlarını kaydetmek ve kod PR’larını [görev panosundaki sırayla](docs/is-takibi.md#açık-model-kararı-ve-kod-entegrasyonu) değerlendirmek.
 
 ## Dört kişilik çalışma düzeni
 

@@ -1,6 +1,6 @@
 # 6. Hafta — Dört Kişilik Paralel Hazırlık
 
-Durum: Görevler planlandı; uygulama ve araştırma çalışmaları henüz başlamadı. Kişi 1–4 geçici rol etiketleridir, gerçek isim/GitHub ataması değildir. Bu hafta hedefimiz 7. haftanın kodlamasına yetecek ortak problem tanımı, veri sözleşmesi, algoritma anlayışı ve deney planıdır. Çalışan algoritma veya deney sonucu teslimi beklenmez.
+Durum: G-002 ve G-003 öneri teslimleri main dalına alındı. G-007 araştırması, G-005 deney planı ve [ortak model kararları](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) açık. Kişi 1–4, iş alanı etiketleridir. Bu haftanın hedefi ortak problem tanımı, veri sözleşmesi, algoritma anlayışı ve deney planıdır.
 
 ## GitHub görevleri
 
@@ -11,7 +11,7 @@ Durum: Görevler planlandı; uygulama ve araştırma çalışmaları henüz baş
 | Kişi 3 | G-007 — Algoritma araştırması | [Issue #3](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/3) |
 | Kişi 4 | G-005 — Deney ve ölçüm planı | [Issue #4](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/4) |
 
-Görev kayıtları açık ve gerçek GitHub hesaplarına atanmamıştır. İsimler belirlendiğinde bu rol etiketleri kişilerle eşleştirilecek.
+Issue #1 ve #2 belge teslimi olarak kapatıldı. Issue #3 ve #4 açık. Ekipteki kalıcı görev atamaları G-004 kapsamında belirlenecek.
 
 ## Ortak başlangıç
 
