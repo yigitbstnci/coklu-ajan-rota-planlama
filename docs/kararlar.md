@@ -48,7 +48,7 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 
 ## K-005 — Hedefte kalma ve erken varış
 
-- Tarih ve durum: 2026-11-10. Yiğit kabul etti. Ekip doğrulaması açık. Durum [6. hafta kapanış notlarında](hafta-06/README.md#kapanış-notları) kayıtlı.
+- Tarih ve durum: 2026-11-10. Kabul edildi. Yiğit’in başlangıçtaki çalışma kararı [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30) kapsamında ekipçe (`yigitbstnci`, `berkay-yalcinn`, `canfidan`, `Melhisk03`) teyit edildi. Durum [6. hafta kapanış notlarında](hafta-06/README.md#kapanış-notları) kayıtlı.
 - Seçenekler: Hedefte kaybolma, ilk varışta kalıcı park ve son varışta kalıcı park.
 - Karar ve gerekçe: Hedefte kalıcı işgal son varışta başlar. Ajan ilk uğrayıştan sonra başka bir ajana yol verebilir. Böylece hedefte duran robotun fiziksel işgali korunurken geçici geçişler mümkün kalır.
 - Etki: R6–R8, doğrulayıcının rota sonu davranışı, CBS'nin yeniden planlaması ve PP'nin kalıcı rezervasyonu. PP'nin daha önce planlanmış rotaları sabit tutması yöntemin sınırıdır.
@@ -62,16 +62,16 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 
 ## K-007 — Zaman, takip, amaç ve ufuk
 
-- Tarih ve durum: 2026-11-10. Öneri, ekip onayı bekleniyor.
+- Tarih ve durum: 2026-11-10. Kabul edildi (ilk entegrasyonda öneriydi; [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30) kapsamında ekipçe teyit edildi).
 - Seçenekler: Takibi yasaklamak veya serbest bırakmak, SoC ya da makespan'i birincil amaç yapmak, sabit veya kısıta bağlı alt seviye ufku kullanmak.
-- Öneri ve gerekçe: Ayrık ve eşzamanlı birim adımlar, yer değiştirme ve düğüm çatışması yasağı, serbest takip. Böylece S-001'de bir ajan diğerinin boşalttığı merkeze sonraki adımda girebilir. Birincil amaç son varış maliyetlerinin toplamı SoC, ikincil ölçüm makespan. G-007'nin karşılaştırma modeliyle uyumlu ortak ufuk, son zamanlı kısıt etkisinden sonra statik ızgarada hedefe ilerlemek için pay bırakır. Duvar saati sınırı ayrıca uygulanır.
+- Karar ve gerekçe: Ayrık ve eşzamanlı birim adımlar, yer değiştirme ve düğüm çatışması yasağı, serbest takip. Böylece S-001'de bir ajan diğerinin boşalttığı merkeze sonraki adımda girebilir. Birincil amaç son varış maliyetlerinin toplamı SoC, ikincil ölçüm makespan. G-007'nin karşılaştırma modeliyle uyumlu ortak ufuk (`T_max = constraints.max_time() + serbest_hücre_sayısı`), son zamanlı kısıt etkisinden sonra statik ızgarada hedefe ilerlemek için pay bırakır ve algoritmanın aradığı ayrık zaman adımını sınırlar. Deneydeki 30 saniyelik duvar saati sınırı (`ZAMAN_ASIMI`) bundan ayrı olarak uygulanır.
 - Etki: G-002 R1–R5 ve R9–R13, doğrulayıcı, A*, PP ve CBS. S-001 hesabı bu öneriye göre yapıldı.
 
 ## K-008 — Ortak senaryo biçimi ve arayüzler
 
-- Tarih ve durum: 2026-11-10. Öneri, ekip onayı bekleniyor.
+- Tarih ve durum: 2026-11-10. Kabul edildi (ilk entegrasyonda öneriydi; [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30) kapsamında ekipçe teyit edildi).
 - Seçenekler: Haritayı senaryo JSON'unda satır içi tutmak veya ayrı harita dosyasına referans vermek. Her yönteme özel veri/denetim kullanmak veya ortak arayüzleri paylaşmak.
-- Öneri ve gerekçe: G-003'ün satır içi haritası, `(x, y)` koordinatı, zaman indeksli rota ve ortak kısıt/sonuç arayüzleri kullanılsın. Tek dosya aynı senaryoyu tekrar çalıştırmayı kolaylaştırır. Bağımsız doğrulayıcı iki yöntemi aynı kurallarla denetler.
+- Karar ve gerekçe: G-003'ün satır içi haritası, `(x, y)` koordinatı, zaman indeksli rota ve ortak kısıt/sonuç arayüzleri kullanılsın. Tek dosya aynı senaryoyu tekrar çalıştırmayı kolaylaştırır. Bağımsız doğrulayıcı iki yöntemi aynı kurallarla denetler.
 - Etki: [Ortak tasarım](tasarim.md#veri-ve-bileşen-sözleşmeleri), G-008–G-013 ve CBS. 7. hafta imzaları ve testleri ilgili PR'larda doğrulanacak.
 
 ## K-009 — Koşu durumu ve genişletme sayaçları
