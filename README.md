@@ -58,4 +58,66 @@ Zamanlanmış kontrol ve GitHub auto-merge kullanılmaz. İnsan incelemesi gerek
 
 ## Çalıştırma
 
-Henüz çalıştırılabilir uygulama yok. İlk uygulama doğrulandığında bağımlılıklar, kurulum, örnek çalıştırma ve test komutları bu bölüme eklenecek.
+Gereksinim: Python 3.10 veya üstü. Çekirdek kodun dış bağımlılığı yok; testler için yalnızca `pytest` gerekir. Bütün komutlar depo kökünden çalıştırılır.
+
+```
+python -m pip install pytest
+python -m pytest
+```
+
+Bir senaryoyu planlamak, bağımsız doğrulayıcıdan geçirmek ve sonucu görmek için:
+
+```
+python -m mapf scenarios/S-001.json --agents 0     # tek ajan (S-001'in A ajanı)
+python -m mapf scenarios/S-001.json                # iki ajan, öncelikli planlama (PP)
+python -m mapf scenarios/S-001.json --frames       # her zaman adımında haritayı çiz
+python -m mapf scenarios/S-001.json --json sonuc.json
+python -m mapf --help                              # bütün seçenekler
+```
+
+Seçenekler: `--planner pp`, `--heuristic manhattan|bfs`, `--priority id|longest_first`, `--time-limit SN` (varsayılan 30). Çıkış kodu 0, koşunun tamamlandığını gösterir (sonuç `COZULDU`, `COZUM_BULUNAMADI`, `ZAMAN_ASIMI` veya `COZUMSUZ` olabilir). 1, geçersiz senaryo, geçersiz çıktı ya da hata anlamına gelir.
+
+Örnek çıktı (`python -m mapf scenarios/S-001.json --agents 0`):
+
+```
+Senaryo: S-001[A] (5x5, 1 ajan)
+Planlayıcı: pp (sezgisel: manhattan, öncelik: id)
+
+Harita (büyük harf = başlangıç, küçük harf = hedef):
+  .....
+  .#.#.
+  A...a
+  .#.#.
+  .....
+
+Sonuç: COZULDU
+  SoC = 4, makespan = 4
+  Planlama süresi: 0.07 ms, A* çağrısı: 1, genişletilen düğüm: 4
+
+Rotalar:
+   t |    A
+   0 |  (0,2)
+   1 |  (1,2)
+   2 |  (2,2)
+   3 |  (3,2)
+   4 |  (4,2)
+
+Rota haritada (* = geçilen hücre):
+  .....
+  .#.#.
+  A***a
+  .#.#.
+  .....
+```
+
+Kod yerleşimi:
+
+| Yol | İçerik |
+| --- | --- |
+| `mapf/core/` | Harita, senaryo, kısıtlar (`ConstraintTable`), sonuç durumları |
+| `mapf/search/` | Sezgiseller (Manhattan, BFS) ve uzay-zaman A* |
+| `mapf/planners/` | Koordinatörler: `prioritized.py` (PP); CBS buraya eklenecek |
+| `mapf/validate.py` | Bağımsız plan doğrulayıcı (planlayıcı kodunu içe aktarmaz) |
+| `mapf/runner.py` | Senaryo → planlayıcı → doğrulama akışı ve nihai durum |
+| `scenarios/` | Elle kurulmuş senaryolar ve beklenen optimal maliyetleri |
+| `tests/` | Testler; `tests/oracle.py` küçük senaryolar için kesin referans çözücü |
