@@ -1,14 +1,13 @@
-"""Komut satırı: tek ajanlı bir senaryoyu planla, doğrula ve göster.
-
-7. haftanın ilk çalışan bütünü: senaryo okuma -> uzay-zaman A* -> bağımsız
-doğrulama -> sonuç gösterimi. Öncelikli planlamaya (PP) bağımlı değildir.
+"""Komut satırı: bir senaryoyu planla, doğrula ve göster.
 
 Örnekler:
     python -m mapf scenarios/S-001.json --agents 0            # S-001'in A ajanı
     python -m mapf scenarios/S-001.json --agents 1 --frames   # B ajanı, her zaman adımı
     python -m mapf scenarios/S-001.json --agents 0 --json sonuc.json
+    python -m mapf scenarios/S-001.json --planner pp --frames
 
-Birden çok ajanlı girdi reddedilir (çıkış kodu 2); ``--agents`` ile bir ajan seçilir.
+Varsayılan tek ajan yolu için ``--agents`` ile bir ajan seçilebilir.
+Birden çok ajanı birlikte planlamak için ``--planner pp`` kullanılır.
 
 Çıkış kodu: 0 = koşu tamamlandı (COZULDU, COZUM_BULUNAMADI, ZAMAN_ASIMI);
 1 = GECERSIZ_SENARYO, GECERSIZ_CIKTI veya HATA; 2 = dosya/argüman hatası.
@@ -36,6 +35,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--planner", choices=sorted(PLANNERS), default="tek", help="Koordinatör (varsayılan: tek)")
     p.add_argument("--agents", type=int, nargs="+", metavar="ID", help="Yalnızca bu ajanları planla (örn. --agents 0)")
     p.add_argument("--heuristic", choices=HEURISTICS, default="manhattan", help="A* sezgiseli (varsayılan: manhattan)")
+    p.add_argument("--priority", metavar="SIRA", help="PP öncelik sırası: id (varsayılan) veya longest_first")
     p.add_argument("--time-limit", type=float, default=30.0, metavar="SN", help="Süre sınırı, saniye (varsayılan: 30)")
     p.add_argument("--frames", action="store_true", help="Her zaman adımında haritayı çiz")
     p.add_argument("--json", metavar="DOSYA", help="Sonucu JSON olarak bu dosyaya yaz")
@@ -43,7 +43,15 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.priority is not None:
+        if args.planner != "pp":
+            parser.error("--priority yalnızca --planner pp ile kullanılabilir")
+        from mapf.planners.prioritized import PRIORITIES
+
+        if args.priority not in PRIORITIES:
+            parser.error(f"Bilinmeyen öncelik: {args.priority!r}; seçenekler: {', '.join(PRIORITIES)}")
     try:
         scenario = load_scenario(args.scenario)
         if args.agents is not None:
@@ -62,6 +70,8 @@ def main(argv: list[str] | None = None) -> int:
             return 2
 
     options = {"heuristic": args.heuristic}
+    if args.planner == "pp":
+        options["priority"] = args.priority or "id"
     result = run_scenario(scenario, args.planner, args.time_limit, options)
     print(render(scenario, result, options, frames=args.frames))
 
@@ -88,9 +98,12 @@ def _marks(scenario: Scenario) -> tuple[dict, dict]:
 
 def render(scenario: Scenario, result: RunResult, options: dict, frames: bool = False) -> str:
     grid = scenario.grid
+    details = f"sezgisel: {options['heuristic']}"
+    if "priority" in options:
+        details += f", öncelik: {options['priority']}"
     out = [
         f"Senaryo: {scenario.id} ({grid.width}x{grid.height}, {len(scenario.agents)} ajan)",
-        f"Planlayıcı: {result.planner} (sezgisel: {options['heuristic']})",
+        f"Planlayıcı: {result.planner} ({details})",
         "",
         "Harita (büyük harf = başlangıç, küçük harf = hedef):",
     ]
@@ -120,7 +133,8 @@ def render(scenario: Scenario, result: RunResult, options: dict, frames: bool = 
         if pr.info.get("failed_agent") is not None:
             failed = next(a for a in scenario.agents if a.id == pr.info["failed_agent"])
             label = "Süre dolduğunda planlanan ajan" if pr.status == status.ZAMAN_ASIMI else "Yol bulunamayan ajan"
-            out.append(f"  {label}: {failed.label}")
+            order = f" (öncelik sırası: {pr.info['priority_order']})" if "priority_order" in pr.info else ""
+            out.append(f"  {label}: {failed.label}{order}")
 
     if result.status == status.COZULDU:
         out += ["", "Rotalar:"] + _path_table(scenario, pr.plan)

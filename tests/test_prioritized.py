@@ -47,7 +47,6 @@ def test_s003_cep_pp_sira_yuzunden_basarisiz(priority):
     assert solve_optimal(s)[0] == 11
     res = prioritized.plan(s, options={"priority": priority})
     assert res.status == status.COZUM_BULUNAMADI
-    assert res.status != status.COZUMSUZ
     assert res.plan is None
     assert res.info["failed_agent"] == priority[1]
 

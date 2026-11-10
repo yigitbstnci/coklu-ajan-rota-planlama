@@ -11,8 +11,7 @@ Kanıtlı çözümsüzlük koşunun değil senaryonun bilgisidir (K-009): durum
 değiştirilmez, ``known_unsolvable`` sonuçta ayrı bir alan olarak raporlanır.
 
 Deney altyapısı da bu fonksiyonu kullanacak; iki yöntem aynı akıştan geçer.
-Bu teslimde kayıtlı tek koordinatör ``tek`` (tek ajan A*); PP ve CBS eklendiğinde
-``PLANNERS`` kaydı üzerinden aynı akışa girer.
+Tek ajan A* ve PP, ``PLANNERS`` kaydı üzerinden aynı akışı kullanır.
 """
 
 from __future__ import annotations

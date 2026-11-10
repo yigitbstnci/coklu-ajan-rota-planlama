@@ -200,11 +200,14 @@ def test_regresyon_plansiz_kosuda_cozum_bulunamadi_korunur(monkeypatch):
 
 @pytest.mark.parametrize("path", SCENARIOS, ids=lambda p: p.stem)
 @pytest.mark.parametrize("limit", [0, 30])
-def test_calistirici_hicbir_senaryoda_cozumsuz_uretmez(path, limit):
-    s = select_agents(load_scenario(path), [0])
+@pytest.mark.parametrize("planner", ["tek", "pp"])
+def test_calistirici_hicbir_senaryoda_cozumsuz_uretmez(path, limit, planner):
+    s = load_scenario(path)
+    if planner == "tek":
+        s = select_agents(s, [0])
     for label in (False, True):
-        r = run_scenario(replace(s, known_unsolvable=label), time_limit_s=limit)
-        assert r.status in {status.COZULDU, status.ZAMAN_ASIMI}
+        r = run_scenario(replace(s, known_unsolvable=label), planner=planner, time_limit_s=limit)
+        assert r.status in {status.COZULDU, status.COZUM_BULUNAMADI, status.ZAMAN_ASIMI}
         assert r.status == r.planner_result.status
         assert r.known_unsolvable is label
 
@@ -280,6 +283,39 @@ def test_cli_zaman_asimi(capsys):
     out = capsys.readouterr().out
     assert code == 0 and "Sonuç: ZAMAN_ASIMI" in out
     assert "Süre dolduğunda planlanan ajan: A" in out
+
+
+def test_cli_pp_iki_ajan_json_ve_kareler(tmp_path, capsys):
+    target = tmp_path / "pp.json"
+    assert cli.main([str(S001), "--planner", "pp", "--priority", "id", "--frames", "--json", str(target)]) == 0
+    out = capsys.readouterr().out
+    assert "Planlayıcı: pp (sezgisel: manhattan, öncelik: id)" in out
+    assert "SoC = 9, makespan = 5" in out
+    assert "t = 5" in out and "t = 6" not in out
+    data = json.loads(target.read_text(encoding="utf-8"))
+    assert data["status"] == status.COZULDU and data["validation"]["valid"]
+    assert data["plan"]["1"][1] == data["plan"]["1"][2] == [2, 1]
+
+
+@pytest.mark.parametrize("limit, expected", [("0", status.ZAMAN_ASIMI), ("30", status.COZUM_BULUNAMADI)])
+def test_cli_pp_s002_durum_ve_etiket_ayri(limit, expected, tmp_path, capsys):
+    target = tmp_path / "pp.json"
+    scenario = ROOT / "scenarios" / "S-002-koridor.json"
+    assert cli.main([str(scenario), "--planner", "pp", "--time-limit", limit, "--json", str(target)]) == 0
+    out = capsys.readouterr().out
+    assert f"Sonuç: {expected}" in out
+    assert "Senaryo etiketi: kanıtlı çözümsüz" in out
+    data = json.loads(target.read_text(encoding="utf-8"))
+    assert data["status"] == data["planner_status"] == expected
+    assert data["known_unsolvable"] is True
+    assert data["soc"] is data["makespan"] is None
+
+
+def test_cli_tek_ajan_pp_onceligini_reddeder(capsys):
+    with pytest.raises(SystemExit) as error:
+        cli.main([str(S001), "--agents", "0", "--priority", "id"])
+    assert error.value.code == 2
+    assert "--priority yalnızca --planner pp" in capsys.readouterr().err
 
 
 def test_cli_etiket_ayri_satirda(tmp_path, capsys):

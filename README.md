@@ -115,11 +115,21 @@ Rota haritada (* = geçilen hücre):
 
 Planlama süresi makineye göre değişir.
 
+### Birden çok ajanı öncelikli planlama ile çalıştırmak
+
+```sh
+python -m mapf scenarios/S-001.json --planner pp --frames
+python -m mapf scenarios/S-001.json --planner pp --priority longest_first --json sonuc.json
+python -m mapf scenarios/S-002-koridor.json --planner pp --time-limit 0
+```
+
+`--planner pp` verildiğinde öncelik varsayılan olarak ajan kimliğine (`id`) göre belirlenir. İlk komut `COZULDU`, SoC 9 ve makespan 5 verir. B ajanı `t=2` anında `(2,1)` hücresinde bekler ve `t=3` anında merkeze girer. Son komut `ZAMAN_ASIMI` verir ve kanıtlı çözümsüzlüğü ayrı senaryo etiketi olarak gösterir.
+
 | Yol | İçerik |
 | --- | --- |
 | `mapf/core/` | Harita, senaryo, kısıtlar (`ConstraintTable`), sonuç durumları |
 | `mapf/search/` | Sezgiseller (Manhattan, BFS) ve uzay-zaman A* |
-| `mapf/planners/` | Koordinatörler ve ortak sonuç tipi (`result.py`); `single_agent.py` tek ajan için A*'ı doğrudan çağırır. PP ve CBS buraya eklenecek |
+| `mapf/planners/` | Tek ajan A* koordinatörü (`single_agent.py`), öncelikli planlama (`prioritized.py`) ve ortak sonuç tipi (`result.py`) |
 | `mapf/validate.py` | Bağımsız plan doğrulayıcı (planlayıcı kodunu içe aktarmaz) |
 | `mapf/runner.py` | Senaryo → planlayıcı → doğrulama akışı ve nihai durum |
 | `mapf/__main__.py` | Komut satırı ve sonuç gösterimi |
