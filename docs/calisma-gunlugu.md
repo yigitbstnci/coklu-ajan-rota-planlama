@@ -117,3 +117,10 @@ Yiğit’in talebiyle #14 belge entegrasyonu tamamlandıktan sonra kapatıldı. 
 - Doğrulama: Güncel ana dalla yerel birleştirme çakışmasız. macOS/Python 3.13 üzerinde 56 test geçti; git diff --check temiz. Yalnızca G-008'in sekiz dosyası değişti. Gerekli ayrı insan onayı veya CI koşusu tanımlı değildi; koruma kuralları aşılmadı.
 - Ortak kayıtlar: README test kullanımı, tasarımın iç veri temsili ve görev panosunun G-008 tamamlanma kanıtı güncellendi. Algoritma veya deney koşusu tamamlanmış sayılmadı.
 - Sonraki adım: G-009 / PR #9 bağımsız doğrulayıcı; yeni main tabanı ve kalan PR farkı yeniden incelenecek.
+
+## 2026-11-10 — G-009 son inceleme ve entegrasyon
+
+- Katkı: berkay-yalcinn PR #9; kullanıcı komutuyla Codex plan biçimi denetimlerini ve regresyon testlerini ekledi.
+- Yapılan: JSON okuyucuda sayı ve kimlik dönüştürmesinden kaynaklanan sessiz kabul önlendi. Doğrudan doğrulamada biçim hataları raporlanıyor. PR tabanı `main` olarak değiştirildi ve farkın doğrulayıcı ile test dosyasından oluştuğu doğrulandı.
+- Doğrulama: `4500edf` güncel `main` ile çakışmasız birleşti. macOS, Python 3.13.2 ve pytest 9.2.0 ile 94 test geçti. S-001-K yan geçit planı SoC 8 ve makespan 5 verdi. Dört ajanlı döngü ile bozuk JSON ve doğrudan plan girdileri ayrıca sınandı.
+- Kayıt: [PR #9](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/9) `ce829bb` ile birleştirildi. Rapor sözleşmesi [G-003](hafta-06/g-003-veri-sozlesmeleri.md#bağımsız-doğrulayıcı) içinde güncellendi. Sonraki inceleme G-010 / PR #10.
