@@ -16,7 +16,7 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 
 - 6. haftanın dört belge teslimi ve [ortak tasarım](docs/tasarim.md) ana dalda. [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) Yiğit’in talebiyle kapatıldı. [6. hafta kapanış notları](docs/hafta-06/README.md#kapanış-notları) ekip teyidi ve anlatım durumunu kaydeder.
 - Veri katmanı (G-008), bağımsız plan doğrulayıcı (G-009), dört senaryo ve referans çözücü (G-010) ile tek ajanlı uzay-zaman A* (G-011) ana dalda. Çok ajanlı planlayıcılar sonraki PR’larda incelenecek.
-- 7. hafta kod PR’ları [görev panosundaki sırayla](docs/is-takibi.md#model-kararları-ve-kod-entegrasyonu) değerlendirilecek.
+- 7. hafta [iki aşamada](docs/is-takibi.md#model-kararları-ve-kod-entegrasyonu) yürütülür. Önce PP’den bağımsız tek ajanlı ilk bütün (#32), ardından PP ve çok ajan entegrasyonu.
 
 ## Dört kişilik çalışma düzeni
 
@@ -54,7 +54,7 @@ Zamanlanmış kontrol ve GitHub auto-merge kullanılmaz. İnsan incelemesi gerek
 
 ## Çalıştırma
 
-G-008 ile harita/ajan/senaryo veri katmanı ana dala alındı ([PR #8](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/8)). Öncelikli planlama ([PR #12](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/12)) ve komut satırı çalıştırıcısı ([PR #13](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/13)) ile bir senaryo tek komutla planlanıp bağımsız olarak doğrulanabilir.
+G-008 ile harita/ajan/senaryo veri katmanı ana dala alındı ([PR #8](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/8)). Tek ajanlı ilk çalışan bütünle bir senaryonun seçilen ajanı tek komutla uzay-zaman A* ile planlanıp bağımsız olarak doğrulanabilir. Çok ajanlı koşu (öncelikli planlama) henüz ana dalda değildir.
 
 Python 3.10 veya üstü gerekir. Depo kökünde ayrı bir ortam oluşturup testleri çalıştır:
 
@@ -67,23 +67,24 @@ python -m pytest -q
 
 Windows'ta ortam etkinleştirme komutu `.venv\Scripts\activate` olur. G-011 entegrasyonunda macOS/Python 3.13.2 ile 430 test geçti. Testler veri katmanını, bağımsız doğrulayıcıyı, referans çözücüyü, kısıtları ve uzay-zaman A*'ı kapsar.
 
-### Bir senaryoyu çalıştırmak
+### Tek ajanlı bir senaryoyu çalıştırmak
 
 ```sh
-python -m mapf scenarios/S-001.json --agents 0     # tek ajan (S-001'in A ajanı)
-python -m mapf scenarios/S-001.json                # iki ajan, öncelikli planlama (PP)
-python -m mapf scenarios/S-001.json --frames       # her zaman adımında haritayı çiz
-python -m mapf scenarios/S-001.json --json sonuc.json
-python -m mapf --help                              # bütün seçenekler
+python -m mapf scenarios/S-001.json --agents 0            # S-001'in A ajanı
+python -m mapf scenarios/S-001.json --agents 1 --frames   # B ajanı, her zaman adımında harita
+python -m mapf scenarios/S-001.json --agents 0 --json sonuc.json
+python -m mapf --help                                     # bütün seçenekler
 ```
 
-Seçenekler: `--planner pp`, `--heuristic manhattan|bfs`, `--priority id|longest_first`, `--time-limit SN` (varsayılan 30, duvar saati). Planlayıcının döndürdüğü plan her zaman bağımsız doğrulayıcıdan geçirilir. Durumlar [K-009](docs/kararlar.md#k-009--koşu-durumu-ve-genişletme-sayaçları) ile aynıdır: `COZULDU`, `COZUM_BULUNAMADI`, `ZAMAN_ASIMI`, `GECERSIZ_CIKTI`, `GECERSIZ_SENARYO`, `HATA`. Senaryonun kanıtlı çözümsüz olması (`known_unsolvable`) koşunun durumunu değiştirmez; çıktıda ayrı bir "Senaryo etiketi" satırı, JSON'da ayrı bir `known_unsolvable` alanı olarak verilir. Çıkış kodu 0 koşunun tamamlandığını (`COZULDU`, `COZUM_BULUNAMADI`, `ZAMAN_ASIMI`), 1 geçersiz senaryo, geçersiz çıktı ya da hata olduğunu gösterir.
+Seçenekler: `--agents ID` (senaryodan planlanacak ajan), `--heuristic manhattan|bfs`, `--time-limit SN` (varsayılan 30, duvar saati), `--frames`, `--json DOSYA`. Bu yol yalnızca tek ajan planlar; senaryoda birden çok ajan varsa ve `--agents` ile biri seçilmemişse komut açık bir hata verir ve çıkış kodu 2 olur. Bulunan rota her zaman bağımsız doğrulayıcıdan geçirilir.
 
-Örnek, tek ajan (`python -m mapf scenarios/S-001.json --agents 0`):
+Durumlar [K-009](docs/kararlar.md#k-009--koşu-durumu-ve-genişletme-sayaçları) ile aynıdır: `COZULDU`, `COZUM_BULUNAMADI`, `ZAMAN_ASIMI`, `GECERSIZ_CIKTI`, `GECERSIZ_SENARYO`, `HATA`. Senaryonun kanıtlı çözümsüz olması (`known_unsolvable`) koşunun durumunu değiştirmez; çıktıda ayrı bir "Senaryo etiketi" satırı, JSON'da ayrı bir `known_unsolvable` alanı olarak verilir. Çıkış kodu 0 koşunun tamamlandığını (`COZULDU`, `COZUM_BULUNAMADI`, `ZAMAN_ASIMI`), 1 geçersiz senaryo, geçersiz çıktı ya da hata olduğunu, 2 dosya veya argüman hatasını gösterir.
+
+Örnek (`python -m mapf scenarios/S-001.json --agents 0`):
 
 ```
 Senaryo: S-001[A] (5x5, 1 ajan)
-Planlayıcı: pp (sezgisel: manhattan, öncelik: id)
+Planlayıcı: tek (sezgisel: manhattan)
 
 Harita (büyük harf = başlangıç, küçük harf = hedef):
   .....
@@ -94,7 +95,16 @@ Harita (büyük harf = başlangıç, küçük harf = hedef):
 
 Sonuç: COZULDU
   SoC = 4, makespan = 4
-  ...
+  Planlama süresi: 0.05 ms, A* çağrısı: 1, genişletilen düğüm: 4
+
+Rotalar:
+   t |    A
+   0 |  (0,2)
+   1 |  (1,2)
+   2 |  (2,2)
+   3 |  (3,2)
+   4 |  (4,2)
+
 Rota haritada (* = geçilen hücre):
   .....
   .#.#.
@@ -103,30 +113,25 @@ Rota haritada (* = geçilen hücre):
   .....
 ```
 
-Örnek, iki ajan (`python -m mapf scenarios/S-001.json`): B, (2,1)'de bir adım bekler; A merkezden t=2'de, B t=3'te geçer.
+Planlama süresi makineye göre değişir.
 
-```
-Sonuç: COZULDU
-  SoC = 9, makespan = 5
-  ...
-Rotalar:
-   t |    A     |    B
-   0 |  (0,2)   |  (2,0)
-   1 |  (1,2)   |  (2,1)
-   2 |  (2,2)   |  (2,1)
-   3 |  (3,2)   |  (2,2)
-   4 |  (4,2)   |  (2,3)
-   5 |  (4,2).  |  (2,4)
+### Birden çok ajanı öncelikli planlama ile çalıştırmak
+
+```sh
+python -m mapf scenarios/S-001.json --planner pp --frames
+python -m mapf scenarios/S-001.json --planner pp --priority longest_first --json sonuc.json
+python -m mapf scenarios/S-002-koridor.json --planner pp --time-limit 0
 ```
 
-Satır sonundaki nokta, ajanın rotasını bitirip hedefinde beklediğini gösterir.
+`--planner pp` verildiğinde öncelik varsayılan olarak ajan kimliğine (`id`) göre belirlenir. İlk komut `COZULDU`, SoC 9 ve makespan 5 verir. B ajanı `t=2` anında `(2,1)` hücresinde bekler ve `t=3` anında merkeze girer. Son komut `ZAMAN_ASIMI` verir ve kanıtlı çözümsüzlüğü ayrı senaryo etiketi olarak gösterir.
 
 | Yol | İçerik |
 | --- | --- |
 | `mapf/core/` | Harita, senaryo, kısıtlar (`ConstraintTable`), sonuç durumları |
 | `mapf/search/` | Sezgiseller (Manhattan, BFS) ve uzay-zaman A* |
-| `mapf/planners/` | Koordinatörler: `prioritized.py` (PP); CBS buraya eklenecek |
+| `mapf/planners/` | Tek ajan A* koordinatörü (`single_agent.py`), öncelikli planlama (`prioritized.py`) ve ortak sonuç tipi (`result.py`) |
 | `mapf/validate.py` | Bağımsız plan doğrulayıcı (planlayıcı kodunu içe aktarmaz) |
 | `mapf/runner.py` | Senaryo → planlayıcı → doğrulama akışı ve nihai durum |
+| `mapf/__main__.py` | Komut satırı ve sonuç gösterimi |
 | `scenarios/` | Elle kurulmuş senaryolar ve beklenen optimal maliyetleri |
 | `tests/` | Testler; `tests/oracle.py` küçük senaryolar için kesin referans çözücü |

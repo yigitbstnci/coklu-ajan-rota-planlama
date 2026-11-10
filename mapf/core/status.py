@@ -10,7 +10,4 @@ ZAMAN_ASIMI = "ZAMAN_ASIMI"  # duvar saati sınırı doldu
 GECERSIZ_SENARYO = "GECERSIZ_SENARYO"  # V1-V3 sağlanmadı, planlayıcı çalıştırılmadı
 HATA = "HATA"  # beklenmeyen istisna
 
-# G-013 dalındaki eski çağrılar için geçici ad. Kanıtlı çözümsüzlük senaryo bilgisidir.
-COZUMSUZ = "COZUMSUZ"
-
 ALL = (COZULDU, GECERSIZ_CIKTI, COZUM_BULUNAMADI, ZAMAN_ASIMI, GECERSIZ_SENARYO, HATA)

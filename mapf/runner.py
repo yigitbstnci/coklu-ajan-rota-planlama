@@ -11,6 +11,7 @@ Kanıtlı çözümsüzlük koşunun değil senaryonun bilgisidir (K-009): durum
 değiştirilmez, ``known_unsolvable`` sonuçta ayrı bir alan olarak raporlanır.
 
 Deney altyapısı da bu fonksiyonu kullanacak; iki yöntem aynı akıştan geçer.
+Tek ajan A* ve PP, ``PLANNERS`` kaydı üzerinden aynı akışı kullanır.
 """
 
 from __future__ import annotations
@@ -67,7 +68,11 @@ class RunResult:
 
 
 def select_agents(scenario: Scenario, ids: list[int]) -> Scenario:
-    """Senaryodan yalnızca verilen ajanları alır ve 0'dan yeniden numaralandırır (tek ajanlı koşular için)."""
+    """Senaryodan yalnızca verilen ajanları alır ve 0'dan yeniden numaralandırır (tek ajanlı koşular için).
+
+    Alt senaryo ``known_unsolvable`` etiketini devralmaz: ajanların bir kısmı
+    kanıtlı çözümsüz bir senaryodan alınsa da kendi başına çözülebilir olabilir.
+    """
     by_id = {a.id: a for a in scenario.agents}
     missing = [i for i in ids if i not in by_id]
     if missing:
@@ -79,7 +84,7 @@ def select_agents(scenario: Scenario, ids: list[int]) -> Scenario:
 
 def run_scenario(
     scenario: Scenario,
-    planner: str = "pp",
+    planner: str = "tek",
     time_limit_s: float = 30.0,
     options: dict[str, Any] | None = None,
 ) -> RunResult:

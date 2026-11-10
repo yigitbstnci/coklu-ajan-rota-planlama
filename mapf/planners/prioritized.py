@@ -13,7 +13,7 @@ Sınırlamalar (bilerek; raporda PP'nin özelliği olarak ele alınır):
 - Önce planlanan ajan sonrakilere yol vermek için hedefinden ayrılmaz
   (G-002 açık soru 2'deki öneri).
 
-Sonuç durumu ile senaryo etiketi ayrıdır (#14, K-008, G-005, G-007 §6):
+Sonuç durumu ile senaryo etiketi ayrıdır (#14, K-009, G-005, G-007 §6):
 PP yalnızca COZULDU, COZUM_BULUNAMADI veya ZAMAN_ASIMI döndürür; asla
 COZUMSUZ döndürmez. Senaryonun kanıtlı çözümsüz olup olmadığı
 (``known_unsolvable``) PP'nin kararı değildir ve ona bakılmaz; senaryonun bir
@@ -50,7 +50,7 @@ def priority_order(scenario: Scenario, priority: Any = "id") -> list[int]:
         dist = {a.id: grid.bfs_distances(a.start).get(a.goal, 0) for a in scenario.agents}
         return sorted(ids, key=lambda i: (-dist[i], i))
     if isinstance(priority, (list, tuple)):
-        if sorted(priority) != sorted(ids):
+        if any(type(i) is not int for i in priority) or sorted(priority) != sorted(ids):
             raise ValueError(f"Öncelik listesi bütün ajanları bir kez içermeli: {list(priority)}")
         return list(priority)
     raise ValueError(f"Bilinmeyen öncelik: {priority!r}; seçenekler: {', '.join(PRIORITIES)} veya kimlik listesi")

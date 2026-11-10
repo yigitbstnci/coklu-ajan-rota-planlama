@@ -47,7 +47,6 @@ def test_s003_cep_pp_sira_yuzunden_basarisiz(priority):
     assert solve_optimal(s)[0] == 11
     res = prioritized.plan(s, options={"priority": priority})
     assert res.status == status.COZUM_BULUNAMADI
-    assert res.status != status.COZUMSUZ
     assert res.plan is None
     assert res.info["failed_agent"] == priority[1]
 
@@ -107,11 +106,10 @@ def test_uzun_yol_once_sirasi():
     assert prioritized.priority_order(s, "longest_first") == [1, 0, 2]
 
 
-def test_gecersiz_oncelik_listesi():
+@pytest.mark.parametrize("priority", [[0, 0], [False, 1], [0.0, 1], "rastgele"])
+def test_gecersiz_oncelik_listesi(priority):
     with pytest.raises(ValueError):
-        prioritized.priority_order(scen("S-001"), [0, 0])
-    with pytest.raises(ValueError):
-        prioritized.priority_order(scen("S-001"), "rastgele")
+        prioritized.priority_order(scen("S-001"), priority)
 
 
 def test_dort_ajan_kavsak_gecerli_plan():
