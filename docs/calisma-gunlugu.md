@@ -125,6 +125,35 @@ Yiğit’in talebiyle #14 belge entegrasyonu tamamlandıktan sonra kapatıldı. 
 - Doğrulama: `4500edf` güncel `main` ile çakışmasız birleşti. macOS, Python 3.13.2 ve pytest 9.2.0 ile 94 test geçti. S-001-K yan geçit planı SoC 8 ve makespan 5 verdi. Dört ajanlı döngü ile bozuk JSON ve doğrudan plan girdileri ayrıca sınandı.
 - Kayıt: [PR #9](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/9) `ce829bb` ile birleştirildi. Rapor sözleşmesi [G-003](hafta-06/g-003-veri-sozlesmeleri.md#bağımsız-doğrulayıcı) içinde güncellendi. Sonraki inceleme G-010 / PR #10.
 
+## 2026-11-10 — G-010 son inceleme ve entegrasyon
+
+- Katkı: berkay-yalcinn PR #10; kullanıcı komutuyla Codex başlangıç maliyeti düzeltmesini ve üç regresyon örneğini ekledi.
+- Yapılan: Referans çözücü hedefte başlayan ajan için sıfır maliyetli kalıcı varış durumunu `t=0`'da aramaya dahil ediyor. Aynı ajan daha sonra yol vermek için ayrılabiliyor. Bu değişiklik, ilk adımın hedefte kalan ajana yanlışlıkla maliyet yazmasını önlüyor.
+- Doğrulama: `77681f8` güncel `main` ile çakışmasız birleşti. macOS, Python 3.13.2 ve pytest 9.2.0 ile 108 test geçti. Dört senaryonun referans sonuçları korundu ve başlangıç regresyonları bağımsız doğrulayıcıyla çapraz denetlendi.
+- Kayıt: [PR #10](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/10) `3d74ffd` ile birleştirildi. Senaryo meta verisi [G-003](hafta-06/g-003-veri-sozlesmeleri.md#ajan-ve-senaryo-agent-scenario) içinde belgelendi. Sonraki inceleme G-011 / PR #11.
+
+## 2026-11-10 — G-011 son inceleme ve entegrasyon
+
+- Katkı: berkay-yalcinn PR #11; kullanıcı komutuyla Codex sayaç ve süre düzeltmelerini ve ilgili testleri ekledi.
+- Yapılan: Süre sınırı arama başında ve döngü içinde kontrol ediliyor. Ardılları aranmayan ufuk düğümleri `expanded` sayacına dahil edilmiyor. R8 sınırı `t > T_son` olarak korundu.
+- Doğrulama: `f6ac294` güncel `main` ile çakışmasız birleşti. macOS, Python 3.13.2 ve pytest 9.2.0 ile 430 test geçti. 300 bağımsız BFS karşılaştırması iki sezgisel için, R8 sınır testleri `T_son` ve `T_son+1` için geçti.
+- Kayıt: [PR #11](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/11) `4a626fa` ile birleştirildi. [G-003](hafta-06/g-003-veri-sozlesmeleri.md#uzay-zaman-a) ve G-005 sayaç sözleşmesi eşlendi. Çalıştırıcının senaryo bilgisini koşu sonucundan ayırması G-013 / #20 kapsamında.
+
+## 2026-11-10 — Main birleştirme yetkisi
+
+Yiğit’in talebiyle GitHub’da main dalını güncelleme yetkisi PR üzerinden yönetici rolüne sınırlandı. K-012 karar kaydına ve AGENTS.md’ye işlendi. GitHub kurallarında main için etkin güncelleme kısıtı ve yöneticinin yalnızca PR istisnası doğrulandı. Ekip üyelerinin write yetkileri ve diğer dallardaki çalışma düzeni korundu.
+
+## 2026-11-10 — 7. hafta sırası ve G-013 kapsam ayrımı
+
+- Katkı: Kullanıcının kabul ettiği planı Agents görev kayıtlarına işledi (K-011).
+- Değişiklik: Görev panosu A/tek ajan ve B/çok ajan aşamalarına ayrıldı. #32, G-013'ün PP bağımsız tek ajan alt görevi olarak açıldı; #15–#20 kayıtları yeni aşamalarla hizalandı. Dört paralel iş paketi tanımlandı, kişi atanmadı.
+- Kanıt: PR #13 cfc575d sürümünde runner/komut arayüzünün PP bağımlılığı okundu; yalnızca --agents 0 seçmenin bu bağımlılığı kaldırmadığı görüldü. Mevcut kod PR'ları değiştirilmedi; kod testi çalıştırılmadı. Belge farkı ve yerel bağlantılar kontrol edildi.
+- Sonraki adım: #8–#11 kodlarını görev ölçütleriyle incelemek; #32 kapsamında ayrı tek ajan teslimini hazırlamak. PR tabanları her entegrasyonda tekrar doğrulanacak.
+
 ## 2026-11-10 — G-015 ilk terminal demosu
 
 Yiğit’in isteğiyle [#36](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/36) manuel test görevi açıldı. Talimat, PR #13’ün `cfc575d` sürümünü ayrı bir çalışma klasöründe açarak S-001’i tek ve iki ajanla kare kare gösterir. Codex macOS/Python 3.13.2 ile komutları doğruladı. Tek ajanda SoC 4 ve makespan 4, iki ajanda SoC 9 ve makespan 5 görüldü. Kullanıcı koşusunun kaydı bekliyor. Ana dal için PP’den bağımsız tek ajan kabulü #32’de ayrı izleniyor.
+
+## 2026-11-11 — G-015 manuel kabul sonucu
+
+Berkay, Windows PowerShell ve Python 3.14.6 ile PR #13'ün `cfc575d` prototipinde S-001'i terminalde sınadı. Tek ajan beş karede SoC 4 ve makespan 4 verdi. İki ajan altı karede SoC 9 ve makespan 5 verdi; B'nin beklemesi t=2 ve t=3 karelerinde görüldü. [Manuel kabul çıktısı](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/36#issuecomment-6777317956) kaydedildi.

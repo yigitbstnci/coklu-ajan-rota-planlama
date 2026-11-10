@@ -33,8 +33,12 @@
 | `agents` | list[Agent] | Her biri `{id, name?, start: Cell, goal: Cell}`. |
 | `known_unsolvable` | bool | Çözümsüzlüğü kanıtlanmış senaryolar için ayrı meta veri. Alan yoksa varsayılan `false`. |
 | `generator` | obj \| null | Üretilen senaryolarda `{type, params, seed, version}`; elle yazılanlarda `null`. |
+| `description` | str (isteğe bağlı) | Senaryonun hangi durumu sınadığını açıklayan metin. |
+| `expected` | obj (isteğe bağlı) | Referans sonucu olan çözülebilir örneklerde `{optimal_soc, reference_plan}`. `reference_plan` aşağıdaki plan JSON'u sözleşmesine uyar. |
 
 Senaryo dosyası JSON'dır, `scenarios/` altında saklanır. Üretilen senaryolar da diske yazılır. Böylece deneyler üretici kodu değişse bile aynı veriyle tekrar edilebilir (deneyler.md: "gerçek senaryo verisi de saklanmalı").
+
+G-010 örneklerinde çözümsüzlük kanıtı `known_unsolvable: true` ile gösterilir ve `expected` alanı eklenmez. `description` ve `expected` yükleme ve kaydetme sırasında senaryo meta verisi olarak korunur.
 
 ### Rota ve plan (`Path`, `Plan`)
 
@@ -81,8 +85,9 @@ Kalıcı rezervasyon `t ≥ t_park` için `is_vertex_blocked = True` döner. Bu 
 ### Uzay-zaman A*
 
 ```text
-space_time_astar(grid, start, goal, constraints: ConstraintTable,
-                 heuristic: HeuristicTable, t_max: int, deadline: float)
+space_time_astar(grid, start, goal, constraints: ConstraintTable = EMPTY,
+                 heuristic: Heuristic | None = None,
+                 t_max: int | None = None, deadline: float | None = None)
     -> SearchResult
 SearchResult = { status, path: Path | None, expanded: int, generated: int }
 status ∈ { BULUNDU, YOL_YOK, ZAMAN_ASIMI }
@@ -90,15 +95,15 @@ status ∈ { BULUNDU, YOL_YOK, ZAMAN_ASIMI }
 
 - **Durum:** `(cell, t)`. Bekleme `(cell, t) → (cell, t+1)` geçişidir, maliyeti 1'dir.
 - **Hedef testi (R8):** `cell == goal` ve `t > constraints.last_block_time(goal)`.
-- **Arama ufku (R13, [ortak tasarım](../tasarim.md#kısıtların-zamanı-ve-arama-ufku)):** `t > t_max` olan düğümler açılmaz. Önerilen hesap `t_max = constraints.max_time() + serbest_hücre_sayısı`.
+- **Arama ufku (R13, [ortak tasarım](../tasarim.md#kısıtların-zamanı-ve-arama-ufku)):** Ufkun ötesindeki ardıllar kuyruğa eklenmez. Varsayılan `t_max = constraints.max_time() + serbest_hücre_sayısı`.
 - **`YOL_YOK`:** Açık liste ufuk içinde tükendi. Çözümsüzlük kanıtı değildir.
-- **`ZAMAN_ASIMI`:** `deadline` duvar saati geçildi. Koordinatörün kalan süresiyle hesaplanır.
-- **Sayaçlar:** `expanded` = açık listeden çıkarılıp genişletilen düğüm sayısı; `generated` = açık listeye eklenen düğüm sayısı. Tanımlar G-005 ile birlikte kesinleşmeli.
+- **`ZAMAN_ASIMI`:** `time.perf_counter()` değeri `deadline` sınırına ulaştı. Sınır arama öncesinde ve her arama döngüsünde kontrol edilir.
+- **Sayaçlar:** `expanded`, ardılları aranan düğüm sayısıdır. Çözüm olarak dönen hedef ve ardılları aranmayan ufuk düğümü genişletme sayılmaz. `generated`, kuyruğa eklenen düğüm sayısıdır ve kuyruğa alınan başlangıç düğümünü içerir. G-005 koşu metriği bütün A* çağrılarının `expanded` toplamını kullanır.
 
-`HeuristicTable = goal → (cell → int)`. İki uygulaması olacak:
+`Heuristic = cell → float`. `HeuristicTable.for_goal(goal)` hedef için bu fonksiyonu verir. İki seçenek vardır:
 
-- `manhattan`: hesaplanmış, tablo gerektirmez.
-- `bfs_distance`: Her hedef için engelleri hesaba katan geriye doğru BFS, bir kez hesaplanıp önbelleğe alınır.
+- `manhattan`: Varsayılan sezgisel. Mesafeyi doğrudan hesaplar.
+- `bfs`: Her hedef için engelleri hesaba katan geriye doğru BFS, bir kez hesaplanıp önbelleğe alınır. Erişilemeyen hücrenin sezgisel değeri sonsuzdur.
 
 İkisi de kabul edilebilir (admissible) olduğundan A*'ın optimal yolu bulma garantisi korunur.
 
