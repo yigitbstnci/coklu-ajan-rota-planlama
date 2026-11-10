@@ -36,7 +36,7 @@ Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) orta
 | G-004 | Dört kişilik iş dağılımı ve inceleme düzeni | Atanmadı | Atanmadı | Bekliyor | Üyelerin bilgileri |
 | G-005 | Deney protokolü ve metrik tanımları — belge teslimi | Katkı: Yiğit ve Codex | Codex (komutla) | Tamamlandı ([PR #23](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/23)); ortak sözleşme entegrasyonu #14’te açık | G-002/G-003/G-007 uyumu #14 |
 | G-006 | Özel GitHub deposu ve PR çalışma düzenini kurma | İnsan ataması yok; uygulayan Codex | Atanmadı | Tamamlandı | K-002 |
-| G-007 | A*, Prioritized Planning ve CBS araştırması | Kişi 3 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Ortak başlangıç oturumu |
+| G-007 | A*, Prioritized Planning ve CBS araştırması — belge teslimi | Kişi 3 rolü; kalıcı atama bekliyor | Codex (komutla) | Tamamlandı ([PR #22](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/22)); ortak model entegrasyonu #14’te açık | G-002/G-003/G-005 uyumu |
 
 6. hafta için kapsam, teslim yolları, ayrıntılı ölçütler ve GitHub issue bağlantıları [haftalık görev belgesinde](hafta-06/README.md) tutulur. Bu panodaki özetlerle birlikte uygulanır. Bir issue'nun açılması işin başladığı veya tamamlandığı anlamına gelmez.
 
@@ -108,3 +108,5 @@ Berkay mevcut kod PR’larının yazarıdır. Ekipteki nihai iş atamaları G-00
 Kalıcı G-... kimliği, kapsam, sorumlu, gözden geçiren, durum, bağımlılıklar ve tamamlanma ölçütü ekle. İş sırasında değiştirilmesi beklenen dosya/bileşenleri belirt. Bitişte doğrulama kanıtını ve varsa inceleme sonucunu kaydet. Yeni uygulama işleri, problem ve arayüzler netleştikçe bu panoya eklenir.
 
 G-005 teslimi 10 Kasım 2026’da PR #23 ile birleştirildi. Deney planı teslim edildi; deney yürütme tamamlanmadı. G-007 sayaç uyumu ve sonuç akışı entegrasyonu #14 altında açık.
+
+G-007 araştırma teslimi 10 Kasım 2026’da PR #22 ile birleştirildi. G-005 ve G-007 belge teslimleri ana dalda. #14 model kararları, ortak sözleşme kayıtları ve ilgili kod uyarlamaları tamamlandığında kapatılacak.

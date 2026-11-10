@@ -1,6 +1,6 @@
 # 6. Hafta — Dört Kişilik Paralel Hazırlık
 
-Durum: G-002 ve G-003 öneri teslimleri main dalına alındı. G-007 araştırması, G-005 deney planı ve [ortak model kararları](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) açık. Kişi 1–4, iş alanı etiketleridir. Bu haftanın hedefi ortak problem tanımı, veri sözleşmesi, algoritma anlayışı ve deney planıdır.
+Durum: G-002, G-003, G-005 (PR #23) ve G-007 (PR #22) belge teslimleri main dalında. [Ortak model kararları ve entegrasyon](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) açık. Kişi 1–4, iş alanı etiketleridir. Bu haftanın hedefi ortak problem tanımı, veri sözleşmesi, algoritma anlayışı ve deney planıdır.
 
 ## GitHub görevleri
 
@@ -105,3 +105,7 @@ Aktif haftaların sonunda herkes kendi katkısını yaklaşık beş dakikada S-0
 - Ekip içi anlatım ve dört teslimin incelemesi tamamlanmış olmalı.
 - Kabul edilen sonuçlar `docs/tasarim.md`, `docs/kararlar.md` ve `docs/deneyler.md` belgelerine aktarılmalı.
 - G-004 kapsamında gerçek kişiler ve GitHub hesaplarıyla görev atamaları netleşmeli.
+
+## G-005 ve G-007 teslimleri
+
+[Deney planı](g-005-deney-plani.md) PR #23, [algoritma araştırması](g-007-algoritmalar.md) PR #22 ile birleştirildi. Belge teslimleri incelendi; ortak modelin kabul kaydı ve kod sözleşmesi uyumu #14 kapsamında açık.
