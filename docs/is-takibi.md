@@ -8,7 +8,7 @@ Ekip işleri farklı alanlardan görev bazında üstlenir (K-010). İş alanlar�
 
 ## Genel yol haritası — 6–12. haftalar
 
-**Güncel aşama: 6. hafta.** Dört teslim ve belge entegrasyonu ana dalda. [G-014](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) belge entegrasyonuyla kapatıldı. 7. hafta kod zinciri ayrı PR’larda inceleniyor.
+**Güncel aşama: 7. hafta.** 6. haftanın teslimleri, ekip teyidi ve kapanış kayıtları tamamlandı (#14, #30). Kod işleri aşağıdaki iki aşamada yürütülecek; henüz uygulama entegrasyonu tamamlanmadı.
 
 Proje: Çoklu Ajan Rota Planlama. Hedef: 6–12. haftaları kapsayan takvimin sonunda, 13. haftaya sunuma hazır girmek. Kullanıcının isteğiyle 8. hafta vizeye ayrılmıştır; altı aktif proje haftası vardır. Aşağıdaki takvim önerilen yol haritasıdır; tamamlanmış işleri göstermez.
 
@@ -38,6 +38,7 @@ Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) orta
 | G-006 | Özel GitHub deposu ve PR çalışma düzenini kurma | İnsan ataması yok; uygulayan Codex | Atanmadı | Tamamlandı | K-002 |
 | G-007 | A*, Prioritized Planning ve CBS araştırması — belge teslimi | Belge katkısı: berkay-yalcinn | Codex (komutla) | Tamamlandı ([PR #22](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/22)) | Araştırma belgesi; ekip kararları G-014 |
 | G-014 | Ortak model ve sözleşme belgelerinin entegrasyonu | Katkı: Yiğit, Berkay, Can (`#30`) | Codex (komutla) | Tamamlandı (#14 ve [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30)) | G-002/G-003/G-005/G-007 |
+| G-015 | S-001 ilk terminal demosu ve kullanıcı kabul testi | Manuel test: berkay-yalcinn | Codex (komutla) | Tamamlandı ([#36](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/36), [PR #37](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/37)) | PR #13 prototipi `cfc575d` |
 
 6. hafta için kapsam, teslim yolları, ayrıntılı ölçütler ve GitHub issue bağlantıları [haftalık görev belgesinde](hafta-06/README.md) tutulur. Bu panodaki özetlerle birlikte uygulanır. Bir issue'nun açılması işin başladığı veya tamamlandığı anlamına gelmez.
 
@@ -123,16 +124,27 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 
 [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) 6. haftanın tek takip kaydıdır. G-014 model ve veri sözleşmesi kararları, G-007 algoritma araştırması ve G-005 deney planı burada izlenir. Önceki #3 ve #4 kayıtları taşıma nedeniyle kapatıldı. Belge uyumu [ortak tasarımda](tasarim.md), ekip kararları [karar kaydında](kararlar.md). K-005, K-007 ve K-008 kararlarının ekip teyidi ile S-001 üzerinden ortak anlatım kaydı [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30) altında tamamlandı.
 
-| Sıra | İş | Issue | PR |
-| --- | --- | --- | --- |
-| 1 | G-008 · Veri tipleri ve senaryo okuma | [#15](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/15) | [#8](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/8) |
-| 2 | G-009 · Bağımsız doğrulayıcı | [#16](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/16) | [#9](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/9) |
-| 3 | G-010 · Senaryolar ve referans çözücü | [#17](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/17) | [#10](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/10) |
-| 4 | G-011 · Kısıtlar ve uzay-zaman A* | [#18](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/18) | [#11](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/11) |
-| 5 | G-012 · Öncelikli planlama | [#19](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/19) | [#12](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/12) |
-| 6 | G-013 · Çalıştırma ve gösterim | [#20](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/20) | [#13](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/13) |
+### 7. hafta — iki aşamalı çalışma (K-011)
 
-Berkay mevcut kod PR’larının yazarıdır. Kod zincirinin durumu incelemededir. G-013’te PR #13’ün plansız koşuyu `COZUMSUZ` ile değiştiren dalı [#20](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/20) altında K-009’a göre düzeltilecek.
+**A aşaması: Tek ajanlı ilk çalışan bütün.** Önce G-008 veri okuma; ardından doğrulayıcı, senaryolar ve A* üzerinde paralel çalışma. Referans çözücünün çapraz kontrolü doğrulayıcı hazır olunca yapılır. Son teslim PP'den bağımsız tek ajan çalıştırmasıdır: S-001 A ajanı için bağımsız doğrulanmış rota, SoC=4, makespan=4 ve tek çalıştırma komutu.
+
+**B aşaması: Çok ajanlı ilk taslak.** A aşamasının kabulünden sonra PP ve çok ajanlı çalıştırma entegrasyonu. Hazır kod uygunsa ilerlenir; PP'nin kapsamlı tamamlanması 9. hafta hedefi olarak kalır, 8. hafta vizedir.
+
+| Aşama | İş | Issue | Teslim / mevcut PR |
+| --- | --- | --- | --- |
+| A — temel | G-008 · Veri tipleri ve senaryo okuma | [#15](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/15) | PR #8 |
+| A — paralel | G-009 · Bağımsız doğrulayıcı | [#16](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/16) | PR #9 |
+| A — paralel | G-010 · Senaryolar ve referans çözücü | [#17](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/17) | PR #10; çapraz kontrol G-009 ile |
+| A — paralel | G-011 · Kısıtlar ve uzay-zaman A* | [#18](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/18) | PR #11 |
+| A — bütünleştirme | G-013 · Tek ajan çalıştırma alt görevi | [#32](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/32) | [PR #41](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/41); PP’den bağımsız |
+| B | G-012 · Öncelikli planlama | [#19](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/19) | PR #12 |
+| B — bütünleştirme | G-013 · Çok ajanlı çalıştırma ve gösterim | [#20](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/20) | PR #13; #32 ve G-012 sonrası |
+
+**Çalışma sırası ile PR taban zinciri farklıdır.** Mevcut PR'lar #8 → #9 → #10 → #11 → #12 → #13 şeklinde birbirinin dalına açılmıştır. Bu, tüm geliştirme işlerinin sırayla yapılmasını gerektirmez. Mevcut katkılar korunur; #8–#11 sırayla incelenip ana dala alınırken her PR'ın tabanı ve kalan farkı yeniden kontrol edilir. Sonra #32'nin tek ajan teslimi, ardından #12 ve #13 değerlendirilir. #13 yalnızca tabloda öne taşınmaz: çalıştırıcı PP kayıt tablosuna, komut arayüzü PP öncelik seçeneklerine bağlıdır. Ayrıntılı ayrıştırma ölçütleri #32'dedir. Tek ajan ayrıştırması PR #41’de incelemede.
+
+**Dört kişilik paylaşım:** Veri/senaryo (G-008/G-010), doğrulayıcı (G-009), A* (G-011), çalıştırma entegrasyonu (G-013) ayrı iş paketleridir. İnsan sorumlular henüz atanmadı; işi üstlenen kişi ilgili issue'ya kaydedilir. Mevcut katkılar yeniden yaptırılmaz; üstlenen kişi kodu anlayıp test eder ve eksikleri tamamlar. A aşamasından sonra PP ve çok ajan entegrasyonu görev bazında paylaşılır.
+
+Berkay mevcut kod PR'larının yazarıdır. Kod zinciri incelemededir; bu plan kodların doğrulandığı anlamına gelmez. G-013'ün koşu durumunu `known_unsolvable` nedeniyle değiştirmeme ve regresyon testi şartı hem #32 hem #20 için geçerlidir (K-009).
 
 ## Yeni iş kaydı
 
