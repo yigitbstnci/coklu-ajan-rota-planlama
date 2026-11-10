@@ -21,7 +21,7 @@ import json
 import sys
 
 from mapf.core import status
-from mapf.core.scenario import Scenario, ScenarioFormatError, load_scenario
+from mapf.core.scenario import Agent, Scenario, ScenarioFormatError, load_scenario
 from mapf.planners import PLANNERS
 from mapf.planners.single_agent import single_agent_error
 from mapf.runner import RunResult, run_scenario, select_agents
@@ -76,9 +76,13 @@ def main(argv: list[str] | None = None) -> int:
 # ---- gösterim ------------------------------------------------------------------
 
 
+def _initial(agent: Agent) -> str:
+    return (agent.label or str(agent.id))[0]
+
+
 def _marks(scenario: Scenario) -> tuple[dict, dict]:
-    starts = {a.start: a.label[0].upper() for a in scenario.agents}
-    goals = {a.goal: a.label[0].lower() for a in scenario.agents}
+    starts = {a.start: _initial(a).upper() for a in scenario.agents}
+    goals = {a.goal: _initial(a).lower() for a in scenario.agents}
     return starts, goals
 
 
@@ -164,7 +168,7 @@ def _frames(scenario: Scenario, plan: dict) -> list[str]:
     horizon = max(len(p) for p in plan.values())
     lines = []
     for t in range(horizon):
-        marks = {_at(plan[a.id], t): a.label[0].upper() for a in agents}
+        marks = {_at(plan[a.id], t): _initial(a).upper() for a in agents}
         lines.append(f"  t = {t}")
         lines.append(_indent(_indent(scenario.grid.render(marks))))
     return lines

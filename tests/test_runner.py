@@ -258,6 +258,16 @@ def test_cli_kareler(capsys):
     assert "t = 0" in out and "t = 4" in out and "t = 5" not in out
 
 
+def test_cli_bos_ajan_adi_kareleri_bozmaz(tmp_path, capsys):
+    scen = tek("S-001")
+    path = tmp_path / "bos-ad.json"
+    save_scenario(replace(scen, agents=(replace(scen.agents[0], name=""),)), path)
+    assert cli.main([str(path), "--frames"]) == 0
+    out = capsys.readouterr().out
+    assert "SoC = 4, makespan = 4" in out
+    assert "0***0" in out and "t = 4" in out
+
+
 def test_cli_baslangic_hedef_ayni(tmp_path, capsys):
     p = tmp_path / "ayni.json"
     save_scenario(bir_ajan(["..."], (1, 0), (1, 0)), p)
