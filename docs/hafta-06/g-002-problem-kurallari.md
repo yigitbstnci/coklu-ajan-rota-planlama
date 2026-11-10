@@ -19,7 +19,7 @@ Bir planın geçerli olması için hiçbir ajan çifti arasında aşağıdaki ik
 
 - **Düğüm çatışması:** İki ajan aynı `t` anında aynı hücrededir.
 - **Kenar çatışması:** `t → t+1` adımında iki ajan birbirinin hücresine geçer (yer değiştirme).
-- **Takip serbesttir (R5, öneri):** Bir ajan, aynı adımda boşaltılan hücreye girebilir (A, B'nin az önce çıktığı hücreye geçer). Bu, MAPF literatüründeki standart varsayımdır ve S-001'in optimal çözümü bunu kullanır. Yasaklanırsa A*, doğrulayıcı ve deney sonuçları değişir; ekipçe açıkça kabul edilmeli.
+- **Takip serbesttir (R5, öneri):** Bir ajan, aynı adımda boşaltılan hücreye girebilir (A, B'nin az önce çıktığı hücreye geçer). Bu, MAPF literatüründeki standart varsayımdır ve S-001'deki beklemeli çözüm bunu kullanır. Yasaklanırsa A*, doğrulayıcı ve deney sonuçları değişir; ekipçe açıkça kabul edilmeli.
 
 **Düğüm çatışması örneği (S-001, doğrudan rotalar):**
 
@@ -42,9 +42,9 @@ Bu varyantta düğüm çatışması yoktur; yalnızca düğüm kontrolü yapan b
 
 | # | Kural | Durum |
 | --- | --- | --- |
-| R6 | Hedefe varan ajan **haritadan kalkmaz**, hedefte durur ve hücreyi işgal etmeyi sürdürür. Planın sonundan sonra ajan sonsuza kadar hedefinde kabul edilir; çatışma kontrolü bu süreyi de kapsar. | Öneri |
-| R7 | Ajan hedefine erken varıp sonra başka ajana yol vermek için hedeften **ayrılabilir**. Ayrılış ve geri dönüş maliyete eklenir (bkz. R9). | Öneri |
-| R8 | Alt seviye A* hedefe ilk vardığı anda aramayı bitiremez: hedef hücreye o andan **sonraki bir zaman için konmuş kısıt veya rezervasyon** varsa ajan orada kalamaz. Bitiş koşulu: `konum = hedef` **ve** `t > T_son`. `T_son`, hedef hücreye konmuş son düğüm kısıtının (PP'de rezervasyonunun) zaman adımıdır; `T_son` anındaki kısıt, ajanın tam o adımda hedefte olmasını yasaklar, bu yüzden en erken kalıcı varış `T_son + 1`'dir. Hedefte kısıt yoksa `T_son = -1`; hedefe başka bir ajan kalıcı park etmişse `T_son = ∞` ve yol yoktur. (Önceki metindeki "`t ≥`" yazım hatasıydı; G-003 ve kod `t > T_son` kullanır.) | Öneri, uygulama için kritik |
+| R6 | Ajan **rotasını bitirdiği son varışından** itibaren hedefte kalır ve hücreyi işgal eder. Çatışma kontrolü bu süreyi de kapsar. | Yiğit kabul etti (K-005), ekip doğrulaması bekliyor |
+| R7 | Ajan hedefine erken varıp sonra başka ajana yol vermek için hedeften **ayrılabilir**. Ayrılış ve geri dönüş maliyete eklenir (bkz. R9). | Yiğit kabul etti (K-005), ekip doğrulaması bekliyor |
+| R8 | Alt seviye A* hedefe vardığında, hedef hücrede **o anda veya daha sonra geçerli bir düğüm kısıtı ya da rezervasyon** varsa ajan orada kalamaz. Bitiş koşulu: `konum = hedef` **ve** `t > T_son`. `T_son`, hedef hücreye konmuş son düğüm kısıtının (PP'de rezervasyonunun) zaman adımıdır; `T_son` anındaki kısıt, ajanın tam o adımda hedefte olmasını yasaklar, bu yüzden en erken kalıcı varış `T_son + 1`'dir. Hedefte kısıt yoksa `T_son = -1`; hedefe başka bir ajan kalıcı park etmişse `T_son = ∞` ve yol yoktur. (Önceki metindeki "`t ≥`" yazım hatasıydı; G-003 ve kod `t > T_son` kullanır.) | Sınır düzeltmesi (K-006) |
 
 Değerlendirilen seçenekler:
 
@@ -102,8 +102,8 @@ V1–V3 senaryonun **çözülebilir olduğunu garanti etmez**. Ajanlar birbirini
 
 Bekleme eylemi yüzünden uzay-zaman `(x, y, t)` grafı sonsuzdur. Bir ajana yol yoksa (örn. PP'de düşük öncelikli ajan) arama sonsuza kadar bekleyebilir.
 
-- **Öneri (R13):** Alt seviye arama `t > T_max` olduğunda durur. `T_max = T_son + |serbest hücre sayısı|`; burada `T_son`, o ajanı etkileyen son kısıt veya rezervasyonun zamanıdır.
-- **Gerekçe:** `T_son`'dan sonra ortam artık değişmez (statik). Statik bir ızgarada erişilebilir her hedefe serbest hücre sayısından fazla adım gerekmez. Bu yüzden sınır, var olan bir tek-ajan çözümünü kaçırmaz.
+- **Öneri (R13):** Alt seviye arama `t > T_max` olduğunda durur. `T_max = constraints.max_time() + serbest hücre sayısı`. [Ortak tasarımdaki](../tasarim.md#kısıtların-zamanı-ve-arama-ufku) `max_time()`, R8’deki hedefe özgü `T_son` değerinden ayrı, tablonun tamamına ait sonlu zamandır.
+- **Gerekçe:** `max_time()` sonrasında ortam artık değişmez (statik). Statik bir ızgarada erişilebilir her hedefe serbest hücre sayısından fazla adım gerekmez. Bu yüzden sınır, var olan bir tek-ajan çözümünü kaçırmaz.
 - Ufka takılan arama "çözüm bulunamadı" sayılır, çözümsüzlük kanıtı sayılmaz.
 
 ## 8. Sonuç durumları
@@ -116,9 +116,10 @@ Her koşu tam olarak bir durumla raporlanır:
 | `GECERSIZ_CIKTI` | Planlayıcı plan döndürdü ama doğrulayıcı çatışma veya kural ihlali buldu. Bu bir uygulama hatasıdır. |
 | `COZUM_BULUNAMADI` | Planlayıcı zaman sınırı içinde arama bitirdi ama plan bulamadı (örn. PP'nin sıra yüzünden başarısız olması, arama ufkuna takılma). Çözümsüzlük kanıtı **değildir**. |
 | `ZAMAN_ASIMI` | Duvar saati sınırı (öneri: 30 sn) doldu. |
-| `COZUMSUZ` | Senaryonun çözümsüz olduğu kanıtlandı. Yalnızca dayanak varsa kullanılır (örn. Bölüm 6'daki koridor). |
 | `GECERSIZ_SENARYO` | V1–V3'ten biri sağlanmadı; planlayıcı çalıştırılmadı. |
 | `HATA` | Beklenmeyen istisna (exception). |
+
+Kanıtlı çözümsüzlük (örneğin Bölüm 6’daki koridor), senaryoda `known_unsolvable` ile ayrı kaydedilir. Koşunun durumu korunur. Bkz. [K-009](../kararlar.md#k-009--koşu-durumu-ve-genişletme-sayaçları).
 
 Not: CBS çözüm varsa bulur, ancak çözümsüz bir örnekte bunu kendi başına tespit edemez, zaman aşımına kadar dallanır. Bu yüzden CBS için 30 sn sınırı bir tercih değil, zorunluluktur.
 
@@ -131,6 +132,6 @@ Not: CBS çözüm varsa bulur, ancak çözümsüz bir örnekte bunu kendi başı
 ## 10. Açık sorular (ortak oturumda kararlaştırılacak)
 
 1. Takip (R5) serbest mi kalsın? Öneri: evet.
-2. Hedeften geçici ayrılma (R7) PP'de de desteklensin mi, yoksa yalnızca CBS'de mi? Öneri: PP'de desteklenmez; bu PP'nin bir sınırlaması olarak raporlanır.
+2. K-005 için ekip doğrulaması bekliyor. PP’nin daha önce planladığı ajanları yeniden planlamaması yöntemin sınırlamasıdır.
 3. Birincil amaç SoC mi olsun, makespan mı? Öneri: SoC.
 4. `T_max` formülü (R13) iki yöntemde de aynı mı kullanılsın? Öneri: evet, adil karşılaştırma için.

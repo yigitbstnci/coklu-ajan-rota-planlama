@@ -11,7 +11,7 @@ Yaklaşık 30 dakikalık görüşmede koordinat düzeni, hareketler, bekleme mal
 | Koordinat | `(x, y)`, sol üst `(0, 0)`, x sağa ve y aşağı artar |
 | Hareket | Dört komşu hücreye hareket veya bekleme, her eylem bir zaman adımı |
 | Çatışma | Aynı zamanda aynı hücre ve karşılıklı kenar geçişi yasak |
-| Hedef davranışı | Ajan hedefte kalır ve hücreyi işgal etmeyi sürdürür |
+| Hedef davranışı | Ajan erken uğradığı hedeften ayrılabilir. Son varışından itibaren hedef hücresini işgal eder ([K-005](../kararlar.md#k-005--hedefte-kalma-ve-erken-varış), Yiğit’in çalışma kararı). |
 | Maliyet | Hedefe kalıcı varışa kadar hareket ve bekleme birer maliyet, hedefte sonraki beklemeler sıfır ek maliyet |
 | Amaç | Toplam varış maliyetini azaltmak, son ajanın bitiş zamanını ayrıca raporlamak |
 
@@ -42,7 +42,7 @@ Her iki ajan doğrudan ilerlerse aşağıdaki aday rotalar oluşur. Bu aday, ça
 | 3 | (3, 2) | (2, 3) |
 | 4 | (4, 2) | (2, 4) |
 
-Beklenen bulgu, t=2 anında (2, 2) hücresinde düğüm çatışmasıdır. Her aday rotada dört hareket vardır. Çatışmalı adayın maliyeti geçerli çözüm performansı olarak raporlanmaz. Ekip bu örnek için geçerli rota ve onun maliyetini kendi teslimleri arasında tutarlı şekilde üretir. Kenar çatışması gibi ek durumlar aynı haritanın açıkça etiketlenmiş varyantlarıyla gösterilebilir.
+Beklenen bulgu, t=2 anında (2, 2) hücresinde düğüm çatışmasıdır. Her aday rotada dört hareket vardır. Çatışmalı adayın maliyeti geçerli çözüm performansı olarak raporlanmaz. [Beklemeli geçerli plan](g-003-veri-sozlesmeleri.md#5-s-001-örneği) ve [el hesabı](g-005-deney-plani.md#s-001-el-hesabı) ortak referanstır. Kenar çatışması gibi ek durumlar aynı haritanın açıkça etiketlenmiş varyantlarıyla gösterilebilir.
 
 ## Dört teslimin bağlantısı
 

@@ -86,3 +86,10 @@ Codex, kullanıcının komutuyla PR #23’ün 1f148a7 sürümünü kontrol edip 
 ## 10 Kasım 2026 — G-007 araştırma teslimi
 
 Codex, kullanıcı talebiyle PR #22’nin 7c30b55 sürümündeki düzeltmeleri kontrol etti. CBS sayaç tanımı, PP için uygulanamaz gösterimi, sonuç/senaryo ayrımı, S-001 optimallik gerekçesi ve 60 koşuluk G-005 kapsamıyla uyum sağlandı. git diff --check başarılı; GitHub birleştirme durumu clean, inceleme talebi ve kontrol koşusu yoktu. PR #22 ana dala alındı. Kod ve deney çalıştırılmadı; makalelerin bütün teorem atıfları bu takip incelemesinde yeniden doğrulanmadı. Görev panosu ve haftalık belge teslim durumu güncellendi. Sonraki adım #14 model kararları ve kod entegrasyonudur.
+
+## 2026-11-10 — G-014 belge ve model entegrasyonu
+
+- Katkı: Berkay’ın R8 düzeltmesi PR #26 ile ana dala alındı. Codex, Yiğit’in talebiyle G-002/G-003/G-005/G-007 teslimlerini ortak tasarımda eşleştirdi ve K-005–K-009 kayıtlarını ekledi.
+- Değişiklik: Kalıcı hedef işgali son varışta başlar. R8’de son düğüm yasağı dahil sınır ile R13’teki sonlu arama ufku ayrıldı. Koşu sonucu senaryo bilgisinden ayrıldı, CBS sayaçları ortaklaştırıldı. Deney kaydı 60 koşuluk G-005 planına bağlandı.
+- Doğrulama: Belge bağlantıları ve diff biçimi denetlendi. G-003’teki S-001 rotasının çarpışmasız olduğu, SoC 9 ve makespan 5 verdiği ve deney matrisinin 60 koşuya ulaştığı kontrol edildi. Kod zinciri ve deneyler çalıştırılmadı. Akademik teorem atıflarının tamamı yeniden doğrulanmadı.
+- Kalan: [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) ekip kararı, anlatım ve G-004 atamaları için açık. PR #13’teki sonuç dönüşümü ve regresyon kontrolü G-013 / [#20](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/20) altında izleniyor.

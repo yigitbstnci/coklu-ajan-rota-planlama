@@ -2,7 +2,7 @@
 
 İlgili görev: G-007 ([Issue #3](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/3)). Dal: `g-007-algoritmalar`. Model kararları kaydı: [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14). Ortak örnek: [S-001](ortak-senaryo.md). Kurallar: [G-002](g-002-problem-kurallari.md). Arayüzler: [G-003](g-003-veri-sozlesmeleri.md).
 
-**Durum:** Araştırma teslimi. Algoritmaların akışı, garantileri ve kaynakları burada. Kod G-011 (A*) ve G-012 (PP) PR'larında; CBS 9. haftada yazılacak. Bu belgedeki model varsayımları, #14'te kabul edilene kadar G-002 önerileridir.
+**Durum:** Araştırma teslimi. Algoritmaların akışı, garantileri ve kaynakları burada. Kod G-011 (A*) ve G-012 (PP) PR'larında; CBS 9. haftada yazılacak. Model varsayımları ve ekip onayı bekleyen konular [ortak tasarımda](../tasarim.md) ayrılmıştır.
 
 ## 1. Üç algoritma bir bakışta
 
@@ -20,9 +20,11 @@
 Silver (2005), tek ajan aramasını üç boyutlu uzay-zamanda yapar ve ajanın hareketlerine bekleme hamlesini de ekler. Diğer ajanların rotaları bir rezervasyon tablosunda tutulur ve aramada geçilemez sayılır.
 
 ```text
-space_time_astar(start, goal, kısıtlar, h, T_max):
+space_time_astar(start, goal, kısıtlar, h, T_max, deadline):
+    eğer başlangıç @t=0 yasak veya hedef kalıcı olarak dolu: döndür YOL_YOK
     aç = {(start, 0)} ; g(start,0) = 0
     döngü aç boş değilken:
+        eğer deadline dolduysa: döndür ZAMAN_ASIMI
         (v, t) = aç'tan f = g + h(v) en küçük olanı çıkar
         eğer v == goal ve t > kısıtlar.last_block_time(goal):  döndür rota   # R8
         her hamle (bekle, ↑, ↓, ←, →) için:
@@ -40,20 +42,22 @@ space_time_astar(start, goal, kısıtlar, h, T_max):
 - Manhattan mesafesi engelleri ve diğer ajanları yok saydığı için gerçek mesafeden büyük olamaz. Bu yüzden kabul edilebilirdir (admissible) ve A* tek ajan için en erken varışı bulur.
 - Silver da temel durumda Manhattan mesafesini kullanır. Hiyerarşik sürümünde (HCA*) ise zaman boyutunu ve diğer ajanları yok sayan gerçek harita mesafesini sezgisel olarak hesaplar. Projedeki `bfs` sezgiseli (G-011) bu fikrin aynısıdır.
 
-**Hedef koşulu (R8), #14'e not:** Hedef hücresine `T` anı için bir düğüm kısıtı konmuşsa, ajan tam o anda orada olamaz. Bu yüzden ajanın kalıcı varışı en erken `T+1`'de olabilir; koşul `t > T`'dir. G-002 R8 metnindeki "`t ≥` son kısıtın zamanı" ifadesi bir yazım hatasıdır ve düzeltilmelidir. G-003 ve koddaki `t > last_block_time(goal)` doğrudur.
+**Hedef koşulu (R8), #14'e not:** Hedef hücresine `T` anı için bir düğüm kısıtı konmuşsa, ajan tam o anda orada olamaz. Bu yüzden ajanın kalıcı varışı en erken `T+1`'de olabilir; koşul `t > T`'dir. G-002 R8 ve G-003 hedef testi bu sınırı kullanır. Ayrıntılı indeksler [ortak tasarımda](../tasarim.md#kısıtların-zamanı-ve-arama-ufku).
 
-**Arama ufku:** Bekleme yüzünden uzay-zaman grafı sonsuzdur. Projede `T_max = son kısıt zamanı + serbest hücre sayısı` (G-002 R13) kullanılıyor. Ufka takılan arama `YOL_YOK` döndürür; bu bir çözümsüzlük kanıtı değildir.
+**Arama ufku:** Bekleme yüzünden uzay-zaman grafı sonsuzdur. Önerilen ortak sınır `T_max = constraints.max_time() + serbest hücre sayısı` (G-002 R13). Ufka takılan arama `YOL_YOK` döndürür; bu bir çözümsüzlük kanıtı değildir.
 
 ## 3. Öncelikli Planlama (PP)
 
 Ma ve ark. (2019), PP'yi Erdmann ve Lozano-Pérez'e (1987) dayandırır: ajanlar önceden belirlenmiş tam bir öncelik sırasına dizilir, her biri sırayla, öncekilerin rotalarıyla çakışmayan en ucuz yolu arar.
 
 ```text
-PP(senaryo, sıra):
+PP(senaryo, sıra, deadline):
     tablo = boş rezervasyon tablosu
     her ajan a, sıra ile:
-        rota = space_time_astar(a.start, a.goal, tablo, h)
-        eğer rota yoksa: döndür COZUM_BULUNAMADI (failed_agent = a)
+        sonuç = space_time_astar(a.start, a.goal, tablo, h, T_max, deadline)
+        eğer sonuç ZAMAN_ASIMI ise: döndür ZAMAN_ASIMI
+        eğer sonuç YOL_YOK ise: döndür COZUM_BULUNAMADI (failed_agent = a)
+        rota = sonuç.rota
         tablo'ya ekle: her (rota[t], t); her u→v hareketi için ters yön v→u @t;
                        a hedefte, len(rota)-1'den itibaren kalıcı
     döndür rotalar
@@ -76,7 +80,7 @@ PP(senaryo, sıra):
 | A, B | A doğrudan: (0,2)→…→(4,2), 4 adım. (2,2)@t=2 rezerve. | B (2,2)'ye t=2'de giremez; (2,1)'de 1 adım bekler, 5 adım. | 9 |
 | B, A | B doğrudan, 4 adım. (2,2)@t=2 rezerve. | A 1 adım bekler, 5 adım. | 9 |
 
-İki sırada da sonuç optimaldir (9), ama bekleyen ajan değişir. G-012 testleri ikisini de doğruluyor.
+İki sırada da SoC 9 ve makespan 5, ama bekleyen ajan değişir. SoC bu örnekte optimaldir. G-012 testleri ikisini de doğruluyor.
 
 **PP sınırını gösteren araştırma örneği (S-003-cep, G-005 pilot kapsamı dışında):** Yan cepli koridorda iki sıranın ikisinde de PP `COZUM_BULUNAMADI` veriyor, oysa referans çözücü 11 maliyetli bir çözüm buluyor (G-010, G-012). Önce planlanan ajan doğrudan gidip diğerinin başlangıcına park ediyor; ikinci ajan cebe zamanında giremiyor. Bu örnek iyi biçimlenmiş değil: her ajanın başlangıcı diğerinin hedefi ve tek koridor bu uç noktalardan geçmeden kullanılamıyor. Bu yüzden Teorem 3'le çelişmiyor, Teorem 1'in küçük bir örneği oluyor.
 
@@ -85,17 +89,21 @@ PP(senaryo, sıra):
 Sharon ve ark. (2015), CBS'yi iki seviyeli bir algoritma olarak tanımlar. Üst seviye ajanlar arası çatışmalardan oluşan bir ağaçta (CT) arama yapar; alt seviye ise her seferinde tek bir ajan için, o düğümün kısıtlarına uyan bir yol arar.
 
 ```text
-CBS(senaryo):
-    kök.kısıtlar = {} ; kök.rotalar = her ajan için space_time_astar(kısıtsız)
+CBS(senaryo, deadline):
+    kök.kısıtlar = {} ; kök.rotalar = her ajan için space_time_astar(kısıtsız, deadline)
+    kök aramalarından ZAMAN_ASIMI gelirse: döndür ZAMAN_ASIMI
+    kök aramalarından YOL_YOK gelirse: döndür COZUM_BULUNAMADI
     kök.maliyet = SoC(kök.rotalar) ; AÇIK = {kök}
     döngü AÇIK boş değilken:
+        eğer deadline dolduysa: döndür ZAMAN_ASIMI
         N = AÇIK'tan maliyeti en küçük (eşitlikte daha az çatışmalı) düğüm
         c = ilk_çatışma(N.rotalar)                 # doğrulayıcının çatışma kontrolü
         eğer c yoksa: döndür N.rotalar             # geçerli ve optimal
         her ajan a ∈ {c.a1, c.a2} için:            # iki çocuk
             yeni = N'nin kopyası + kısıt(a, c)     # düğüm: (a, v, t); kenar: (a, u→v, t)
-            yeni.rotalar[a] = space_time_astar(a, yeni.kısıtlar'ın a'ya ait olanları)
-            eğer rota varsa: yeni.maliyet = SoC ; AÇIK'a ekle
+            sonuç = space_time_astar(a, yeni.kısıtlar'ın a'ya ait olanları, deadline)
+            eğer sonuç ZAMAN_ASIMI ise: döndür ZAMAN_ASIMI
+            eğer rota varsa: yeni.rotalar[a] = sonuç.rota ; yeni.maliyet = SoC ; AÇIK'a ekle
     döndür COZUM_BULUNAMADI   # pratikte süre sınırı devreye girer
 ```
 
@@ -108,7 +116,7 @@ CBS(senaryo):
 1. **Kök:** A ve B doğrudan, 4'er adım, SoC 8. İlk çatışma: düğüm çatışması, A ve B, (2,2), t=2.
 2. **Çocuk 1:** `(A, (2,2), 2)` kısıtı. A yeniden planlanır, 1 adım bekler (5 adım); SoC 9; çatışma yok.
 3. **Çocuk 2:** `(B, (2,2), 2)` kısıtı. Simetrik; SoC 9; çatışma yok.
-4. İki çocuk da 9 maliyetli ve çatışmasız. En iyi önce arama ilkini seçer ve geçerli çözümü döndürür.
+4. İki çocuk da SoC 9, makespan 5 ve çatışmasız. En iyi önce arama ilkini seçer ve geçerli çözümü döndürür.
 
 **Neden 9 optimal?** Kökün 8 olması tek başına yeterli bir gerekçe değil; asıl gerekçe şu:
 - Her ajanın maliyeti en az 4'tür, çünkü en kısa yolları 4 adımdır. Bu yüzden SoC ≥ 8.
@@ -124,7 +132,7 @@ Bu, G-002 Bölüm 5'teki kanıtla aynı. CBS açısından: kök düğüm (8) ça
 | Kim için geçerli? | Sonra planlanan **bütün** ajanlar | Yalnızca **bir** ajan |
 | Ne zaman eklenir? | Bir ajan planlandığında, rotasının tamamı | Bir çatışma bulunduğunda, tek bir (hücre, t) ya da (kenar, t) |
 | Geri alınır mı? | Hayır; önceki ajan sabit kalır | Diğer dalda o kısıt yoktur; ağaç iki ihtimali de dener |
-| Hedefte kalma | Hedef, varış anından itibaren kalıcı dolu | Yok; hedefte bekleyen ajanla çatışma da bir çatışma olarak bulunur ve kısıtlanır |
+| Hedefte kalma | Son varıştan itibaren kalıcı rezervasyon | Son varıştan sonraki doluluk çatışma taramasına dahil edilir. Kısıt ilgili ajana ve zamana eklenir. |
 | Projede | `ReservationTable` (G-011) | `AgentConstraints` (G-011) |
 
 İkisi de aynı `ConstraintTable` arayüzünü uyguladığı için aynı A* kodunu kullanır (G-003). Karşılaştırmada fark yalnızca koordinasyon yönteminden gelir.
@@ -166,7 +174,7 @@ Bu, G-002 Bölüm 5'teki kanıtla aynı. CBS açısından: kök düğüm (8) ça
 | Çatışma tanımlarında "kenar çatışması" | Literatürde "yer değiştirme (swapping) çatışması" (Stern ve ark. 2019). Belgede iki adı birlikte vermek karışıklığı önler. |
 | "Kritik çatışma budaması (Cardinal Conflicts)" sezgisel eklemesi olarak | Bu, CBS'nin geliştirilmiş bir sürümüdür ve her ajanın bütün optimal yollarını tutan ek bir yapı gerektirir. Bu görevin kapsamı dışında; temel karşılaştırmadan sonra ek hedef olarak kalmalı. |
 | 512×512 için "dakikalarca süren kilitlenmeler ve RAM taşmaları" | Ölçülmüş bir sonuç değil; deneyle doğrulanmadan iddia olarak yazılmamalı. |
-| G-002 R8: "`t ≥` hedefe ait son kısıtın zamanı" | "`t >`" olmalı (Bölüm 2). #14'te kayda alınmalı. |
+| G-002 R8’in ilk sürümü: "`t ≥` hedefe ait son kısıtın zamanı" | "`t >`" olarak düzeltildi (Bölüm 2, K-006). |
 
 ## 9. G-003 için arayüz bilgileri
 
