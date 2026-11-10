@@ -20,20 +20,18 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 
 ## Dört kişilik çalışma düzeni
 
-Aşağıdaki alanlar iş bölümü önerisidir; kişi ataması veya kabul edilmiş sabit rol dağılımı değildir. Ekip üyeleri inceleme ve entegrasyon sırasında birbirinin alanına katkı verebilir.
+Ekip üyeleri işleri haftanın ihtiyacına ve müsaitliğe göre farklı alanlardan üstlenir. Aşağıdaki alanlar işlerin kapsamını gösterir. [K-010](docs/kararlar.md#k-010--görev-bazında-esnek-iş-paylaşımı) uyarınca ekip için önceden isim listesi veya sabit rol dağılımı gerekmez.
 
-Çalışma modeli: Ana sorumluluk alanları korunur; her haftanın somut işleri, önceki haftanın gerçek çıktısına ve ekip üyelerinin müsaitliğine göre dört kişiye dağıtılır. Sohbette verilen 7. hafta dağılımı yalnızca örnektir; aktif veya atanmış görev değildir. [6. hafta dağılımı](docs/hafta-06/README.md) hazırdır; Kişi 1–4 geçici etiketlerdir ve gerçek isim atamaları beklenmektedir.
-
-| Önerilen iş alanı | Ana çıktı | İnsan sorumlu |
-| --- | --- | --- |
-| Ortam ve doğrulama | Harita üretimi, senaryo biçimi, bağımsız rota/çatışma doğrulayıcısı | Atanmadı |
-| Ortak yol bulucu ve temel yöntem | Uzay-zaman A* ve Prioritized Planning | Atanmadı |
-| CBS | Ortak yol bulucuyu kullanan CBS ve kısıt yönetimi | Atanmadı |
-| Deneyler ve raporlama | Tekrarlanabilir deney çalıştırma, sonuç analizi ve rapor bütünlüğü | Atanmadı |
+| İş alanı | Ana çıktı |
+| --- | --- |
+| Ortam ve doğrulama | Harita üretimi, senaryo biçimi, bağımsız rota/çatışma doğrulayıcısı |
+| Ortak yol bulucu ve temel yöntem | Uzay-zaman A* ve Prioritized Planning |
+| CBS | Ortak yol bulucuyu kullanan CBS ve kısıt yönetimi |
+| Deneyler ve raporlama | Tekrarlanabilir deney çalıştırma, sonuç analizi ve rapor bütünlüğü |
 
 Her aktif hafta küçük PR’larla ilerlenir. Kullanıcı hafta ortasında ve sonunda inceleme komutu verebilir. Ekip haftalık kısa anlatımda birbirinin katkısını örnek üzerinden takip eder. 6. haftanın ortak başlangıcı ve 7. haftanın ilk çalışan bütün hedefi [S-001 belgesindedir](docs/hafta-06/ortak-senaryo.md).
 
-Her iş için görev panosuna tek sorumlu yazılır. PR incelemesini Agents, repo sahibinin komutuyla yürütür; ayrıca insan incelemesi gerekiyorsa gözden geçiren kaydedilir. Herkes yaptığı işin belgelerini günceller; dokümantasyon yalnızca raporlama alanına bırakılmaz. Ortak yol bulucu ve veri sözleşmeleri diğer alanların bağımlılıklarıdır.
+Bir iş üstlenildiğinde sorumlusu görev kaydında belirtilir. PR incelemesini Agents, repo sahibinin komutuyla yürütür; ayrıca insan incelemesi gerekiyorsa gözden geçiren kaydedilir. Herkes yaptığı işin belgelerini günceller; dokümantasyon yalnızca raporlama alanına bırakılmaz. Ortak yol bulucu ve veri sözleşmeleri diğer alanların bağımlılıklarıdır.
 
 ### İş akışı
 

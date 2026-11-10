@@ -6,7 +6,7 @@ Bu depo dört kişilik yapay zekâ dersi projesidir. Türkçe iletişim kur. `pr
 
 ## Çalışmaya başlama
 
-Önce `README.md` ve `docs/is-takibi.md` dosyalarını oku. İlgili iş için `docs/tasarim.md`, `docs/kararlar.md` ve `docs/deneyler.md` kayıtlarına başvur. İsimleri bilinmeyen ekip üyelerine görev atama; Codex dört insan üyeden biri değildir.
+Önce `README.md` ve `docs/is-takibi.md` dosyalarını oku. İlgili iş için `docs/tasarim.md`, `docs/kararlar.md` ve `docs/deneyler.md` kayıtlarına başvur. Ekip üyeleri işleri görev bazında ve farklı alanlardan üstlenir. İsim listesi ve önceden kişi ataması şartı yoktur. Üstlenilmemiş işi `Atanmadı` olarak göster. Codex dört insan üyeden biri değildir.
 
 Her işin kimliği, kapsamı, sorumlusu ve tamamlanma ölçütü olsun. Ortak arayüzler üzerinde çalışırken bağımlılıkları ve etkilenen işleri görünür kıl. Kullanıcının kapsamı dışında özellik geliştirme.
 

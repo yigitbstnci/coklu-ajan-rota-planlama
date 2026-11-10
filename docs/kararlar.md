@@ -29,7 +29,7 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 ## K-003 — Ana sorumluluk alanları ve haftalık paralel görevler
 
 - Tarih: 2026-10-30
-- Durum: Kabul edildi
+- Durum: İş paylaşımı kısmının yerine K-010 geçti. Haftalık paralel görev ve ayrı teslim düzeni geçerli.
 - Kararı veren: Kullanıcı; haftalık görev ayrıntıları Codex tarafından hazırlandı.
 - Seçenekler: Baştan sona sabit iş bölümü; her hafta tamamen değişen roller; ana alanları koruyup haftalık işleri yeniden dağıtmak.
 - Karar ve gerekçe: Ana sorumluluk alanları korunur; haftalık işler önceki çıktı, bağımlılıklar ve müsaitliğe göre paylaştırılır. Böylece sahiplik korunurken iş yükü dengelenir.
@@ -80,6 +80,12 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 - Seçenekler: Kanıtlı senaryoda koşu durumunu `COZUMSUZ` yapmak veya senaryo bilgisini ayrı taşımak. CBS için üretilen, kuyruktan alınan veya dallandırılan düğümleri saymak.
 - Karar ve gerekçe: `known_unsolvable` ayrı tutulur, koşunun gerçek durumu korunur. Böylece süre sınırında duran koşular doğru sayılır. `high_level_nodes` yalnızca dallandırılan CBS düğümlerini sayar, PP için uygulanamaz. Bu sayaç çatışma çözmek için yapılan üst seviye işi ölçer.
 - Etki: G-002, G-003, G-005 ve G-007; G-013 çalıştırıcısı ve deney çıktısı. [#20](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/20) PR #13'teki durum değişimini ve regresyon testini izler.
+
+## K-010 — Görev bazında esnek iş paylaşımı
+
+- Tarih ve durum: 2026-11-10. Yiğit kabul etti.
+- Karar ve gerekçe: Ekip üyeleri işleri ihtiyaca göre farklı alanlardan üstlenir. İş alanları görevleri gruplar. Üstlenilen iş görev kaydı veya PR üzerinden izlenir.
+- Etki: K-003’ün ana sorumluluk alanlarını kişilere bağlayan kısmının yerine geçer. G-004 ve #14 için dört kişinin adını, GitHub hesabını ve sabit rolünü listeleme şartı kaldırıldı. K-002 inceleme düzeni uygulanır.
 
 ## Yeni karar şablonu
 
