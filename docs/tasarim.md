@@ -44,3 +44,7 @@ Bu belge [G-002 problem kurallarını](hafta-06/g-002-problem-kurallari.md), [G-
 ## Uygulama durumu — G-009
 
 [PR #9](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/9) ile `mapf/validate.py` ana dala alındı. Doğrulayıcı çekirdek veri tiplerini kullanır, hareketleri ve çatışmaları denetler ve geçerli planın maliyetini rotadan hesaplar. Plan JSON'u ile doğrudan doğrulama çağrısının hata davranışı ve rapor alanları [G-003'te](hafta-06/g-003-veri-sozlesmeleri.md#bağımsız-doğrulayıcı) tanımlanır.
+
+## Uygulama durumu — G-010
+
+[PR #10](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/10) dört senaryo dosyasını ve `tests/oracle.py` referans çözücüsünü ana dala aldı. Referans çözücü küçük senaryolarda bütün ajanların ortak durumlarını Dijkstra ile tarar ve bağımsız doğrulayıcıyla karşılaştırılır. Hedefte başlayan ajan `t=0`'da kalıcı varış yapabilir veya daha sonra ayrılabilir. Arama uzayının tükenmesi çözümsüzlüğü kanıtlar. Durum sınırının aşılması arama hatası olarak bildirilir.

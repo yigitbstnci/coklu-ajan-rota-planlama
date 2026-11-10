@@ -33,8 +33,12 @@
 | `agents` | list[Agent] | Her biri `{id, name?, start: Cell, goal: Cell}`. |
 | `known_unsolvable` | bool | Çözümsüzlüğü kanıtlanmış senaryolar için ayrı meta veri. Alan yoksa varsayılan `false`. |
 | `generator` | obj \| null | Üretilen senaryolarda `{type, params, seed, version}`; elle yazılanlarda `null`. |
+| `description` | str (isteğe bağlı) | Senaryonun hangi durumu sınadığını açıklayan metin. |
+| `expected` | obj (isteğe bağlı) | Referans sonucu olan çözülebilir örneklerde `{optimal_soc, reference_plan}`. `reference_plan` aşağıdaki plan JSON'u sözleşmesine uyar. |
 
 Senaryo dosyası JSON'dır, `scenarios/` altında saklanır. Üretilen senaryolar da diske yazılır. Böylece deneyler üretici kodu değişse bile aynı veriyle tekrar edilebilir (deneyler.md: "gerçek senaryo verisi de saklanmalı").
+
+G-010 örneklerinde çözümsüzlük kanıtı `known_unsolvable: true` ile gösterilir ve `expected` alanı eklenmez. `description` ve `expected` yükleme ve kaydetme sırasında senaryo meta verisi olarak korunur.
 
 ### Rota ve plan (`Path`, `Plan`)
 
