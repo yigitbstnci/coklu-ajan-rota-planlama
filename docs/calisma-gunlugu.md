@@ -59,6 +59,16 @@ Kullanıcının kabul ettiği öneriler K-004 olarak kaydedildi. 6. haftaya orta
 
 Kullanıcının komutuyla [PR #5](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/5) incelendi. Yedi dosyalık plan/belge kapsamı, dört paralel görev, S-001, 7. hafta bütünleştirme hedefi ve README adlandırması taleplerle uyumlu bulundu. Yerel belge bağlantıları, değişiklik biçimi ve ortak senaryonun çatışma örneği doğrulandı. GitHub’da zorunlu CI kontrolü veya bekleyen inceleme talebi bulunmuyor. Birleştirme son sürüm kimliğiyle gerçekleştirilecek ve sonucu PR kaydında izlenecek. G-002, G-003, G-007 ve G-005 araştırma/teslim işleri bekliyor.
 
+## 2026-11-10 — 6. hafta belge teslimleri ve kod PR sırası
+
+Kullanıcının komutuyla G-002 ve G-003 öneri belgeleri [PR #6](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/6) ve [PR #7](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/7) ile main dalına birleştirildi. Issue #1 ve #2 belge teslimi olarak kapatıldı. Algoritma araştırması ve deney planı (#3 ve #4) açık. Model ve veri sözleşmesinin ekipçe kesinleştirilmesi #14’e taşındı.
+
+Kod zinciri için #15–#20 açıldı ve PR #8–#13’e sıra ile inceleme notları yazıldı. Son dalda 416 test geçti. Ayrı örneklerde boolean alanının yanlış yorumlanması, başlangıçta hedefte olan ajanın referans maliyet farkı ve zaman aşımının üst sonuçta maskelenmesi doğrulandı. Bulgular ilgili görevlerde takip ediliyor.
+
+## 2026-11-10 — 6. hafta görev takibinin birleştirilmesi
+
+Kullanıcının isteğiyle 6. hafta takibi [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) altında toplandı. #1 ve #2 tamamlanan belge teslimleri olarak bağlantılandı. #3 ve #4’teki açık teslimler ve ölçütler ortak kayda taşındı. Eski kayıtlar taşıma notuyla kapatıldı. Kalan işler #14’ün kontrol listesinde izleniyor.
+
 ## Kayıt şablonu
 
 - Tarih ve kısa başlık:

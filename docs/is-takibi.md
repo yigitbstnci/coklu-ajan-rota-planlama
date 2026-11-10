@@ -8,7 +8,7 @@ Dört kişinin isimleri, müsaitlikleri ve kesin sorumlulukları henüz bilinmiy
 
 ## Genel yol haritası — 6–12. haftalar
 
-**Güncel aşama: Başlangıç (initial).** G-001 ve G-006 yalnızca belge/repo kurulum işleridir; teknik haftaların tamamlandığını göstermez. [6. haftanın dört paralel görevi](hafta-06/README.md) hazırlandı; araştırma ve tasarım teslimleri henüz yapılmadı. Gerçek isimler bilinmediği için GitHub sorumluları atanmadı.
+**Güncel aşama: 6. hafta.** G-002 ve G-003 öneri belgeleri main dalına alındı. [Ekip kararları (G-014)](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14), algoritma araştırması ve deney planı açık. 7. hafta kod zinciri ayrı PR’larda inceleniyor.
 
 Proje: Çoklu Ajan Rota Planlama. Hedef: 6–12. haftaları kapsayan takvimin sonunda, 13. haftaya sunuma hazır girmek. Kullanıcının isteğiyle 8. hafta vizeye ayrılmıştır; altı aktif proje haftası vardır. Aşağıdaki takvim önerilen yol haritasıdır; tamamlanmış işleri göstermez. Kişi atamaları ayrıca yapılacaktır.
 
@@ -31,8 +31,8 @@ Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) orta
 | Kimlik | İş ve kapsam | Sorumlu | Gözden geçiren | Durum | Bağımlılık |
 | --- | --- | --- | --- | --- | --- |
 | G-001 | Dokümantasyon düzeni ve agent kuralları | İnsan ataması yok; uygulayan Codex | Atanmadı | Tamamlandı | Kullanıcının talebi |
-| G-002 | Problem kuralları ve amaç fonksiyonu | Kişi 1 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Ortak başlangıç oturumu |
-| G-003 | Ortak veri ve bileşen sözleşmeleri | Kişi 2 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Ortak oturum sonrası paralel; nihai uyum G-002/G-007 |
+| G-002 | Problem kuralları ve amaç önerisi | Belge katkısı: berkay-yalcinn | Agents (komutla) | Tamamlandı ([#1](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/1), [PR #6](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/6)) | Model kararı G-014 |
+| G-003 | Veri ve bileşen sözleşmesi önerisi | Belge katkısı: berkay-yalcinn | Agents (komutla) | Tamamlandı ([#2](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/2), [PR #7](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/7)) | Nihai sözleşme G-014 |
 | G-004 | Dört kişilik iş dağılımı ve inceleme düzeni | Atanmadı | Atanmadı | Bekliyor | Üyelerin bilgileri |
 | G-005 | Deney protokolü ve metrik tanımları | Kişi 4 rolü; isim atanmadı | Codex (komutla) | Bekliyor | Ortak oturum sonrası paralel; nihai uyum G-002/G-003/G-007 |
 | G-006 | Özel GitHub deposu ve PR çalışma düzenini kurma | İnsan ataması yok; uygulayan Codex | Atanmadı | Tamamlandı | K-002 |
@@ -54,13 +54,13 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 ### G-002
 
 - Tasarımdaki hedef davranışı, maliyet, zaman, senaryo geçerliliği ve sonuç durumları için açık kurallar yazılmış olmalı.
-- Kabul edilen model kararları gerekçeleriyle karar kaydına bağlanmalı; henüz kabul edilmeyenler öneri olarak kalmalı.
+- Öneri teslimi [PR #6](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/6) ile tamamlandı. Ekip model kararları [G-014](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) kapsamında kaydedilecek.
 
 ### G-003
 
 - Harita/ajan/rota/kısıt ve planlayıcı sonuç biçimleri bir örnek üzerinden uyumlu olmalı.
 - Ortak A* ile iki koordinatörün giriş-çıkış beklentileri ve doğrulayıcı sınırı yazılmış olmalı.
-- İlgili alan sorumluları belirlendiğinde sözleşme incelemesi kaydedilmeli.
+- Öneri teslimi [PR #7](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/7) ile tamamlandı. Nihai sözleşme incelemesi [G-014](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) kapsamında kaydedilecek.
 
 ### G-004
 
@@ -87,6 +87,21 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 - Ayrıntılı teslim ölçütleri [6. hafta görev dağılımında](hafta-06/README.md).
 - Üç algoritma, küçük bir örnek, en az iki birincil kaynak, garanti koşulları ve veri/deney tasarımına etkiler açıklanmış olmalı.
 - Bu iş algoritma uygulaması değildir; araştırma sonucu ekip modeline uyarlanıp kabul edildiğinde tamamlanır.
+
+## Açık model kararı ve kod entegrasyonu
+
+[#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) 6. haftanın tek takip kaydıdır. G-014 model ve veri sözleşmesi kararları, G-007 algoritma araştırması ve G-005 deney planı burada izlenir. Önceki #3 ve #4 kayıtları taşıma nedeniyle kapatıldı. Önce bu kararları netleştirin. Ardından aşağıdaki kod PR’larını sırayla, ilgili issue’daki ölçütlere göre inceleyin.
+
+| Sıra | İş | Issue | PR |
+| --- | --- | --- | --- |
+| 1 | G-008 · Veri tipleri ve senaryo okuma | [#15](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/15) | [#8](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/8) |
+| 2 | G-009 · Bağımsız doğrulayıcı | [#16](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/16) | [#9](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/9) |
+| 3 | G-010 · Senaryolar ve referans çözücü | [#17](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/17) | [#10](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/10) |
+| 4 | G-011 · Kısıtlar ve uzay-zaman A* | [#18](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/18) | [#11](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/11) |
+| 5 | G-012 · Öncelikli planlama | [#19](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/19) | [#12](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/12) |
+| 6 | G-013 · Çalıştırma ve gösterim | [#20](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/20) | [#13](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/13) |
+
+Berkay mevcut kod PR’larının yazarıdır. Ekipteki nihai iş atamaları G-004 kapsamında belirlenir. Kod zincirinin durumu incelemededir.
 
 ## Yeni iş kaydı
 
