@@ -72,6 +72,38 @@ def test_bozuk_yapi_reddedilir(bozuk):
         Scenario.from_dict(data)
 
 
+@pytest.mark.parametrize(
+    "changes, field",
+    [
+        ({"grid": {"width": 1, "height": 1, "rows": "."}}, "grid.rows"),
+        ({"grid": {"width": 1, "height": 1, "rows": {".": 0}}}, "grid.rows"),
+        ({"grid": {"width": 1, "height": 1, "rows": [["."]]}}, "grid.rows"),
+        ({"agents": {}}, "agents"),
+        ({"agents": ""}, "agents"),
+        ({"generator": "random"}, "generator"),
+        ({"generator": []}, "generator"),
+    ],
+)
+def test_json_alan_turleri_denetlenir(tmp_path, changes, field):
+    data = load_scenario(S001_PATH).to_dict()
+    data.update(changes)
+    path = tmp_path / "gecersiz.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+    with pytest.raises(ScenarioFormatError, match=field):
+        load_scenario(path)
+
+
+def test_uretici_meta_verisi_yaz_oku(tmp_path):
+    data = load_scenario(S001_PATH).to_dict()
+    data["generator"] = {"type": "random", "params": {"density": 0.2}, "seed": 7, "version": "1"}
+    path = tmp_path / "uretilen.json"
+
+    save_scenario(Scenario.from_dict(data), path)
+
+    assert load_scenario(path).to_dict() == data
+
+
 S003_DATA = {
     "id": "S-003-cep",
     "grid": {"width": 5, "height": 2, "rows": [".....", "##.##"]},
