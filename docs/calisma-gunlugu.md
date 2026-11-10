@@ -138,3 +138,7 @@ Yiğit’in talebiyle #14 belge entegrasyonu tamamlandıktan sonra kapatıldı. 
 - Yapılan: Süre sınırı arama başında ve döngü içinde kontrol ediliyor. Ardılları aranmayan ufuk düğümleri `expanded` sayacına dahil edilmiyor. R8 sınırı `t > T_son` olarak korundu.
 - Doğrulama: `f6ac294` güncel `main` ile çakışmasız birleşti. macOS, Python 3.13.2 ve pytest 9.2.0 ile 430 test geçti. 300 bağımsız BFS karşılaştırması iki sezgisel için, R8 sınır testleri `T_son` ve `T_son+1` için geçti.
 - Kayıt: [PR #11](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/11) `4a626fa` ile birleştirildi. [G-003](hafta-06/g-003-veri-sozlesmeleri.md#uzay-zaman-a) ve G-005 sayaç sözleşmesi eşlendi. Çalıştırıcının senaryo bilgisini koşu sonucundan ayırması G-013 / #20 kapsamında.
+
+## 2026-11-10 — Main birleştirme yetkisi
+
+Yiğit’in talebiyle GitHub’da main dalını güncelleme yetkisi PR üzerinden yönetici rolüne sınırlandı. K-012 karar kaydına ve AGENTS.md’ye işlendi. GitHub kurallarında main için etkin güncelleme kısıtı ve yöneticinin yalnızca PR istisnası doğrulandı. Ekip üyelerinin write yetkileri ve diğer dallardaki çalışma düzeni korundu.

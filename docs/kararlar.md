@@ -87,6 +87,13 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 - Karar ve gerekçe: Ekip üyeleri işleri ihtiyaca göre farklı alanlardan üstlenir. İş alanları görevleri gruplar. Üstlenilen iş görev kaydı veya PR üzerinden izlenir.
 - Etki: K-003’ün ana sorumluluk alanlarını kişilere bağlayan kısmının yerine geçer. G-004 ve #14 için dört kişinin adını, GitHub hesabını ve sabit rolünü listeleme şartı kaldırıldı. K-002 inceleme düzeni uygulanır.
 
+## K-012 — Main birleştirme yetkisi
+
+- Tarih ve durum: 2026-11-10, kullanıcı kararıyla kabul edildi.
+- Karar: Main dalına yalnızca depo yöneticisi Yiğit PR birleştirir. Ekip üyeleri kendi dallarına katkıda bulunabilir ve PR açabilir. PR incelemesi K-002 ve depo kuralları uyarınca kullanıcı komutuyla yürütülür.
+- Gerekçe: Ortak ana dalın birleştirme kontrolünü depo sahibinde tutmak.
+- Uygulama: GitHub main ruleset güncellemeyi sınırlar; yöneticinin istisnası yalnızca PR içindir. Main üzerinde mevcut PR zorunluluğu korunur. Bu düzen, yönetici rolü başka bir hesaba verilmedikçe yalnızca Yiğit’i kapsar.
+
 ## Yeni karar şablonu
 
 - Kimlik ve başlık: K-...
