@@ -48,7 +48,7 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 
 ## K-005 — Hedefte kalma ve erken varış
 
-- Tarih ve durum: 2026-11-10. Yiğit kabul etti. Ekip doğrulaması [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) kapsamında bekliyor.
+- Tarih ve durum: 2026-11-10. Yiğit kabul etti. Ekip doğrulaması açık. Durum [6. hafta kapanış notlarında](hafta-06/README.md#kapanış-notları) kayıtlı.
 - Seçenekler: Hedefte kaybolma, ilk varışta kalıcı park ve son varışta kalıcı park.
 - Karar ve gerekçe: Hedefte kalıcı işgal son varışta başlar. Ajan ilk uğrayıştan sonra başka bir ajana yol verebilir. Böylece hedefte duran robotun fiziksel işgali korunurken geçici geçişler mümkün kalır.
 - Etki: R6–R8, doğrulayıcının rota sonu davranışı, CBS'nin yeniden planlaması ve PP'nin kalıcı rezervasyonu. PP'nin daha önce planlanmış rotaları sabit tutması yöntemin sınırıdır.

@@ -14,7 +14,7 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 
 ## Mevcut durum
 
-- 6. haftanın dört belge teslimi ve [ortak tasarım](docs/tasarim.md) ana dalda. [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) ekip onaylarını ve haftanın kapanış koşullarını izliyor.
+- 6. haftanın dört belge teslimi ve [ortak tasarım](docs/tasarim.md) ana dalda. [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) Yiğit’in talebiyle kapatıldı. [6. hafta kapanış notları](docs/hafta-06/README.md#kapanış-notları) ekip teyidi ve anlatım durumunu kaydeder.
 - İlk uygulama açık PR’larda inceleniyor. Ana dal için çalıştırma bilgileri kod zinciri birleştirildikten sonra güncellenecek.
 - 7. hafta kod PR’ları [görev panosundaki sırayla](docs/is-takibi.md#model-kararları-ve-kod-entegrasyonu) değerlendirilecek.
 

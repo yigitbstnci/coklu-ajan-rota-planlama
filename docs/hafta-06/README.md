@@ -1,6 +1,6 @@
 # 6. Hafta — Dört Kişilik Paralel Hazırlık
 
-Durum: G-002, G-003, G-005 (PR #23) ve G-007 (PR #22) belge teslimleri main dalında. [Ekip kararları ve kapanış](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) açık. Kişi 1–4, ilk planın iş alanı etiketleridir. Ekip üyeleri işleri görev bazında üstlenir (K-010). Bu haftanın hedefi ortak problem tanımı, veri sözleşmesi, algoritma anlayışı ve deney planıdır.
+Durum: G-002, G-003, G-005 (PR #23) ve G-007 (PR #22) belge teslimleri main dalında. [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) Yiğit’in talebiyle kapatıldı. Kişi 1–4, ilk planın iş alanı etiketleridir. Ekip üyeleri işleri görev bazında üstlenir (K-010). Bu haftanın hedefi ortak problem tanımı, veri sözleşmesi, algoritma anlayışı ve deney planıdır.
 
 ## GitHub görevleri
 
@@ -98,7 +98,7 @@ Aktif haftaların sonunda herkes kendi katkısını yaklaşık beş dakikada S-0
 
 ## Hafta sonu ortak çıkış ölçütü
 
-6. haftanın tamamlanması için aşağıdaki çıktılar birlikte kontrol edilir.
+Aşağıdaki ölçütler ilk hafta planına aittir. #14’ün fiilî kapanış durumu aşağıdaki notlarda kayıtlıdır.
 
 - Ortak karar oturumunun sonuçları kaydedilmiş ve temel model tercihleri netleşmiş olmalı.
 - Dört teslim S-001 için aynı kuralları ve tutarlı rota/maliyet hesabını kullanmalı.
@@ -107,4 +107,11 @@ Aktif haftaların sonunda herkes kendi katkısını yaklaşık beş dakikada S-0
 
 ## G-005 ve G-007 teslimleri
 
-[Deney planı](g-005-deney-plani.md) PR #23, [algoritma araştırması](g-007-algoritmalar.md) PR #22 ile birleştirildi. Belge teslimleri incelendi ve [ortak tasarımda](../tasarim.md) eşleştirildi. Ekip onayı ve anlatım #14 kapsamında bekliyor. Kod uygulaması #15–#20’de izleniyor.
+[Deney planı](g-005-deney-plani.md) PR #23, [algoritma araştırması](g-007-algoritmalar.md) PR #22 ile birleştirildi. Belge teslimleri incelendi ve [ortak tasarımda](../tasarim.md) eşleştirildi. Kod uygulaması #15–#20’de izleniyor.
+
+## Kapanış notları
+
+- **Model ve arayüz.** K-005 uyarınca Yiğit, ajanın hedefe erken uğrayıp ayrılmasını ve son varıştan sonra hedefte kalmasını kabul etti. K-007’deki takip, ayrık zaman, SoC ve arama ufku ile K-008’deki JSON harita ve ortak arayüzler [karar kaydında](../kararlar.md) öneri olarak duruyor. Ortak karar oturumu veya ekip onayı kaydı bulunamadı.
+- **Ekip içi anlatım.** Kısa anlatım örneği [S-001](ortak-senaryo.md). Doğrudan rotalar merkezde t=2’de çakışır. Bir ajan bir adım bekleyince geçerli planın SoC’si 9, makespan’i 5 olur. PP, ilk planlanan rotayı sabit tutar. CBS, merkez çatışması için iki ayrı kısıt dalı açar. Anlatımın ekip içinde yapıldığına dair kayıt bulunamadı.
+
+Yiğit’in talebiyle #14 belge entegrasyonu tamamlandıktan sonra kapatıldı. Ekip teyidi ve anlatım durumu açık not olarak kaydedildi.

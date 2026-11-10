@@ -8,7 +8,7 @@ Ekip işleri farklı alanlardan görev bazında üstlenir (K-010). İş alanlar�
 
 ## Genel yol haritası — 6–12. haftalar
 
-**Güncel aşama: 6. hafta.** Dört teslim ve belge entegrasyonu ana dalda. [G-014](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) ekip kararları ve kapanış kanıtları için açık. 7. hafta kod zinciri ayrı PR’larda inceleniyor.
+**Güncel aşama: 6. hafta.** Dört teslim ve belge entegrasyonu ana dalda. [G-014](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) belge entegrasyonuyla kapatıldı. 7. hafta kod zinciri ayrı PR’larda inceleniyor.
 
 Proje: Çoklu Ajan Rota Planlama. Hedef: 6–12. haftaları kapsayan takvimin sonunda, 13. haftaya sunuma hazır girmek. Kullanıcının isteğiyle 8. hafta vizeye ayrılmıştır; altı aktif proje haftası vardır. Aşağıdaki takvim önerilen yol haritasıdır; tamamlanmış işleri göstermez.
 
@@ -37,7 +37,7 @@ Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) orta
 | G-005 | Deney protokolü ve metrik tanımları — belge teslimi | Katkı: Yiğit ve Codex | Codex (komutla) | Tamamlandı ([PR #23](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/23)) | Protokolün uygulaması ve deney koşuları ayrı |
 | G-006 | Özel GitHub deposu ve PR çalışma düzenini kurma | İnsan ataması yok; uygulayan Codex | Atanmadı | Tamamlandı | K-002 |
 | G-007 | A*, Prioritized Planning ve CBS araştırması — belge teslimi | Belge katkısı: berkay-yalcinn | Codex (komutla) | Tamamlandı ([PR #22](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/22)) | Araştırma belgesi; ekip kararları G-014 |
-| G-014 | Ortak model, sözleşme ve 6. hafta kapanışı | Atanmadı | Codex (komutla) | Devam ediyor. Belge entegrasyonu tamamlandı, ekip onayı bekliyor | G-002/G-003/G-005/G-007 ve ekip içi anlatım |
+| G-014 | Ortak model ve sözleşme belgelerinin entegrasyonu | Atanmadı | Codex (komutla) | Tamamlandı. #14 Yiğit’in talebiyle kapatıldı | G-002/G-003/G-005/G-007 |
 
 6. hafta için kapsam, teslim yolları, ayrıntılı ölçütler ve GitHub issue bağlantıları [haftalık görev belgesinde](hafta-06/README.md) tutulur. Bu panodaki özetlerle birlikte uygulanır. Bir issue'nun açılması işin başladığı veya tamamlandığı anlamına gelmez.
 
@@ -55,13 +55,13 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 ### G-002
 
 - Tasarımdaki hedef davranışı, maliyet, zaman, senaryo geçerliliği ve sonuç durumları için açık kurallar yazılmış olmalı.
-- Öneri teslimi [PR #6](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/6) ile tamamlandı. Ekip model kararları [G-014](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) kapsamında kaydedilecek.
+- Öneri teslimi [PR #6](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/6) ile tamamlandı. Güncel model ve karar durumları [ortak tasarımda](tasarim.md) kayıtlı.
 
 ### G-003
 
 - Harita/ajan/rota/kısıt ve planlayıcı sonuç biçimleri bir örnek üzerinden uyumlu olmalı.
 - Ortak A* ile iki koordinatörün giriş-çıkış beklentileri ve doğrulayıcı sınırı yazılmış olmalı.
-- Öneri teslimi [PR #7](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/7) ile tamamlandı. Nihai sözleşme incelemesi [G-014](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) kapsamında kaydedilecek.
+- Öneri teslimi [PR #7](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/7) ile tamamlandı. Sözleşme önerisi [ortak tasarıma](tasarim.md) işlendi.
 
 ### G-004
 
@@ -87,12 +87,12 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 
 - Ayrıntılı teslim ölçütleri [6. hafta görev dağılımında](hafta-06/README.md).
 - Üç algoritma, küçük bir örnek, en az iki birincil kaynak, garanti koşulları ve veri/deney tasarımına etkiler açıklanmış olmalı.
-- Araştırma belgesi PR #22 ile tamamlandı ve [ortak tasarımla](tasarim.md) eşleştirildi. Ekip model onayı G-014’te, algoritma uygulaması ayrı görevlerde izlenir.
+- Araştırma belgesi PR #22 ile tamamlandı ve [ortak tasarımla](tasarim.md) eşleştirildi. Ekip model onayı [karar kaydında](kararlar.md), algoritma uygulaması ayrı görevlerde izlenir.
 
 ### G-014
 
 - Dört teslimin S-001 örneği, R8 sınırı, koşu durumları ve sayaçlar ortak tasarımda eşleştirildi. R8 düzeltmesi [PR #26](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/26) ile ana dala girdi.
-- Kapanış için ekip model ve arayüz tercihlerini doğrulamalı, ekip içi anlatım kaydedilmeli. 7. hafta kod zinciri aşağıdaki görevlerde ayrı izlenir.
+- Yiğit’in talebiyle #14 kapatıldı. Ekip teyidi ve anlatım durumu [kapanış notlarında](hafta-06/README.md#kapanış-notları) kayıtlı. 7. hafta kod zinciri aşağıdaki görevlerde ayrı izlenir.
 
 ## Model kararları ve kod entegrasyonu
 
