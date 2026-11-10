@@ -2,6 +2,7 @@ import random
 import time
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -73,11 +74,21 @@ def test_kenar_kisiti(grid):
 def test_hedefe_konmus_ileri_zamanli_kisit_R8(grid):
     # Hedefe t=6'da kısıt var: A t=4'te varıp kalamaz, t>6'da varmalı.
     table = AgentConstraints(0, [VertexConstraint(0, (4, 2), 6)])
-    res = space_time_astar(grid, (0, 2), (4, 2), table)
+    assert space_time_astar(grid, (0, 2), (4, 2), table, t_max=6).status == YOL_YOK
+    res = space_time_astar(grid, (0, 2), (4, 2), table, t_max=7)
     assert res.status == BULUNDU
     assert res.cost == 7
     assert res.path[6] != (4, 2)
     assert follows_constraints(res.path, table)
+
+
+def test_hedefte_baslayan_ajan_ileri_zamanli_kisitta_ayrilip_doner():
+    g = Grid.from_rows([".."])
+    table = AgentConstraints(0, [VertexConstraint(0, (0, 0), 1)])
+    res = space_time_astar(g, (0, 0), (0, 0), table)
+    assert res.status == BULUNDU
+    assert res.path == [(0, 0), (1, 0), (0, 0)]
+    assert res.cost == 2
 
 
 def test_kalici_kapali_hedef_hemen_yol_yok(grid):
@@ -98,13 +109,31 @@ def test_ufuk_cok_kisaysa_yol_yok(grid):
     assert space_time_astar(grid, (0, 2), (4, 2), t_max=4).status == BULUNDU
 
 
-def test_gecmis_sure_siniri_zaman_asimi():
-    g = Grid.from_rows(["." * 32] * 32)
-    # Hedefin iki komşusunu uzun süre kapatan kısıtlar: arama çok düğüm açar.
-    blocks = AgentConstraints(0, [VertexConstraint(0, (31, 30), t) for t in range(400)]
-                              + [VertexConstraint(0, (30, 31), t) for t in range(400)])
-    res = space_time_astar(g, (0, 0), (31, 31), blocks, deadline=time.perf_counter() - 1)
-    assert res.status == ZAMAN_ASIMI
+def test_gecmis_sure_siniri_kisa_rotada_zaman_asimi():
+    g = Grid.from_rows([".."])
+    res = space_time_astar(g, (0, 0), (1, 0), deadline=time.perf_counter() - 1)
+    assert res.status == ZAMAN_ASIMI and res.path is None
+    assert (res.expanded, res.generated) == (0, 0)
+
+
+def test_sure_sinirina_ulasildiginda_kuyruktaki_hedef_dondurulmez(monkeypatch):
+    ticks = iter((0.0, 0.0, 1.0))
+    clock = SimpleNamespace(perf_counter=lambda: next(ticks))
+    monkeypatch.setattr("mapf.search.astar.time", clock)
+    g = Grid.from_rows([".."])
+    res = space_time_astar(g, (0, 0), (1, 0), deadline=1.0)
+    assert res.status == ZAMAN_ASIMI and res.path is None
+    assert (res.expanded, res.generated) == (1, 3)
+
+
+def test_sayaclar_ufuk_ve_hedef_dugumunu_ayirir():
+    g = Grid.from_rows([".."])
+    cutoff = space_time_astar(g, (0, 0), (1, 0), t_max=0)
+    assert cutoff.status == YOL_YOK
+    assert (cutoff.expanded, cutoff.generated) == (0, 1)
+    found = space_time_astar(g, (0, 0), (1, 0), t_max=1)
+    assert found.status == BULUNDU
+    assert (found.expanded, found.generated) == (1, 3)
 
 
 def test_bfs_sezgiseli_ayni_maliyet_daha_az_dugum():
