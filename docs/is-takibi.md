@@ -37,7 +37,7 @@ Dört iş alanı (ortam/doğrulama, A*/temel yöntem, CBS, deney/raporlama) orta
 | G-005 | Deney protokolü ve metrik tanımları — belge teslimi | Katkı: Yiğit ve Codex | Codex (komutla) | Tamamlandı ([PR #23](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/23)) | Protokolün uygulaması ve deney koşuları ayrı |
 | G-006 | Özel GitHub deposu ve PR çalışma düzenini kurma | İnsan ataması yok; uygulayan Codex | Atanmadı | Tamamlandı | K-002 |
 | G-007 | A*, Prioritized Planning ve CBS araştırması — belge teslimi | Belge katkısı: berkay-yalcinn | Codex (komutla) | Tamamlandı ([PR #22](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/22)) | Araştırma belgesi; ekip kararları G-014 |
-| G-014 | Ortak model ve sözleşme belgelerinin entegrasyonu | Atanmadı | Codex (komutla) | Tamamlandı. #14 Yiğit’in talebiyle kapatıldı | G-002/G-003/G-005/G-007 |
+| G-014 | Ortak model ve sözleşme belgelerinin entegrasyonu | Katkı: Yiğit, Berkay, Can (`#30`) | Codex (komutla) | Tamamlandı (#14 ve [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30)) | G-002/G-003/G-005/G-007 |
 
 6. hafta için kapsam, teslim yolları, ayrıntılı ölçütler ve GitHub issue bağlantıları [haftalık görev belgesinde](hafta-06/README.md) tutulur. Bu panodaki özetlerle birlikte uygulanır. Bir issue'nun açılması işin başladığı veya tamamlandığı anlamına gelmez.
 
@@ -92,11 +92,11 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 ### G-014
 
 - Dört teslimin S-001 örneği, R8 sınırı, koşu durumları ve sayaçlar ortak tasarımda eşleştirildi. R8 düzeltmesi [PR #26](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/26) ile ana dala girdi.
-- Yiğit’in talebiyle #14 kapatıldı. Ekip teyidi ve anlatım durumu [kapanış notlarında](hafta-06/README.md#kapanış-notları) kayıtlı. 7. hafta kod zinciri aşağıdaki görevlerde ayrı izlenir.
+- Yiğit’in talebiyle #14 kapatıldı; açık kalan ekip teyidi ve S-001 anlatım kaydı [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30) kapsamında tamamlanarak [kapanış notlarına](hafta-06/README.md#kapanış-notları) işlendi. 7. hafta kod zinciri aşağıdaki görevlerde ayrı izlenir.
 
 ## Model kararları ve kod entegrasyonu
 
-[#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) 6. haftanın tek takip kaydıdır. G-014 model ve veri sözleşmesi kararları, G-007 algoritma araştırması ve G-005 deney planı burada izlenir. Önceki #3 ve #4 kayıtları taşıma nedeniyle kapatıldı. Belge uyumu [ortak tasarımda](tasarim.md), açık ekip kararları [karar kaydında](kararlar.md). K-005, Yiğit’in kabul ettiği hedef davranışıdır ve ekip doğrulaması bekler. K-007 ve K-008 öneridir. Ortak karar oturumu ve ekip içi anlatımın tamamlandığını gösteren kayıt bulunmadı.
+[#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) 6. haftanın tek takip kaydıdır. G-014 model ve veri sözleşmesi kararları, G-007 algoritma araştırması ve G-005 deney planı burada izlenir. Önceki #3 ve #4 kayıtları taşıma nedeniyle kapatıldı. Belge uyumu [ortak tasarımda](tasarim.md), ekip kararları [karar kaydında](kararlar.md). K-005, K-007 ve K-008 kararlarının ekip teyidi ile S-001 üzerinden ortak anlatım kaydı [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30) altında tamamlandı.
 
 | Sıra | İş | Issue | PR |
 | --- | --- | --- | --- |

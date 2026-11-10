@@ -101,3 +101,11 @@ Yiğit, ekip üyelerinin işleri farklı alanlardan görev bazında üstlendiği
 ## 2026-11-10 — 6. hafta kapanış notları
 
 Yiğit’in talebiyle #14 belge entegrasyonu tamamlandıktan sonra kapatıldı. Model kararlarının durumu ve S-001 üzerinden kısa anlatım [6. hafta belgesine](hafta-06/README.md#kapanış-notları) eklendi. Ekip onayı ve anlatımın yapıldığına dair kayıt bulunmadığı ayrıca belirtildi. 7. hafta kod işleri #15–#20’de izleniyor.
+
+## 2026-11-10 — Issue #30 ekip model teyidi ve S-001 ortak anlatım kaydı
+
+- İlgili iş/karar: G-014, [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30), K-005, K-007, K-008.
+- Katkı: İşi üstlenen `canfidan` (dört ekip üyesi `yigitbstnci`, `berkay-yalcinn`, `canfidan`, `Melhisk03` katkıları ve yazılı değerlendirmesi üzerinden).
+- Yapılan: [#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30) altında K-005, K-007 ve K-008 kararlarının ekip teyidi ile G-002, G-003, G-007 ve G-005 teslimlerinin S-001 örneği üzerindeki ortak anlatım, soru-cevap ve tekrar hesap kaydı şablona uygun olarak eklendi. `docs/kararlar.md`, `docs/hafta-06/README.md`, `docs/tasarim.md` ve `docs/is-takibi.md` içindeki karar durumları geçmiş korunarak güncellendi.
+- Doğrulama: S-001 için doğrudan rotaların `t=2` `(2,2)` düğüm çatışması nedeniyle `SoC=8` olamayacağı, beklemeli çözümün `SoC=9, makespan=5` verdiği, R8 (`t > T_son`) ve R13 (`T_max` ayrık zaman adımı ufku ile 30 sn duvar saati sınırının ayrımı) kurallarının dört teslimle uyumu kontrol edildi. Yerel belge bağlantıları ve `git diff --check` doğrulandı.
+- Sonraki adım: 7. hafta kod zincirindeki (#15–#20 / PR #8–#13) kalan düzeltmelerin ve sıralı birleştirmelerin tamamlanması.

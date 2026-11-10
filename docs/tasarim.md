@@ -8,19 +8,19 @@ Bu belge [G-002 problem kurallarını](hafta-06/g-002-problem-kurallari.md), [G-
 
 ## Hareket, hedef ve maliyet
 
-- **Hedef davranışı (K-005, Yiğit'in kabul ettiği çalışma kararı).** Ajan hedefe erken uğrayabilir ve oradan ayrılabilir. Rotasını bitirdiği son varışından itibaren hedefte kalır ve hücreyi işgal eder. PP, önceden planladığı rotaları yeniden planlamaz ve onların bitişlerini kalıcı olarak rezerve eder. CBS, hedefte bekleyen ajanla olan çatışmayı da görür ve ilgili dalda yeniden planlama yapabilir.
-- **Zaman ve takip (K-007, ekip onayı bekleyen öneri).** `t=0` başlangıç konumudur. Tüm ajanlar aynı anda birer eylem yapar. Bir eylem `t → t+1` aralığında dört komşudan birine geçmek veya beklemektir. Engeller ve harita dışı hücreler geçilemez. Aynı anda aynı hücrede bulunma ve aynı adımda karşılıklı yer değiştirme yasaktır. Bir ajanın o adımda boşalttığı hücreyi diğerinin kullanması serbesttir. Plan adımları ile planlama süresi (saniye) ayrı ölçülür.
-- **Amaç ve ölçüm (K-007, ekip onayı bekleyen öneri).** Ajan maliyeti `C_i`, hedefe son kez vardığı ve oradan artık ayrılmadığı zaman adımıdır. O ana kadarki hareketler ve beklemeler birer maliyettir. Kalıcı varıştan sonraki bekleme maliyete eklenmez. Birincil amaç `SoC = Σ C_i`, ikincil raporlama metriği `makespan = max C_i` olur. [S-001](hafta-06/ortak-senaryo.md) için geçerli beklemeli rotada varışlar 5 ve 4, **SoC 9, makespan 5**.
+- **Hedef davranışı (K-005, kabul edildi — #30).** Ajan hedefe erken uğrayabilir ve oradan ayrılabilir. Rotasını bitirdiği son varışından itibaren hedefte kalır ve hücreyi işgal eder. PP, önceden planladığı rotaları yeniden planlamaz ve onların bitişlerini kalıcı olarak rezerve eder. CBS, hedefte bekleyen ajanla olan çatışmayı da görür ve ilgili dalda yeniden planlama yapabilir.
+- **Zaman ve takip (K-007, kabul edildi — #30).** `t=0` başlangıç konumudur. Tüm ajanlar aynı anda birer eylem yapar. Bir eylem `t → t+1` aralığında dört komşudan birine geçmek veya beklemektir. Engeller ve harita dışı hücreler geçilemez. Aynı anda aynı hücrede bulunma ve aynı adımda karşılıklı yer değiştirme yasaktır. Bir ajanın o adımda boşalttığı hücreyi diğerinin kullanması serbesttir. Plan adımları ile planlama süresi (saniye) ayrı ölçülür.
+- **Amaç ve ölçüm (K-007, kabul edildi — #30).** Ajan maliyeti `C_i`, hedefe son kez vardığı ve oradan artık ayrılmadığı zaman adımıdır. O ana kadarki hareketler ve beklemeler birer maliyettir. Kalıcı varıştan sonraki bekleme maliyete eklenmez. Birincil amaç `SoC = Σ C_i`, ikincil raporlama metriği `makespan = max C_i` olur. [S-001](hafta-06/ortak-senaryo.md) için geçerli beklemeli rotada varışlar 5 ve 4, **SoC 9, makespan 5**.
 
 ## Kısıtların zamanı ve arama ufku
 
 - **R8 (K-006, sınır düzeltmesi).** Düğüm kısıtı `(ajan, hücre, t)`, `path[t]` için geçerlidir. Kenar kısıtı `(ajan, kaynak, hedef, t)`, `path[t] → path[t+1]` geçişini yasaklar ve kalkış zamanıyla indekslenir. A* başlangıç düğümünü de `t=0` kısıtlarına karşı kontrol eder.
 - `T_son = last_block_time(hedef)`, o ajan için hedefteki en geç düğüm yasağı veya rezervasyon zamanıdır. Yasak `T_son` anını kapsar. Hedef testi `konum == hedef` ve **`t > T_son`** ister. Kısıt yoksa `T_son = -1`, kalıcı rezervasyon varsa `T_son = ∞` olur. Kalıcı rezervasyon `t_park` dahil sonrasını kapatır.
-- **R13 (K-007, ekip onayı bekleyen öneri).** Her iki yöntem aynı varsayılan alt seviye ufkunu kullanır. `T_max = constraints.max_time() + serbest_hücre_sayısı`; yalnızca `t ≤ T_max` durumları aranır. `max_time()` hedefe özel değildir. Boş tabloda 0, aksi hâlde tüm düğüm zamanlarının, kenar yasaklarının varış adımlarının (`t+1`) ve kalıcı rezervasyon başlangıçlarının en büyüğüdür. Sonlu bir değerdir. Alt seviye arama ufkunda yol bulamazsa `YOL_YOK`, duvar saati sınırına ulaşırsa `ZAMAN_ASIMI` döner. `YOL_YOK` çok ajanlı senaryonun çözümsüzlüğünü kanıtlamaz.
+- **R13 (K-007, kabul edildi — #30).** Her iki yöntem aynı varsayılan alt seviye ufkunu kullanır. `T_max = constraints.max_time() + serbest_hücre_sayısı`; yalnızca `t ≤ T_max` durumları aranır. `max_time()` hedefe özel değildir. Boş tabloda 0, aksi hâlde tüm düğüm zamanlarının, kenar yasaklarının varış adımlarının (`t+1`) ve kalıcı rezervasyon başlangıçlarının en büyüğüdür. Sonlu bir değerdir. Alt seviye arama ufkunda yol bulamazsa `YOL_YOK`, duvar saati sınırına ulaşırsa `ZAMAN_ASIMI` döner. `YOL_YOK` çok ajanlı senaryonun çözümsüzlüğünü kanıtlamaz.
 
 ## Veri ve bileşen sözleşmeleri
 
-[G-003](hafta-06/g-003-veri-sozlesmeleri.md) ayrıntılı imzaları ve JSON örneğini tutar. Harita biçimi ve arayüzler K-008'de ekip onayı bekleyen entegrasyon önerisi olarak kaydedildi.
+[G-003](hafta-06/g-003-veri-sozlesmeleri.md) ayrıntılı imzaları ve JSON örneğini tutar. Harita biçimi ve arayüzler K-008 ([#30](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/30)) ile kabul edildi.
 
 | Bileşen | Ortak biçim |
 | --- | --- |
