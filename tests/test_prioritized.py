@@ -1,9 +1,10 @@
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 from oracle import solve_optimal
 
-from mapf.core import Agent, Grid, Scenario, load_scenario, status
+from mapf.core import Agent, Grid, Scenario, check_scenario, load_scenario, status
 from mapf.planners import prioritized
 from mapf.validate import validate
 
@@ -38,16 +39,59 @@ def test_s003_cep_pp_sira_yuzunden_basarisiz(priority):
     # planlanan ajan doğrudan gidip karşı tarafın başlangıcına park ediyor;
     # ikinci ajan cebe zamanında giremiyor. PP'nin eksikliğinin somut örneği.
     s = scen("S-003-cep")
+    # Senaryo çözülebilir ve çözümsüz olarak etiketlenmemiş: başarısızlık PP'nin
+    # sırasından kaynaklanıyor, senaryodan değil.
+    assert check_scenario(s) == []
+    assert s.known_unsolvable is False
     assert solve_optimal(s)[0] == 11
     res = prioritized.plan(s, options={"priority": priority})
     assert res.status == status.COZUM_BULUNAMADI
+    assert res.status != status.COZUMSUZ
     assert res.plan is None
     assert res.info["failed_agent"] == priority[1]
 
 
-def test_koridor_cozum_bulunamadi():
-    res = prioritized.plan(scen("S-002-koridor"))
+def test_koridor_etiketi_pp_sonucunu_degistirmez():
+    # S-002 kanıtlı çözümsüz (known_unsolvable: true). PP bu etikete bakmaz;
+    # sonucu yine COZUM_BULUNAMADI'dir. Etiket raporda ayrıca verilir (#14).
+    s = scen("S-002-koridor")
+    assert s.known_unsolvable is True
+    assert solve_optimal(s) is None
+    res = prioritized.plan(s)
     assert res.status == status.COZUM_BULUNAMADI
+    assert res.plan is None
+
+
+def test_etiket_degisse_de_pp_sonucu_ayni():
+    # Aynı S-003 haritası known_unsolvable=True ile işaretlense bile PP aynı
+    # sonucu verir: PP'nin sonucu etiketten bağımsızdır.
+    s = scen("S-003-cep")
+    marked = replace(s, known_unsolvable=True)
+    a = prioritized.plan(s)
+    b = prioritized.plan(marked)
+    assert a.status == b.status == status.COZUM_BULUNAMADI
+    assert a.info["failed_agent"] == b.info["failed_agent"]
+
+
+SCENARIO_FILES = sorted((ROOT / "scenarios").glob("*.json"))
+
+
+@pytest.mark.parametrize("path", SCENARIO_FILES, ids=lambda p: p.stem)
+@pytest.mark.parametrize("priority", ["id", "longest_first"])
+def test_tum_senaryolarda_pp_sonucu_gecerli(path, priority):
+    # Her senaryo dosyasında: PP asla COZUMSUZ demez; çözdüyse plan bağımsız
+    # doğrulayıcıdan geçer ve maliyeti referans optimumdan küçük olamaz.
+    s = load_scenario(path)
+    res = prioritized.plan(s, options={"priority": priority})
+    assert res.status in {status.COZULDU, status.COZUM_BULUNAMADI, status.ZAMAN_ASIMI}
+    if res.status == status.COZULDU:
+        report = validate(s, res.plan)
+        assert report.valid, [v.to_dict() for v in report.violations]
+        expected = s.extra.get("expected")
+        if expected:
+            assert report.soc >= expected["optimal_soc"]
+    else:
+        assert res.plan is None
 
 
 def test_sure_siniri_asilirsa_zaman_asimi():
