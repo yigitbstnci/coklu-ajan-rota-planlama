@@ -124,3 +124,7 @@ Yiğit’in talebiyle #14 belge entegrasyonu tamamlandıktan sonra kapatıldı. 
 - Yapılan: JSON okuyucuda sayı ve kimlik dönüştürmesinden kaynaklanan sessiz kabul önlendi. Doğrudan doğrulamada biçim hataları raporlanıyor. PR tabanı `main` olarak değiştirildi ve farkın doğrulayıcı ile test dosyasından oluştuğu doğrulandı.
 - Doğrulama: `4500edf` güncel `main` ile çakışmasız birleşti. macOS, Python 3.13.2 ve pytest 9.2.0 ile 94 test geçti. S-001-K yan geçit planı SoC 8 ve makespan 5 verdi. Dört ajanlı döngü ile bozuk JSON ve doğrudan plan girdileri ayrıca sınandı.
 - Kayıt: [PR #9](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/9) `ce829bb` ile birleştirildi. Rapor sözleşmesi [G-003](hafta-06/g-003-veri-sozlesmeleri.md#bağımsız-doğrulayıcı) içinde güncellendi. Sonraki inceleme G-010 / PR #10.
+
+## 2026-11-10 — G-015 ilk terminal demosu
+
+Yiğit’in isteğiyle [#36](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/36) manuel test görevi açıldı. Talimat, PR #13’ün `cfc575d` sürümünü ayrı bir çalışma klasöründe açarak S-001’i tek ve iki ajanla kare kare gösterir. Codex macOS/Python 3.13.2 ile komutları doğruladı. Tek ajanda SoC 4 ve makespan 4, iki ajanda SoC 9 ve makespan 5 görüldü. Kullanıcı koşusunun kaydı bekliyor. Ana dal için PP’den bağımsız tek ajan kabulü #32’de ayrı izleniyor.
