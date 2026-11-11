@@ -64,7 +64,7 @@ python -m pip install pytest
 python -m pytest -q
 ```
 
-Windows'ta ortam etkinleştirme komutu `.venv\Scripts\activate` olur. G-013 entegrasyonunda macOS/Python 3.13.2 ile 515 test geçti.
+Windows PowerShell kullanırken sanal ortamı `.\.venv\Scripts\Activate.ps1` ile etkinleştir veya testleri doğrudan `.\.venv\Scripts\python.exe -m pytest -q` komutuyla çalıştır. G-013 entegrasyonunda macOS/Python 3.13.2 ile 515 test geçti.
 
 ### Tek ajanlı bir senaryoyu çalıştırmak
 
