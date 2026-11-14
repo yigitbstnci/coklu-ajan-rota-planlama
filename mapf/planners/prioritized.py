@@ -70,10 +70,11 @@ def plan(scenario: Scenario, time_limit_s: float = 30.0, options: dict[str, Any]
     stats = {"low_level_expanded": 0, "low_level_generated": 0, "low_level_calls": 0, "high_level_nodes": None}
     info: dict[str, Any] = {"priority_order": order, "failed_agent": None}
 
-    def finish(result_status, result_plan):
-        stats["runtime_s"] = time.perf_counter() - started
+    def finish(result_status, result_plan, finished_at):
+        stats["runtime_s"] = finished_at - started
         return PlannerResult(result_status, result_plan, stats, info)
 
+    finished_at = time.perf_counter()
     for agent_id in order:
         agent = agents[agent_id]
         res = space_time_astar(
@@ -89,14 +90,19 @@ def plan(scenario: Scenario, time_limit_s: float = 30.0, options: dict[str, Any]
         stats["low_level_expanded"] += res.expanded
         stats["low_level_generated"] += res.generated
 
-        if res.status == ZAMAN_ASIMI or time.perf_counter() > deadline:
+        finished_at = time.perf_counter()
+        if res.status == ZAMAN_ASIMI or finished_at >= deadline:
             info["failed_agent"] = agent_id
-            return finish(status.ZAMAN_ASIMI, None)
+            return finish(status.ZAMAN_ASIMI, None, finished_at)
         if res.status != BULUNDU:
             info["failed_agent"] = agent_id
-            return finish(status.COZUM_BULUNAMADI, None)
+            return finish(status.COZUM_BULUNAMADI, None, finished_at)
 
-        plan_[agent_id] = res.path
         table.add_path(res.path)
+        plan_[agent_id] = res.path
+        finished_at = time.perf_counter()
+        if finished_at >= deadline:
+            info["failed_agent"] = agent_id
+            return finish(status.ZAMAN_ASIMI, None, finished_at)
 
-    return finish(status.COZULDU, plan_)
+    return finish(status.COZULDU, plan_, finished_at)
