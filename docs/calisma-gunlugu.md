@@ -176,3 +176,11 @@ Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi
 - Her issue'da amaç, mevcut başlangıç, yapılacaklar, dosya kapsamı, bağımlılıklar, somut kabul koşulları ve kapsam dışı işler yazıldı; birbirlerine bağlandı. Üretici/çalıştırıcı için manifest alanları, pilot/ana ayrımı ve durum/sayaç kuralları tanımlandı.
 - Doğrulama: GitHub issue içerikleri ve açık durumları geri okunarak kontrol edildi; görevler yalnızca planlandı. Kod, deney veya yeni algoritma testi yapılmadı. G-005'teki 6+54 koşu ve 0 bekleme cebi korundu; 8. hafta vize olarak bırakıldı.
 - Sonraki adım: Ekip üyeleri birer işi issue üzerinde üstlensin; güncel main'den görev dalları açılsın. G-019 gerçek manifestle kapanışta G-018'i bekler, CBS gerçek pilot entegrasyonu 10. haftaya kalır.
+
+## 2026-11-16 — G-016 ve G-017 inceleme ve entegrasyonu
+
+- Katkı: Melhisk03, #50'de PP süre sınırı düzeltmesi/testlerini ve #51'de temel CBS'yi teslim etti. Yiğit'in komutuyla Codex issue kabul koşullarını, kodu, testleri ve teslim notlarını inceledi; insan sorumlusu atamadı.
+- Doğrulama: Güncel main ile #50'de 523, #51'de 532, iki PR birlikteyken 540 test geçti. Gerçek main'de birleşme sonrasında da 540 test geçti. Ortam, commit/ağaç kimlikleri, tohum/CLI sonuçları ve PR değerlendirme bağlantıları [entegrasyon kanıtında](is-takibi.md#9-hafta--ilk-entegrasyon-kanıtı). Kabulü engelleyen bulgu yoktu.
+- Yapılan: İncelenen commit kimlikleriyle #50 (`63f1603`), sonra #51 (`f85fd66`) normal PR akışıyla birleştirildi. Son ağacın sınanan birleşik ağaçla eşitliği doğrulandı. #44 ve #45 kapandı. Ayrı insan onayı veya CI sonucu uydurulmadı; repo korumaları değiştirilmedi.
+- Kayıtlar: Görev panosu, CBS çalıştırma bilgileri, teknik tasarım ve algoritma doğrulamasını ana deneylerden ayıran deney kaydı güncellendi. Uygulama koduna inceleme sırasında ek değişiklik yapılmadı.
+- Sonraki adım: Açık G-018 / #46 ve G-019 / #47 teslimleri. 9. hafta tümüyle kapanmadı; geniş CBS doğrulaması/ortak pilot 10. hafta, ana deneyler 11. hafta kapsamında.
