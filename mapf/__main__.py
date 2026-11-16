@@ -5,9 +5,10 @@
     python -m mapf scenarios/S-001.json --agents 1 --frames   # B ajanı, her zaman adımı
     python -m mapf scenarios/S-001.json --agents 0 --json sonuc.json
     python -m mapf scenarios/S-001.json --planner pp --frames
+    python -m mapf scenarios/S-001.json --planner cbs --frames
 
 Varsayılan tek ajan yolu için ``--agents`` ile bir ajan seçilebilir.
-Birden çok ajanı birlikte planlamak için ``--planner pp`` kullanılır.
+Birden çok ajanı birlikte planlamak için ``--planner pp`` veya ``--planner cbs`` kullanılır.
 
 Çıkış kodu: 0 = koşu tamamlandı (COZULDU, COZUM_BULUNAMADI, ZAMAN_ASIMI);
 1 = GECERSIZ_SENARYO, GECERSIZ_CIKTI veya HATA; 2 = dosya/argüman hatası.
@@ -130,6 +131,11 @@ def render(scenario: Scenario, result: RunResult, options: dict, frames: bool = 
             f"  Planlama süresi: {s.get('runtime_s', 0) * 1000:.2f} ms, A* çağrısı: {s.get('low_level_calls', 0)}, "
             f"genişletilen düğüm: {s.get('low_level_expanded', 0)}"
         )
+        if s.get("high_level_nodes") is not None:
+            tree_stats = f"  Kısıt ağacı: genişletilen {s['high_level_nodes']}"
+            if "high_level_generated" in s:
+                tree_stats += f", üretilen {s['high_level_generated']}"
+            out.append(tree_stats)
         if pr.info.get("failed_agent") is not None:
             failed = next(a for a in scenario.agents if a.id == pr.info["failed_agent"])
             label = "Süre dolduğunda planlanan ajan" if pr.status == status.ZAMAN_ASIMI else "Yol bulunamayan ajan"
