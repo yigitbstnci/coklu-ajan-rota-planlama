@@ -158,12 +158,12 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 
 ## 9. hafta — dört paralel görev
 
-7. haftanın tamamlanan bileşenleri yeniden yapılmayacak. 8. hafta vizeye ayrılmıştır; aşağıdaki işler 9. haftanın planıdır, başlamış veya atanmış sayılmaz. Kullanıcı dört ayrı görev ve issue bazında ayrıntılı kabul koşulları istedi.
+7. haftanın tamamlanan bileşenleri yeniden yapılmayacak. 8. hafta vizeye ayrılmıştır. Kullanıcının istediği dört ayrı görevin güncel durumu aşağıdadır; G-016 ve G-017 teslimleri 16 Kasım 2026'da doğrulanıp birleştirildi. Diğer işlerin başlamış veya atanmış olduğu varsayılmıyor.
 
 | İş | Sorumlu | Durum | Teslim ve kabul koşulları |
 | --- | --- | --- | --- |
-| G-016 · PP sağlamlık testleri ve hata düzeltmeleri | Atanmadı | Bekliyor | [#44](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/44) |
-| G-017 · Ortak A* üzerinde temel CBS sürümü | Atanmadı | Bekliyor | [#45](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/45) |
+| G-016 · PP sağlamlık testleri ve hata düzeltmeleri | Atanmadı; PR katkısı: Melhisk03 | Tamamlandı; Codex komutla inceledi | [#44](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/44), [PR #50](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/50) |
+| G-017 · Ortak A* üzerinde temel CBS sürümü | Atanmadı; PR katkısı: Melhisk03 | Tamamlandı; Codex komutla inceledi | [#45](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/45), [PR #51](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/51) |
 | G-018 · Tekrarlanabilir deney haritaları ve senaryo kümesi | Atanmadı | Bekliyor | [#46](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/46) |
 | G-019 · Deney çalıştırıcısı ve ham sonuç kayıt altyapısı | Atanmadı | Bekliyor | [#47](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/47) |
 
@@ -175,6 +175,14 @@ Ayrıntılı kapsam ve kabul koşulları yukarıdaki issue'lardadır; burada tek
 - Dosya ve ortak arayüz sınırları issue'larda belirtilmiştir: CBS planlayıcı kayıt tablosunu, harita görevi üretici/manifesti, deney görevi sonuç dosyalarını yönetir. Diğer görevler ortak dosyaları eşzamanlı değiştirmez.
 
 Hafta çıkışı: PP için genişletilmiş doğrulama kanıtı, küçük örneklerde çalışan temel CBS, tekrar üretilebilir 27 ana senaryo ve PP ile doğrulanmış deney kayıt altyapısı. Tam performans karşılaştırması bu hafta tamamlanmış sayılmaz.
+
+### 9. hafta — ilk entegrasyon kanıtı
+
+- **G-016 / #44 tamamlandı.** Melhisk03'ün [PR #50](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/50) tesliminde incelenen commit `158ce9b`, birleşme `63f1603`. PP rezervasyon sırasında süre dolunca plansız `ZAMAN_ASIMI` döndürüyor. Güncel main ile 523 test geçti. Davranış tablosu, 60 sabit tohumun üretimi ve 57 geçerli planın referans karşılaştırması [teslim notunda](hafta-09/g-016-pp-dogrulama.md). PP'nin 36/39/41 tohumlarında plan bulamaması çözümsüzlük kanıtı değildir.
+- **G-017 / #45 tamamlandı.** Melhisk03'ün [PR #51](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/51) tesliminde incelenen commit `eaf4f68`, birleşme `f85fd66`. Güncel main ile tek başına 532 test geçti. CBS'nin S-001 / S-001-K / S-003-cep SoC değerleri 9 / 8 / 11; Manhattan ve BFS sonuçları referans optimumlarla eşleşti ve bağımsız doğrulandı. Çatışma türleri, hedef işgali, başlangıç=hedef, dal yalıtımı ve ortak süre sınırı [teslim notunda](hafta-09/g-017-cbs-ilk-surum.md).
+- **Birleşik doğrulama:** macOS 27.2.1, Apple M3, Python 3.13.2, pytest 9.2.0. `python -m pytest -q -s` ile iki PR'ın birleşik ağacında 540 test geçti; birleşme sonrası gerçek main `f85fd66` üzerinde `python -m pytest -q` ile yine 540 test geçti. Main'in Git ağaç kimliği, önceden sınanan birleşik ağaçla aynı: `4e0f3919049619df8579565f8e61900a312d40fa`. Çakışma ve `git diff --check` hatası yok.
+- **CLI doğrulaması:** [README komutları](../README.md#çalıştırma) ile tek ajan (SoC 4 / makespan 4), PP (9 / 5), CBS (9 / 5), CBS BFS/kare/JSON ve S-001-K / S-003-cep çalıştırmaları doğrulandı. S-001 CBS sayaçları 4 A* çağrısı, 18 alt seviye genişletme, 1 üst seviye genişletme ve 3 üst seviye üretme. Koridorda CBS 0,05 saniyede, PP sıfır sınırla plansız/maliyetsiz `ZAMAN_ASIMI` verdi; etiket ayrı kaldı. PP varsayılan sınırda koridor ve cep örneklerinde `COZUM_BULUNAMADI` verdi; üst seviye sayacı `None`.
+- **İnceleme ve sınır:** Yiğit'in komutuyla Codex değerlendirdi; ayrı insan onayı olarak sunulmaz. Zorunlu ayrı onay ve CI kontrolü tanımlı değildi; sonuçlar yerel doğrulamadır. İnceleme kanıtları [#50 değerlendirmesinde](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/50#pullrequestreview-5926063747) ve [#51 değerlendirmesinde](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/51#pullrequestreview-5926072635). #44 ve #45 kapandı. G-018 / #46 ile G-019 / #47 açık; haftanın tamamlandığı veya pilot/ana deneylerin yapıldığı anlamına gelmez.
 
 ## Yeni iş kaydı
 
