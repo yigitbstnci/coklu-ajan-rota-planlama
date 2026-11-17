@@ -13,3 +13,6 @@ htmlcov/
 .env.*
 !.env.example
 .idea/
+
+# G-019 deney çıktıları (ham sonuçlar repoya gelişigüzel eklenmez)
+deney-ciktilari/
