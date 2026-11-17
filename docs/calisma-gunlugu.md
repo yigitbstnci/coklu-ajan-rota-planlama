@@ -184,3 +184,11 @@ Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi
 - Yapılan: İncelenen commit kimlikleriyle #50 (`63f1603`), sonra #51 (`f85fd66`) normal PR akışıyla birleştirildi. Son ağacın sınanan birleşik ağaçla eşitliği doğrulandı. #44 ve #45 kapandı. Ayrı insan onayı veya CI sonucu uydurulmadı; repo korumaları değiştirilmedi.
 - Kayıtlar: Görev panosu, CBS çalıştırma bilgileri, teknik tasarım ve algoritma doğrulamasını ana deneylerden ayıran deney kaydı güncellendi. Uygulama koduna inceleme sırasında ek değişiklik yapılmadı.
 - Sonraki adım: Açık G-018 / #46 ve G-019 / #47 teslimleri. 9. hafta tümüyle kapanmadı; geniş CBS doğrulaması/ortak pilot 10. hafta, ana deneyler 11. hafta kapsamında.
+
+## 2026-11-18 — G-018 ve G-019 inceleme ve entegrasyonu
+
+- Katkı: Berkay, #53'te harita üreticisini/27 senaryoyu, #54'te deney kayıt altyapısını teslim etti. Kullanıcı komutuyla Codex issue kabul koşullarını kod, test ve belgelerle karşılaştırdı. Kullanıcı, iki PR'daki açık ortak kayıt maddesinin entegrasyonda bize ait olduğunu teyit etti.
+- Yapılan: İncelenen commit'lerle önce #53 (`de6a34f`), ardından #54 (`a99739c`) birleştirildi. Ortak algoritmalar ve PR uygulama içeriği incelemede değiştirilmedi. GitHub korumaları korundu; değerlendirme bağımsız insan onayı olarak sunulmadı.
+- Doğrulama: #53'te 632, #54'te 567 test geçti ve manifesti bekleyen bir test atlandı. Birlikte ve gerçek main'de 660 test geçti, atlanan kalmadı. Yeniden üretim ve 60 koşuluk dry-run doğrulandı. Ortam/commit/ağaç ve inceleme bağlantıları [teknik kabul kaydında](is-takibi.md#9-hafta--ikinci-entegrasyon-kanıtı); gerçek PP çıktıları ve kayıt tutarlılığı [D-001'de](deneyler.md#d-001--g-019-pp-kayıt-altyapısı-doğrulaması). Test ortamı metadata ile CPython 3.13.0 olarak teyit edilerek inceleme notlarındaki önceki sürüm ifadesi düzeltildi.
+- Ortak kayıtlar: README komutları, görev durumları/sorumluları, teknik tasarım, bu günlük ve D-001 güncellendi. Eski deney çıktıları ezilmedi; yerel ham doğrulama çıktıları `.gitignore` kapsamındaki dizinde tutuldu.
+- Sonraki adım: Haftalık ekip anlatımı teyidi ve 10. haftanın geniş CBS doğrulaması/iki yöntemli pilot entegrasyonu. Ana deney/analiz 11. hafta kapsamındadır; bu incelemede yürütülmedi.

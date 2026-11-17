@@ -158,14 +158,14 @@ Planın yayın ve birleştirme kaydı [PR #5](https://github.com/yigitbstnci/cok
 
 ## 9. hafta — dört paralel görev
 
-7. haftanın tamamlanan bileşenleri yeniden yapılmayacak. 8. hafta vizeye ayrılmıştır. Kullanıcının istediği dört ayrı görevin güncel durumu aşağıdadır; G-016 ve G-017 teslimleri 16 Kasım 2026'da doğrulanıp birleştirildi. Diğer işlerin başlamış veya atanmış olduğu varsayılmıyor.
+7. haftanın tamamlanan bileşenleri yeniden yapılmayacak. 8. hafta vizeye ayrılmıştır. Kullanıcının istediği dört ayrı görevin güncel durumu aşağıdadır; G-016/G-017 teslimleri 16 Kasım, G-018/G-019 teslimleri 18 Kasım 2026'da doğrulanıp birleştirildi. Dört işin teknik kabulü tamamlandı; bu haftanın ekip içi anlatımının yapıldığı teyit edilmedi.
 
 | İş | Sorumlu | Durum | Teslim ve kabul koşulları |
 | --- | --- | --- | --- |
 | G-016 · PP sağlamlık testleri ve hata düzeltmeleri | Atanmadı; PR katkısı: Melhisk03 | Tamamlandı; Codex komutla inceledi | [#44](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/44), [PR #50](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/50) |
 | G-017 · Ortak A* üzerinde temel CBS sürümü | Atanmadı; PR katkısı: Melhisk03 | Tamamlandı; Codex komutla inceledi | [#45](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/45), [PR #51](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/51) |
-| G-018 · Tekrarlanabilir deney haritaları ve senaryo kümesi | Atanmadı | Bekliyor | [#46](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/46) |
-| G-019 · Deney çalıştırıcısı ve ham sonuç kayıt altyapısı | Atanmadı | Bekliyor | [#47](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/47) |
+| G-018 · Tekrarlanabilir deney haritaları ve senaryo kümesi | berkay-yalcinn | Tamamlandı; Codex komutla inceledi | [#46](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/46), [PR #53](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/53) |
+| G-019 · Deney çalıştırıcısı ve ham sonuç kayıt altyapısı | berkay-yalcinn | Tamamlandı; Codex komutla inceledi | [#47](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/47), [PR #54](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/54) |
 
 Ayrıntılı kapsam ve kabul koşulları yukarıdaki issue'lardadır; burada tekrar edilmez. Dört kişi birer iş üstlenebilir; tek sorumlu issue üzerinde kaydedilir. İnceleme Agents tarafından kullanıcı komutuyla, birleştirme mevcut yetki kurallarıyla yapılır.
 
@@ -183,6 +183,14 @@ Hafta çıkışı: PP için genişletilmiş doğrulama kanıtı, küçük örnek
 - **Birleşik doğrulama:** macOS 27.2.1, Apple M3, Python 3.13.2, pytest 9.2.0. `python -m pytest -q -s` ile iki PR'ın birleşik ağacında 540 test geçti; birleşme sonrası gerçek main `f85fd66` üzerinde `python -m pytest -q` ile yine 540 test geçti. Main'in Git ağaç kimliği, önceden sınanan birleşik ağaçla aynı: `4e0f3919049619df8579565f8e61900a312d40fa`. Çakışma ve `git diff --check` hatası yok.
 - **CLI doğrulaması:** [README komutları](../README.md#çalıştırma) ile tek ajan (SoC 4 / makespan 4), PP (9 / 5), CBS (9 / 5), CBS BFS/kare/JSON ve S-001-K / S-003-cep çalıştırmaları doğrulandı. S-001 CBS sayaçları 4 A* çağrısı, 18 alt seviye genişletme, 1 üst seviye genişletme ve 3 üst seviye üretme. Koridorda CBS 0,05 saniyede, PP sıfır sınırla plansız/maliyetsiz `ZAMAN_ASIMI` verdi; etiket ayrı kaldı. PP varsayılan sınırda koridor ve cep örneklerinde `COZUM_BULUNAMADI` verdi; üst seviye sayacı `None`.
 - **İnceleme ve sınır:** Yiğit'in komutuyla Codex değerlendirdi; ayrı insan onayı olarak sunulmaz. Zorunlu ayrı onay ve CI kontrolü tanımlı değildi; sonuçlar yerel doğrulamadır. İnceleme kanıtları [#50 değerlendirmesinde](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/50#pullrequestreview-5926063747) ve [#51 değerlendirmesinde](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/51#pullrequestreview-5926072635). #44 ve #45 kapandı. G-018 / #46 ile G-019 / #47 açık; haftanın tamamlandığı veya pilot/ana deneylerin yapıldığı anlamına gelmez.
+
+### 9. hafta — ikinci entegrasyon kanıtı
+
+- **G-018 / #46 tamamlandı.** Berkay'ın [PR #53](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/53) tesliminde incelenen commit `5cd0712`, birleşme `de6a34f`. Güncel main `d9c86d5` ile 632 test geçti. `python scripts/generate_scenarios.py --check` macOS'ta da 27 senaryo ve manifestin kayıtlı içerikle bayt bayt aynı olduğunu doğruladı. Geometri, yerleşim, hash, üretim denemesi sınırı ve tekrar üretim kanıtları [teslim notunda](hafta-09/g-018-harita-uretimi.md).
+- **G-019 / #47 tamamlandı.** Berkay'ın [PR #54](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/54) tesliminde incelenen commit `900f626`, birleşme `a99739c`. Tek başına 567 test geçti; gerçek G-018 manifestini bekleyen bir test atlandı. İki PR birleşince gerçek manifest testi de geçti: `python -m pytest -q` ile 660 test, atlanan yok. [Kayıt ve ölçüm sözleşmeleri](hafta-09/g-019-deney-altyapisi.md).
+- **Birleşik doğrulama:** macOS 27.2.1, Apple M3, CPython 3.13.0 ve pytest 9.2.0. Birleşme sonrası gerçek main `a99739c` üzerinde de 660 test geçti. Son Git ağacı önceden sınanan ağaçla aynı: `0b44cd06c881b5e40d61f76f5e93e6576f61f208`. Çakışma ve biçim hatası yok. Gerçek manifestle CLI dry-run 60 benzersiz koşu (6 pilot + 54 ana) üretti; yöntem eşleri aynı yol/hash'i kullanıyor ve S-003-cep matriste yok.
+- **Gerçek CLI ve kalan kapsam:** Temiz main'de üç PP doğrulama koşusu, ham kayıt tutarlılığı ve eski dosyayı ezmeme [D-001](deneyler.md#d-001--g-019-pp-kayıt-altyapısı-doğrulaması) kapsamında doğrulandı. Tam iki yöntemli pilot 10. hafta, ana deneyler 11. hafta kapsamındadır; bu kabul bunların yapıldığını göstermez.
+- **İnceleme ve ortak kayıtlar:** [#53 değerlendirmesi](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/53#pullrequestreview-5947354350), [#54 değerlendirmesi](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/54#pullrequestreview-5947366905). Kullanıcı komutuyla Codex değerlendirdi; ayrı insan onayı değildir. Zorunlu ayrı onay veya CI kontrolü tanımlı değildi; sonuçlar yereldir. İki PR'daki açık ortak kayıt maddeleri repo düzeni ve kullanıcı teyidine uygun olarak entegrasyonda tamamlandı. Berkay'ın sorumluluğu GitHub ataması ve üstlenme yorumlarından doğrulandı.
 
 ## Yeni iş kaydı
 
