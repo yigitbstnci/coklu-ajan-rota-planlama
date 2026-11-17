@@ -1,6 +1,6 @@
 # Deney Kayıtları
 
-Henüz pilot veya ana karşılaştırma deneyi yapılmadı. Bu belge deney protokolünü ve gerçekleştirilen deney koşularının kayıtlarını tutacak. Planlanan ve gerçekleşen koşular ayrı izlenir.
+Henüz iki yöntemli tam pilot veya ana karşılaştırma deneyi yapılmadı. Bu belge deney protokolünü ve gerçekleştirilen deney koşularının kayıtlarını tutar. Planlanan ve gerçekleşen koşular ayrı izlenir.
 
 ## Güncel protokol
 
@@ -28,4 +28,29 @@ G-016'nın 60 sabit tohumlu küçük senaryo taraması ve G-017'nin referans ç�
 
 ## Gerçekleştirilen deneyler
 
-Henüz kayıt yok. Gerçek koşu yapılmadan D-... kimliğiyle sonuç kaydı oluşturma.
+Henüz tam pilot veya ana karşılaştırma kaydı yok. Aşağıdaki gerçek küçük koşu, G-019 kayıt altyapısının kabul doğrulamasıdır.
+
+### D-001 — G-019 PP kayıt altyapısı doğrulaması
+
+- **Tarih ve yapan:** 18 Kasım 2026, Yiğit'in inceleme komutuyla Codex. Amaç PP koşularının ortak runner üzerinden çalışmasını ve JSON/CSV/metadata kayıtlarının aynı sonucu taşımasını doğrulamak; yöntemlerin performansını karşılaştırmak değil.
+- **Görev/karar:** G-019 / #47; G-005 durum, süre ve metrik protokolü; K-009. Kod: temiz `main` commit `a99739c8ec750a5bf9a48558b9ad4e921370858f`, kirli alan `false`. PP ve ortak A* bu commit'in sürümüdür.
+- **Ortam:** macOS 27.2.1 arm64, Apple M3, 8 mantıksal çekirdek, 17.179.869.184 bayt RAM (16 GiB), CPython 3.13.0, pytest 9.2.0. `mapf` kurulu paket olarak bulunamadı; metadata `packages.mapf: null`, `missing: ["packages.mapf"]` ve pyproject sürümü `0.1.0` kaydetti. Eksik bilgi tahmin edilmedi.
+- **Ayarlar:** Yalnızca PP, Manhattan sezgiseli, ajan kimliği sırası, koşu başına 30 saniye; tek makinede sırayla. Her senaryo bir kez çalıştı. Üç elle hazırlanmış pilot dosyası kullanıldı; yeni rastgele üretim veya tohum yok. Harita/başlangıç/hedefler aşağıdaki sürümlü dosyalardadır; tam SHA-256 değerleri her ham kaydın `spec` alanında ve CSV'de tutulur.
+
+| Senaryo | Kaynak (depo kökünden) | Durum | SoC | Makespan | `known_unsolvable` |
+| --- | --- | --- | ---: | ---: | --- |
+| S-001 | `scenarios/S-001.json` | COZULDU | 9 | 5 | false |
+| S-001-K | `scenarios/S-001-K.json` | COZULDU | 8 | 5 | false |
+| S-002-koridor | `scenarios/S-002-koridor.json` | COZUM_BULUNAMADI | boş | boş | true |
+
+Depo kökünde pytest kurulu aynı yorumlayıcıyla kullanılan komutlar (`python`, bu koşuda `/tmp/mapf-review-venv-20261116/bin/python`):
+
+```sh
+python scripts/run_experiments.py --group pilot --methods pp --out deney-ciktilari/g019-kabul-20261118-pp
+python scripts/run_experiments.py --verify deney-ciktilari/g019-kabul-20261118-pp
+```
+
+- **Ham sonuç:** Yerelde depo kökünde `deney-ciktilari/g019-kabul-20261118-pp/`: `metadata.json`, `summary.csv`, `runs/pilot-S-001-pp.json`, `runs/pilot-S-001-K-pp.json`, `runs/pilot-S-002-koridor-pp.json`. Dizin Git tarafından yok sayılır; ham dosyalar bu kabul kaydıyla birlikte yerelde saklandı, ekip klonuna otomatik gelmez. Yeniden üretimde yeni/boş çıktı dizini kullanılmalı.
+- **Doğrulama:** `--verify` tutarlı sonucu verdi. İki başarılı ham plan ayrıca bağımsız `validate` ile tekrar denetlendi; maliyetler eşleşti. S-002'nin koşu durumu PP'nin gerçek sonucu olarak kaldı, etiketten türetilmedi. Plan/maliyet alanları boş, bütün PP üst seviye sayaçları CSV'de boştu. Planlama süresi `stats.runtime_s` ile aynı; runner ve dış süreler ayrı kaydedildi.
+- **Üzerine yazmama:** İlk komut aynı dizinle tekrar denendi; çıkış 1 ve dolu dizin hatası alındı. Önceki beş dosyanın baytları değişmedi. Bu reddedilen deneme ek deney koşusu değildir.
+- **Sonuç/sınır:** Üç geçerli girdinin ikisi doğrulanmış çözüldü, biri çözüm bulunamadı; oran 2/3, geçersiz girdi ve timeout yok. Bu üçlü bir genel başarı/performans tahmini değildir. CBS bu kayıtta koşturulmadı; eşleşmiş maliyet karşılaştırması yok. Süreler ham dosyalarda saniye cinsindedir ve makineye özgüdür. Tam iki yöntemli pilot 10., ana deney 11. hafta kapsamında kalır.
