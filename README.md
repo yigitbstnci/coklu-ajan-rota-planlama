@@ -17,6 +17,7 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 - 6. haftanın dört belge teslimi ve [ortak tasarım](docs/tasarim.md) ana dalda. [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) Yiğit’in talebiyle kapatıldı. [6. hafta kapanış notları](docs/hafta-06/README.md#kapanış-notları) ekip teyidi ve anlatım durumunu kaydeder.
 - 7. hafta teknik teslimler, manuel demo ve ekip içi anlatımla [tamamlandı](docs/is-takibi.md#7-hafta-kapanışı). Tek ajan için doğrudan uzay-zaman A*, çok ajan için öncelikli planlama (PP) kullanılabilir. Her iki yolda da rota bağımsız doğrulamadan geçer.
 - 9. haftanın dört teknik teslimi ana dalda: [PP ve CBS](docs/is-takibi.md#9-hafta--ilk-entegrasyon-kanıtı), [27 senaryo ve deney kayıt altyapısı](docs/is-takibi.md#9-hafta--ikinci-entegrasyon-kanıtı). Teknik kabul tamamlandı; haftalık ekip anlatımının yapıldığı teyit edilmedi. İki yöntemli pilot ve ana karşılaştırma sonraki haftaların kapsamındadır.
+- 10. haftanın [CBS doğrulaması ve altı pilot koşusunun teslimi](docs/is-takibi.md#10-hafta--g-021-ve-g-020-kabulü) ana dalda. [Pilotun ham kanıtları](docs/hafta-10/kanit/g-020-pilot/) ekipçe erişilebilir; bağımsız G-022 denetimi ve G-023 değerlendirmesi açık. Ana 54 deney yürütülmedi.
 
 ## Dört kişilik çalışma düzeni
 
@@ -65,7 +66,7 @@ python -m pip install pytest
 python -m pytest -q
 ```
 
-Windows'ta ortam etkinleştirme komutu `.venv\Scripts\activate` olur. Son G-018/G-019 entegrasyonunda macOS/Python 3.13.0 ile 660 test geçti, atlanan test yok; [doğrulama kaydı](docs/is-takibi.md#9-hafta--ikinci-entegrasyon-kanıtı).
+Windows'ta ortam etkinleştirme komutu `.venv\Scripts\activate` olur. Son G-021 incelemesinde macOS/Python 3.13.0 ile 696 test geçti, atlanan test yok; [doğrulama kaydı](docs/is-takibi.md#10-hafta--g-021-ve-g-020-kabulü).
 
 ### Tek ajanlı bir senaryoyu çalıştırmak
 
@@ -145,6 +146,14 @@ python scripts/run_experiments.py --verify deney-ciktilari/pp-dogrulama
 ```
 
 İlk komut kayıtlı 27 senaryoyu ve manifesti yeniden üretimle bayt bayt karşılaştırır. İkinci komut koşuları yürütmeden 6 pilot + 54 ana = 60 koşuyu listeler. Son iki komut yalnızca üç PP doğrulama koşusu yapar ve ham JSON/CSV/metadata bağlantılarını denetler. Çıktı dizini boş veya yeni olmalıdır; önceki sonuçlar ezilmez. Varsayılan Manhattan, PP kimlik sırası ve 30 saniye sınırı G-005'e uygundur. [Üretim kuralları](docs/hafta-09/g-018-harita-uretimi.md), [çalıştırıcı seçenekleri](docs/hafta-09/g-019-deney-altyapisi.md), [gerçek küçük doğrulama kaydı](docs/deneyler.md#d-001--g-019-pp-kayıt-altyapısı-doğrulaması). Bu kontrol tam iki yöntemli pilot veya ana deney değildir.
+
+G-020'nin tamamlanan altı koşuluk teslimini yeniden koşturmadan kontrol etmek için:
+
+```sh
+python scripts/run_experiments.py --verify docs/hafta-10/kanit/g-020-pilot
+```
+
+Üretim sürümü, ayarlar ve gerçek komutlar [pilot teslim notunda](docs/hafta-10/g-020-iki-yontemli-pilot.md), deney kaydı [D-002'de](docs/deneyler.md#d-002--g-020-altı-koşuluk-pilot-teslimi). G-020 üretim/teslim kabulü, G-022'nin bağımsız kabulünün yerine geçmez.
 
 | Yol | İçerik |
 | --- | --- |
