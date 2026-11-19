@@ -1,6 +1,6 @@
 # Deney Kayıtları
 
-Henüz iki yöntemli tam pilot veya ana karşılaştırma deneyi yapılmadı. Bu belge deney protokolünü ve gerçekleştirilen deney koşularının kayıtlarını tutar. Planlanan ve gerçekleşen koşular ayrı izlenir.
+Altı koşuluk iki yöntemli pilotun üretim/ham kayıt teslimi [D-002](#d-002--g-020-altı-koşuluk-pilot-teslimi) ile mevcut. Bağımsız G-022 denetimi ve G-023 değerlendirmesi açık; 54 ana karşılaştırma koşusu yürütülmedi. Bu belge planlanan ve gerçekleşen koşuları ayrı izler.
 
 ## Güncel protokol
 
@@ -28,7 +28,7 @@ G-016'nın 60 sabit tohumlu küçük senaryo taraması ve G-017'nin referans ç�
 
 ## Gerçekleştirilen deneyler
 
-Henüz tam pilot veya ana karşılaştırma kaydı yok. Aşağıdaki gerçek küçük koşu, G-019 kayıt altyapısının kabul doğrulamasıdır.
+D-001, G-019 kayıt altyapısının küçük PP doğrulamasıdır. D-002, sonraki altı koşuluk gerçek pilot teslimidir; eski ve yeni sonuçlar aynı kabul kümesinde karıştırılmaz.
 
 ### D-001 — G-019 PP kayıt altyapısı doğrulaması
 
@@ -54,3 +54,11 @@ python scripts/run_experiments.py --verify deney-ciktilari/g019-kabul-20261118-p
 - **Doğrulama:** `--verify` tutarlı sonucu verdi. İki başarılı ham plan ayrıca bağımsız `validate` ile tekrar denetlendi; maliyetler eşleşti. S-002'nin koşu durumu PP'nin gerçek sonucu olarak kaldı, etiketten türetilmedi. Plan/maliyet alanları boş, bütün PP üst seviye sayaçları CSV'de boştu. Planlama süresi `stats.runtime_s` ile aynı; runner ve dış süreler ayrı kaydedildi.
 - **Üzerine yazmama:** İlk komut aynı dizinle tekrar denendi; çıkış 1 ve dolu dizin hatası alındı. Önceki beş dosyanın baytları değişmedi. Bu reddedilen deneme ek deney koşusu değildir.
 - **Sonuç/sınır:** Üç geçerli girdinin ikisi doğrulanmış çözüldü, biri çözüm bulunamadı; oran 2/3, geçersiz girdi ve timeout yok. Bu üçlü bir genel başarı/performans tahmini değildir. CBS bu kayıtta koşturulmadı; eşleşmiş maliyet karşılaştırması yok. Süreler ham dosyalarda saniye cinsindedir ve makineye özgüdür. Tam iki yöntemli pilot 10., ana deney 11. hafta kapsamında kalır.
+
+### D-002 — G-020 altı koşuluk pilot teslimi
+
+- **Üretim ve sürüm:** `yigitbstnci` hesabından [PR #61](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/61) ile teslim edildi; Codex 20 Kasım 2026'da kullanıcı komutuyla kabul incelemesini yaptı. Nihai koşular Türkiye saatiyle 20 Kasım'da, metadata'da `2026-11-19T21:13:23Z`–`21:13:53Z` aralığında üretildi. Temiz üretim commit'i `9fe729f5ce6263cc136525b94fbc0d03faa3d3fe` (`dirty: false`), önce kabul edilen G-021 / #62 sürümüdür. Teslim commit'i `e6049c3`, main birleşmesi `c85d565`.
+- **Amaç ve koşullar:** G-020 / #56, G-005 ve K-009 kapsamında aynı üç pilotu PP ve CBS ile birer kez, aynı makinede sırayla çalıştırıp tam ham kayıt teslim etmek. Manhattan, PP `id`, her koşuda 30 saniye. Üç elle hazırlanmış senaryo, üretim commit'indeki harita/başlangıç/hedeflerle kullanıldı; tohum yok. Ortam macOS 27.2.1 arm64, Apple M3, 16 GiB RAM, CPython 3.13.0 ve pytest 9.2.0; `packages.mapf` eksik, pyproject sürümü 0.1.0 olarak açıkça kayıtlı. [Ortam, gerçek komutlar ve altı koşunun dökümü](hafta-10/g-020-iki-yontemli-pilot.md).
+- **Ham sonuç:** Ekipçe erişilebilir [kanıt dizini](hafta-10/kanit/g-020-pilot/), [metadata](hafta-10/kanit/g-020-pilot/metadata.json), [CSV](hafta-10/kanit/g-020-pilot/summary.csv) ve [altı JSON](hafta-10/kanit/g-020-pilot/runs/). Üç senaryo yolu/hash'i her koşu girdisine bağlı. Orijinal `/tmp/mapf-g021-cbs/deney-ciktilari/g020-pilot-01/` ile teslimdeki sekiz dosya bayt bayt eşleşti; iki dizinde de `python scripts/run_experiments.py --verify DIZIN` geçti. Teslimde 6 planlanan, 6 tamamlanan koşu, 6 CSV satırı ve 6 ham JSON var.
+- **Temel sonuç/kabul:** S-001 iki yöntemde SoC 9 / makespan 5; S-001-K iki yöntemde 8 / 5. Koridorda PP `COZUM_BULUNAMADI`, CBS `ZAMAN_ASIMI` verdi; plan/maliyet boş ve `known_unsolvable: true` ayrı korundu. Dört başarılı ham plan `validate` ile kontrol edildi; girdi hash'leri üretim commit'inden yeniden hesaplandı. Planlama, runner ve dış süreler ayrı; CBS koridor planlama süresi 30,00000837 saniye. Ayrıntılı süre ve sayaçlar ham kayıtlardadır.
+- **Olaylar ve sınır:** Nihai kümenin ilk denemede tamamlandığı teslimde kayıtlı; prova ve eski D-001 korunuyor. Kabul incelemesinde yeni pilot koşturulmadı ve ham sonuçlar değiştirilmedi. Bu kayıt G-020 üretim/teslim kabulüdür; bağımsız G-022 denetimi ve G-023 yorumlama/ana deney hazırlığı açık kalır. [G-022 veri devri](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/59#issuecomment-7022438816) üretim ve teslim commit'lerini sabitler. Bu küçük pilotla genel performans sonucu çıkarılmadı; ana 54 koşu yapılmadı.
