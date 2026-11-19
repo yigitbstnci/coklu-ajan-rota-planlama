@@ -192,3 +192,10 @@ Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi
 - Doğrulama: #53'te 632, #54'te 567 test geçti ve manifesti bekleyen bir test atlandı. Birlikte ve gerçek main'de 660 test geçti, atlanan kalmadı. Yeniden üretim ve 60 koşuluk dry-run doğrulandı. Ortam/commit/ağaç ve inceleme bağlantıları [teknik kabul kaydında](is-takibi.md#9-hafta--ikinci-entegrasyon-kanıtı); gerçek PP çıktıları ve kayıt tutarlılığı [D-001'de](deneyler.md#d-001--g-019-pp-kayıt-altyapısı-doğrulaması). Test ortamı metadata ile CPython 3.13.0 olarak teyit edilerek inceleme notlarındaki önceki sürüm ifadesi düzeltildi.
 - Ortak kayıtlar: README komutları, görev durumları/sorumluları, teknik tasarım, bu günlük ve D-001 güncellendi. Eski deney çıktıları ezilmedi; yerel ham doğrulama çıktıları `.gitignore` kapsamındaki dizinde tutuldu.
 - Sonraki adım: Haftalık ekip anlatımı teyidi ve 10. haftanın geniş CBS doğrulaması/iki yöntemli pilot entegrasyonu. Ana deney/analiz 11. hafta kapsamındadır; bu incelemede yürütülmedi.
+
+## 2026-11-19 — G-020 iki yöntemli pilot görevinin açılması
+
+- Kullanıcının talebiyle Codex, 10. haftanın altı gerçek pilot koşusunu [G-020 / #56](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/56) olarak açtı. Sorumlu atanmadı; görev bekliyor.
+- G-005 protokolü ve mevcut çalıştırıcı üzerinden aynı sürüm/ortam, sabit seçenekler, rota/maliyet doğrulaması, S-002 durum ayrımı, kayıt tutarlılığı, ekipçe erişilebilir ham kanıt ve 54 ana koşu için hazırlık kontrolü tanımlandı. Ayrıntılı kabul koşulları issue'da; burada tekrarlanmaz.
+- Doğrulama: `python3 scripts/run_experiments.py --dry-run --group pilot --methods pp cbs --time-limit 30` mevcut main `4dcf5b9` üzerinde tam altı benzersiz koşu listeledi; yöntem eşlerinin hash'leri aynı. GitHub issue'su ve belge bağlantıları kontrol edildi. Bu iş planlamadır; gerçek pilot koşusu veya yeni test paketi çalıştırılmadı.
+- Sonraki adım: Görevin üstlenilmesi ve issue'daki komut/teslim düzeniyle pilotun yürütülmesi. D-001 ve eski ham sonuçlar korunur; yeni sonuç olmadan deney kaydı tamamlandı sayılmaz.

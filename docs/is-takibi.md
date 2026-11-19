@@ -192,6 +192,16 @@ Hafta çıkışı: PP için genişletilmiş doğrulama kanıtı, küçük örnek
 - **Gerçek CLI ve kalan kapsam:** Temiz main'de üç PP doğrulama koşusu, ham kayıt tutarlılığı ve eski dosyayı ezmeme [D-001](deneyler.md#d-001--g-019-pp-kayıt-altyapısı-doğrulaması) kapsamında doğrulandı. Tam iki yöntemli pilot 10. hafta, ana deneyler 11. hafta kapsamındadır; bu kabul bunların yapıldığını göstermez.
 - **İnceleme ve ortak kayıtlar:** [#53 değerlendirmesi](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/53#pullrequestreview-5947354350), [#54 değerlendirmesi](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/54#pullrequestreview-5947366905). Kullanıcı komutuyla Codex değerlendirdi; ayrı insan onayı değildir. Zorunlu ayrı onay veya CI kontrolü tanımlı değildi; sonuçlar yereldir. İki PR'daki açık ortak kayıt maddeleri repo düzeni ve kullanıcı teyidine uygun olarak entegrasyonda tamamlandı. Berkay'ın sorumluluğu GitHub ataması ve üstlenme yorumlarından doğrulandı.
 
+## 10. hafta — iki yöntemli pilot kabulü
+
+| İş | Sorumlu | Gözden geçiren | Durum | Bağımlılık ve kabul koşulları |
+| --- | --- | --- | --- | --- |
+| G-020 · PP ve CBS ile altı koşuluk pilot deney ve kabul | Atanmadı | Agents (Yiğit'in komutuyla) | Bekliyor | Tamamlanan G-017 / G-019; ana deney hazırlığı için G-018. Ayrıntılı kapsam ve ölçütler [#56](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/56). |
+
+S-001, S-001-K ve S-002-koridor aynı kod sürümü ve makinede PP/CBS ile çalıştırılacak. Teslim, `docs/hafta-10/g-020-iki-yontemli-pilot.md` ve ekipçe erişilebilir ham kanıt dosyaları olacak; bu yollar henüz oluşturulmuş teslimler değildir. D-001'in yalnızca PP ile yapılmış doğrulaması, bu iki yöntemli pilotun yerine geçmez.
+
+Görev sahibi uygulama/kanıt teslimini hazırlar; ortak deney, görev ve günlük kayıtları komutla inceleme ve entegrasyonda güncellenir. Ana 54 koşu bu işte yürütülmez; yalnızca hazırlık dry-run'ı doğrulanır. G-020 kabulü, 10. haftanın diğer CBS doğrulaması veya ekip anlatımının tamamlandığını göstermez.
+
 ## Yeni iş kaydı
 
 Kalıcı G-... kimliği, kapsam, sorumlu, gözden geçiren, durum, bağımlılıklar ve tamamlanma ölçütü ekle. İş sırasında değiştirilmesi beklenen dosya/bileşenleri belirt. Bitişte doğrulama kanıtını ve varsa inceleme sonucunu kaydet. Yeni uygulama işleri, problem ve arayüzler netleştikçe bu panoya eklenir.
