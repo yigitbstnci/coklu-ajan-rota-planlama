@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "run_id": "pilot-S-002-koridor-pp",
+  "spec": {
+    "run_id": "pilot-S-002-koridor-pp",
+    "group": "pilot",
+    "method": "pp",
+    "scenario_id": "S-002-koridor",
+    "scenario_path": "scenarios/S-002-koridor.json",
+    "scenario_sha256": "d27dbcca92e4594ed630edd3dd4be31bd931b76b4e8d4e0b01de5b0c2fcf6b31",
+    "time_limit_s": 30.0,
+    "options": {
+      "heuristic": "manhattan",
+      "priority": "id"
+    },
+    "map_type": null,
+    "agent_count": 2,
+    "seed": null,
+    "generator_version": null,
+    "generator_parameters": null
+  },
+  "planning_time_s": 2.1832995116710663e-05,
+  "runner_wall_time_s": 3.6833982449024916e-05,
+  "outer_wall_time_s": 8.02499707788229e-05,
+  "result": {
+    "scenario": "S-002-koridor",
+    "planner": "pp",
+    "status": "COZUM_BULUNAMADI",
+    "known_unsolvable": true,
+    "soc": null,
+    "makespan": null,
+    "planner_status": "COZUM_BULUNAMADI",
+    "stats": {
+      "low_level_expanded": 4,
+      "low_level_generated": 8,
+      "low_level_calls": 2,
+      "high_level_nodes": null,
+      "runtime_s": 2.1832995116710663e-05
+    },
+    "info": {
+      "priority_order": [
+        0,
+        1
+      ],
+      "failed_agent": 1
+    },
+    "plan": null,
+    "validation": null,
+    "scenario_errors": null,
+    "error": null,
+    "wall_time_s": 3.6833982449024916e-05
+  },
+  "experiment_id": "g020-pilot-01",
+  "metadata_file": "metadata.json"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "run_id": "pilot-S-002-koridor-cbs",
+  "spec": {
+    "run_id": "pilot-S-002-koridor-cbs",
+    "group": "pilot",
+    "method": "cbs",
+    "scenario_id": "S-002-koridor",
+    "scenario_path": "scenarios/S-002-koridor.json",
+    "scenario_sha256": "d27dbcca92e4594ed630edd3dd4be31bd931b76b4e8d4e0b01de5b0c2fcf6b31",
+    "time_limit_s": 30.0,
+    "options": {
+      "heuristic": "manhattan"
+    },
+    "map_type": null,
+    "agent_count": 2,
+    "seed": null,
+    "generator_version": null,
+    "generator_parameters": null
+  },
+  "planning_time_s": 30.00000837497646,
+  "runner_wall_time_s": 30.464357000018936,
+  "outer_wall_time_s": 30.46439375000773,
+  "result": {
+    "scenario": "S-002-koridor",
+    "planner": "cbs",
+    "status": "ZAMAN_ASIMI",
+    "known_unsolvable": true,
+    "soc": null,
+    "makespan": null,
+    "planner_status": "ZAMAN_ASIMI",
+    "stats": {
+      "low_level_calls": 740600,
+      "low_level_expanded": 12903957,
+      "low_level_generated": 15753771,
+      "high_level_nodes": 370299,
+      "high_level_generated": 644022,
+      "runtime_s": 30.00000837497646
+    },
+    "info": {},
+    "plan": null,
+    "validation": null,
+    "scenario_errors": null,
+    "error": null,
+    "wall_time_s": 30.464357000018936
+  },
+  "experiment_id": "g020-pilot-01",
+  "metadata_file": "metadata.json"
+}

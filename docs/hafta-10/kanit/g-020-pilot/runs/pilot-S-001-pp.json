@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "run_id": "pilot-S-001-pp",
+  "spec": {
+    "run_id": "pilot-S-001-pp",
+    "group": "pilot",
+    "method": "pp",
+    "scenario_id": "S-001",
+    "scenario_path": "scenarios/S-001.json",
+    "scenario_sha256": "913fe5b4bed001bfcba9fce6f41f0758dcad9f4ff5540a3184b6cfaf0e8723ca",
+    "time_limit_s": 30.0,
+    "options": {
+      "heuristic": "manhattan",
+      "priority": "id"
+    },
+    "map_type": null,
+    "agent_count": 2,
+    "seed": null,
+    "generator_version": null,
+    "generator_parameters": null
+  },
+  "planning_time_s": 6.654096068814397e-05,
+  "runner_wall_time_s": 0.00033125001937150955,
+  "outer_wall_time_s": 0.00040129199624061584,
+  "result": {
+    "scenario": "S-001",
+    "planner": "pp",
+    "status": "COZULDU",
+    "known_unsolvable": false,
+    "soc": 9,
+    "makespan": 5,
+    "planner_status": "COZULDU",
+    "stats": {
+      "low_level_expanded": 9,
+      "low_level_generated": 34,
+      "low_level_calls": 2,
+      "high_level_nodes": null,
+      "runtime_s": 6.654096068814397e-05
+    },
+    "info": {
+      "priority_order": [
+        0,
+        1
+      ],
+      "failed_agent": null
+    },
+    "plan": {
+      "0": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "1": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    "validation": {
+      "valid": true,
+      "violations": [],
+      "soc": 9,
+      "makespan": 5
+    },
+    "scenario_errors": null,
+    "error": null,
+    "wall_time_s": 0.00033125001937150955
+  },
+  "experiment_id": "g020-pilot-01",
+  "metadata_file": "metadata.json"
+}

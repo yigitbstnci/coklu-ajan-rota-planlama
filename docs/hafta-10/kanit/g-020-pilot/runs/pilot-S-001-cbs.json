@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "run_id": "pilot-S-001-cbs",
+  "spec": {
+    "run_id": "pilot-S-001-cbs",
+    "group": "pilot",
+    "method": "cbs",
+    "scenario_id": "S-001",
+    "scenario_path": "scenarios/S-001.json",
+    "scenario_sha256": "913fe5b4bed001bfcba9fce6f41f0758dcad9f4ff5540a3184b6cfaf0e8723ca",
+    "time_limit_s": 30.0,
+    "options": {
+      "heuristic": "manhattan"
+    },
+    "map_type": null,
+    "agent_count": 2,
+    "seed": null,
+    "generator_version": null,
+    "generator_parameters": null
+  },
+  "planning_time_s": 0.00010329199722036719,
+  "runner_wall_time_s": 0.00017795799067243934,
+  "outer_wall_time_s": 0.00022924999939277768,
+  "result": {
+    "scenario": "S-001",
+    "planner": "cbs",
+    "status": "COZULDU",
+    "known_unsolvable": false,
+    "soc": 9,
+    "makespan": 5,
+    "planner_status": "COZULDU",
+    "stats": {
+      "low_level_calls": 4,
+      "low_level_expanded": 18,
+      "low_level_generated": 68,
+      "high_level_nodes": 1,
+      "high_level_generated": 3,
+      "runtime_s": 0.00010329199722036719
+    },
+    "info": {},
+    "plan": {
+      "0": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "1": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    "validation": {
+      "valid": true,
+      "violations": [],
+      "soc": 9,
+      "makespan": 5
+    },
+    "scenario_errors": null,
+    "error": null,
+    "wall_time_s": 0.00017795799067243934
+  },
+  "experiment_id": "g020-pilot-01",
+  "metadata_file": "metadata.json"
+}
