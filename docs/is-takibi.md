@@ -200,13 +200,18 @@ Hafta çıkışı: PP için genişletilmiş doğrulama kanıtı, küçük örnek
 | --- | --- | --- | --- |
 | G-021 · CBS kapsamlı doğrulama | Atanmadı | Tamamlandı; Codex komutla inceledi | [#58](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/58), [PR #62](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/62) |
 | G-020 · Altı pilot koşusunun üretimi ve ham kayıt teslimi | Atanmadı | Tamamlandı; Codex komutla inceledi | [#56](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/56), [PR #61](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/61) |
-| G-022 · Pilot sonuçlarının bağımsız denetimi | Atanmadı | Bekliyor; issue açık | [#59](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/59) |
+| G-022 · Pilot sonuçlarının bağımsız denetimi | Atanmadı | İncelemede | [#59](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/59), [PR #64](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/64), [denetim raporu](hafta-10/g-022-pilot-denetimi.md) |
 | G-023 · Pilot değerlendirmesi ve ana deney hazırlığı | Atanmadı | Bekliyor; issue açık | [#60](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/60) |
 
 - **Önce G-021:** İncelenen commit `9fe729f`, birleşme `309b623`. Güncel main `4dcf5b9` ile `python -m pytest -q -s` komutunda 696 test geçti. 32/32 referans karşılaştırması tamamlandı: çözülebilir 22 örnekte CBS planı bağımsız doğrulandı ve SoC optimumla eşleşti; referansın kanıtlı çözümsüz bulduğu 10 örnekte CBS zaman aşımı verdi. Mevcut testleri genişleten 3–4 ajan etkileşimleri, ortak süre sınırı ve sayaçlar [teslim notunda](hafta-10/g-021-cbs-dogrulama.md). Gerçek CLI'da CBS 9/8/11, S-001 tek ajan/PP 4/9 SoC değerleri korundu. İnceleme ağacı `80816af445639da892e731492d6391290aa625f4` ile birleşen ağacın eşitliği doğrulandı.
 - **Ardından G-020:** İncelenen teslim commit'i `e6049c3`, birleşme `c85d565`. Metadata'daki temiz üretim commit'i `9fe729f`, önce kabul edilen G-021 sürümüdür. Altı koşu tek sürüm/makinede, Manhattan ve PP `id` ile sırayla, 30 saniye sınırında yapılmış. Üretim ve teslim kopyalarında `--verify` geçti; sekiz dosya orijinalle bayt bayt eşleşti. Girdi hash'leri üretim commit'inden kontrol edildi ve dört başarılı ham rota doğrulandı. [D-002](deneyler.md#d-002--g-020-altı-koşuluk-pilot-teslimi), koşu/prova ayrımını ve ekipçe erişilebilir ham kanıtları bağlar. G-022'ye [nihai commit/path devri](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/59#issuecomment-7022438816) mevcut.
 - **Ortam ve son uyum:** macOS 27.2.1, Apple M3, CPython 3.13.0, pytest 9.2.0. Çakışma/biçim hatası yok. PR #61 yalnızca belge/ham kanıt ekledi; son main'in uygulama, test, script ve senaryo içerikleri 696 testin geçtiği sürümle aynı olduğundan paket tekrar çalıştırılmadı. Son birleşik ağaç `d9df3a77746cf4758bede2104983d7d9349df232`. Zorunlu ayrı onay/CI kontrolü tanımlı değildi; test sonuçları yereldir. [#62 incelemesi](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/62#pullrequestreview-5983580779), [#61 incelemesi](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/61#pullrequestreview-5983609176).
 - **Kalan kapsam:** G-020'nin kapanışı üretim/teslim ölçütlerine dayanır; G-022 bağımsız denetimi veya G-023 değerlendirmesi tamamlanmış sayılmaz. Hafta kapanışı ve gerçek 54 ana deney bu incelemenin kapsamı dışında kaldı.
+
+## 10. hafta — G-022 denetim teslimi
+
+- G-022, G-020'nin sabitlenmiş altı koşusunu ve üretim commit'indeki senaryoları esas aldı. Sekiz teslim dosyası, dört ham rota ve altı koşunun durum/süre/sayaç kayıtları [rapordaki kontrollerden](hafta-10/g-022-pilot-denetimi.md) geçti. Yeni 23 denetim testi ve tam pakette 719 test geçti.
+- [PR #64](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/64) proje incelemesini bekliyor. G-023'ün nihai geçişi G-022 kabulüne bağlıdır. İnsan sorumlusu atanmadı.
 
 ## Yeni iş kaydı
 
