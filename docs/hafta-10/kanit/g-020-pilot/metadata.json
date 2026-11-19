@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "experiment_id": "g020-pilot-01",
+  "status": "tamamlandi",
+  "started_at_utc": "2026-11-19T21:13:23Z",
+  "finished_at_utc": "2026-11-19T21:13:53Z",
+  "command": [
+    "python",
+    "scripts/run_experiments.py",
+    "--group",
+    "pilot",
+    "--methods",
+    "pp",
+    "cbs",
+    "--time-limit",
+    "30",
+    "--out",
+    "deney-ciktilari/g020-pilot-01"
+  ],
+  "environment": {
+    "git": {
+      "commit": "9fe729f5ce6263cc136525b94fbc0d03faa3d3fe",
+      "branch": "g-021-cbs-dogrulama",
+      "dirty": false,
+      "changed_files": []
+    },
+    "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_model": "Apple M3",
+    "cpu_count": 8,
+    "ram_bytes": 17179869184,
+    "python_version": "3.13.0",
+    "python_implementation": "CPython",
+    "packages": {
+      "mapf": null,
+      "pytest": "9.2.0"
+    },
+    "mapf_pyproject_version": "0.1.0",
+    "missing": [
+      "packages.mapf"
+    ]
+  },
+  "manifest": null,
+  "settings": {
+    "execution": "tek makine, sırayla, paralel koşu yok",
+    "default_heuristic": "manhattan",
+    "default_pp_priority": "id",
+    "time_limits_s": [
+      30.0
+    ],
+    "time_definitions": {
+      "planning_time_s": "planner_result.stats.runtime_s",
+      "runner_wall_time_s": "RunResult.wall_time_s: geçerlilik denetimi + planlama + doğrulama",
+      "outer_wall_time_s": "dosya okuma + hash + ayrıştırma + runner_wall_time_s"
+    }
+  },
+  "planned_runs": [
+    {
+      "run_id": "pilot-S-001-pp",
+      "group": "pilot",
+      "method": "pp",
+      "scenario_id": "S-001",
+      "scenario_path": "scenarios/S-001.json",
+      "scenario_sha256": "913fe5b4bed001bfcba9fce6f41f0758dcad9f4ff5540a3184b6cfaf0e8723ca",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": null,
+      "agent_count": 2,
+      "seed": null,
+      "generator_version": null,
+      "generator_parameters": null
+    },
+    {
+      "run_id": "pilot-S-001-cbs",
+      "group": "pilot",
+      "method": "cbs",
+      "scenario_id": "S-001",
+      "scenario_path": "scenarios/S-001.json",
+      "scenario_sha256": "913fe5b4bed001bfcba9fce6f41f0758dcad9f4ff5540a3184b6cfaf0e8723ca",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": null,
+      "agent_count": 2,
+      "seed": null,
+      "generator_version": null,
+      "generator_parameters": null
+    },
+    {
+      "run_id": "pilot-S-001-K-pp",
+      "group": "pilot",
+      "method": "pp",
+      "scenario_id": "S-001-K",
+      "scenario_path": "scenarios/S-001-K.json",
+      "scenario_sha256": "c4a6fe2d0a9c7c61184181489d66f255af1ff6f67acb881dee88654b86c4edaf",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": null,
+      "agent_count": 2,
+      "seed": null,
+      "generator_version": null,
+      "generator_parameters": null
+    },
+    {
+      "run_id": "pilot-S-001-K-cbs",
+      "group": "pilot",
+      "method": "cbs",
+      "scenario_id": "S-001-K",
+      "scenario_path": "scenarios/S-001-K.json",
+      "scenario_sha256": "c4a6fe2d0a9c7c61184181489d66f255af1ff6f67acb881dee88654b86c4edaf",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": null,
+      "agent_count": 2,
+      "seed": null,
+      "generator_version": null,
+      "generator_parameters": null
+    },
+    {
+      "run_id": "pilot-S-002-koridor-pp",
+      "group": "pilot",
+      "method": "pp",
+      "scenario_id": "S-002-koridor",
+      "scenario_path": "scenarios/S-002-koridor.json",
+      "scenario_sha256": "d27dbcca92e4594ed630edd3dd4be31bd931b76b4e8d4e0b01de5b0c2fcf6b31",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": null,
+      "agent_count": 2,
+      "seed": null,
+      "generator_version": null,
+      "generator_parameters": null
+    },
+    {
+      "run_id": "pilot-S-002-koridor-cbs",
+      "group": "pilot",
+      "method": "cbs",
+      "scenario_id": "S-002-koridor",
+      "scenario_path": "scenarios/S-002-koridor.json",
+      "scenario_sha256": "d27dbcca92e4594ed630edd3dd4be31bd931b76b4e8d4e0b01de5b0c2fcf6b31",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": null,
+      "agent_count": 2,
+      "seed": null,
+      "generator_version": null,
+      "generator_parameters": null
+    }
+  ],
+  "completed_runs": [
+    "pilot-S-001-pp",
+    "pilot-S-001-cbs",
+    "pilot-S-001-K-pp",
+    "pilot-S-001-K-cbs",
+    "pilot-S-002-koridor-pp",
+    "pilot-S-002-koridor-cbs"
+  ],
+  "error": null
+}
