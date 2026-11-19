@@ -199,3 +199,11 @@ Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi
 - G-005 protokolü ve mevcut çalıştırıcı üzerinden aynı sürüm/ortam, sabit seçenekler, rota/maliyet doğrulaması, S-002 durum ayrımı, kayıt tutarlılığı, ekipçe erişilebilir ham kanıt ve 54 ana koşu için hazırlık kontrolü tanımlandı. Ayrıntılı kabul koşulları issue'da; burada tekrarlanmaz.
 - Doğrulama: `python3 scripts/run_experiments.py --dry-run --group pilot --methods pp cbs --time-limit 30` mevcut main `4dcf5b9` üzerinde tam altı benzersiz koşu listeledi; yöntem eşlerinin hash'leri aynı. GitHub issue'su ve belge bağlantıları kontrol edildi. Bu iş planlamadır; gerçek pilot koşusu veya yeni test paketi çalıştırılmadı.
 - Sonraki adım: Görevin üstlenilmesi ve issue'daki komut/teslim düzeniyle pilotun yürütülmesi. D-001 ve eski ham sonuçlar korunur; yeni sonuç olmadan deney kaydı tamamlandı sayılmaz.
+
+## 2026-11-19 — 10. haftanın dört kişiye ayrılması
+
+- Kullanıcı haftalık dört kişilik iş paylaşımının korunmasını istedi. Codex, önceki G-020 / #56 kapsamını koşular ve ham kayıt teslimiyle sınırlandırdı; CBS kapsamlı doğrulaması için G-021 / #58, bağımsız pilot denetimi için G-022 / #59, değerlendirme/ana deney hazırlığı ve ekip anlatımı için G-023 / #60 açtı.
+- Dört işin tek sorumlusu, ayrı teslim yolları, kabul koşulları, paralel hazırlık ve nihai teslim bağımlılıkları belirtildi; henüz insan ataması yapılmadı. G-020 ile G-022 arasında döngüsel kapanış koşulu kurulmadı. Algoritma kusurları G-021'e, çalıştırıcı/kayıt kusurları G-020'ye yönlendirilir; değişen sürümde pilot ve denetim yenilenir.
+- Önceki tek görev planlama kaydı tarihçe olarak korunur; güncel kapsam görev panosu ve dört issue'dadır. Açık planlama PR #57 bu dağılıma göre güncellendi.
+- Doğrulama: Dört issue'nun içerikleri, çapraz bağlantıları, açık/atanmamış durumları geri okunarak kontrol edildi; belge bağlantıları ve biçim denetimi yapıldı. Bu işlem görev planlamasıdır; gerçek pilot, CBS testleri veya bağımsız deney denetimi yürütülmedi.
+- Sonraki adım: Dört ekip üyesinin işleri üstlenip güncel main üzerinden paralel hazırlığa başlaması; final pilot öncesinde G-021 kod kabulünün tamamlanması.

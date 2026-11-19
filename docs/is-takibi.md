@@ -192,15 +192,29 @@ Hafta çıkışı: PP için genişletilmiş doğrulama kanıtı, küçük örnek
 - **Gerçek CLI ve kalan kapsam:** Temiz main'de üç PP doğrulama koşusu, ham kayıt tutarlılığı ve eski dosyayı ezmeme [D-001](deneyler.md#d-001--g-019-pp-kayıt-altyapısı-doğrulaması) kapsamında doğrulandı. Tam iki yöntemli pilot 10. hafta, ana deneyler 11. hafta kapsamındadır; bu kabul bunların yapıldığını göstermez.
 - **İnceleme ve ortak kayıtlar:** [#53 değerlendirmesi](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/53#pullrequestreview-5947354350), [#54 değerlendirmesi](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/54#pullrequestreview-5947366905). Kullanıcı komutuyla Codex değerlendirdi; ayrı insan onayı değildir. Zorunlu ayrı onay veya CI kontrolü tanımlı değildi; sonuçlar yereldir. İki PR'daki açık ortak kayıt maddeleri repo düzeni ve kullanıcı teyidine uygun olarak entegrasyonda tamamlandı. Berkay'ın sorumluluğu GitHub ataması ve üstlenme yorumlarından doğrulandı.
 
-## 10. hafta — iki yöntemli pilot kabulü
+## 10. hafta — dört kişilik görev dağılımı
 
-| İş | Sorumlu | Gözden geçiren | Durum | Bağımlılık ve kabul koşulları |
+Haftanın hedefi CBS'nin kapsamlı doğrulamasını tamamlamak, iki yöntemli gerçek pilotu yürütüp bağımsız denetlemek ve 11. haftanın ana deneylerine hazır olmaktır. Önce tek issue'da toplanan G-020 kapsamı kullanıcının talebiyle dört ayrı teslim olarak düzenlendi; kalıcı görev kimlikleri korunur, numaralar çalışma sırasını göstermez.
+
+| İş | Sorumlu | Gözden geçiren | Durum | Bağımlılık / kabul koşulları |
 | --- | --- | --- | --- | --- |
-| G-020 · PP ve CBS ile altı koşuluk pilot deney ve kabul | Atanmadı | Agents (Yiğit'in komutuyla) | Bekliyor | Tamamlanan G-017 / G-019; ana deney hazırlığı için G-018. Ayrıntılı kapsam ve ölçütler [#56](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/56). |
+| G-021 · CBS kapsamlı doğrulama ve hata düzeltmeleri | Atanmadı | Agents (Yiğit'in komutuyla) | Bekliyor | Tamamlanan G-017 üzerinden başlayabilir; [#58](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/58). |
+| G-020 · Altı pilot koşusu ve ham kayıt teslimi | Atanmadı | Agents (Yiğit'in komutuyla) | Bekliyor | Hazırlık paralel; nihai koşu G-021'in kabul edilmiş kod sürümünü içermeli; [#56](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/56). |
+| G-022 · Pilot sonuçlarının bağımsız denetimi | Atanmadı | Agents (Yiğit'in komutuyla) | Bekliyor | Denetim aracı hazırlığı paralel; son kabul G-020'nin gerçek ham kayıtları üzerinden; [#59](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/59). |
+| G-023 · Pilot değerlendirmesi ve ana deney hazırlığı | Atanmadı | Agents (Yiğit'in komutuyla) | Bekliyor | Harita/matris hazırlığı paralel; nihai geçiş G-021, G-020 ve G-022 kabulünden sonra; [#60](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/60). |
 
-S-001, S-001-K ve S-002-koridor aynı kod sürümü ve makinede PP/CBS ile çalıştırılacak. Teslim, `docs/hafta-10/g-020-iki-yontemli-pilot.md` ve ekipçe erişilebilir ham kanıt dosyaları olacak; bu yollar henüz oluşturulmuş teslimler değildir. D-001'in yalnızca PP ile yapılmış doğrulaması, bu iki yöntemli pilotun yerine geçmez.
+Her kişi bir işi üstlenebilir; insan sorumlusu issue üzerinden kaydedilir. Ayrıntılı kapsam ve kabul ölçütlerinin asıl kaydı issue'lardır. Dört iş aynı anda hazırlığa başlayabilir; nihai teslim bağımlılıkları birbirinden ayrıdır. G-020 yalnızca koşu/kanıt üretim ölçütleriyle kapanır, G-022'nin kapanmasını beklemez; pilotun bağımsız kabulü G-022'ye aittir. Bu ayrım döngüsel beklemeyi önler.
 
-Görev sahibi uygulama/kanıt teslimini hazırlar; ortak deney, görev ve günlük kayıtları komutla inceleme ve entegrasyonda güncellenir. Ana 54 koşu bu işte yürütülmez; yalnızca hazırlık dry-run'ı doğrulanır. G-020 kabulü, 10. haftanın diğer CBS doğrulaması veya ekip anlatımının tamamlandığını göstermez.
+### Teslim ve dosya sınırları
+
+- G-021: `docs/hafta-10/g-021-cbs-dogrulama.md`, CBS regresyon testleri/fixture'ları ve yalnızca kanıtlı algoritma düzeltmeleri.
+- G-020: `docs/hafta-10/g-020-iki-yontemli-pilot.md` ve `docs/hafta-10/kanit/g-020-pilot/` altında metadata, CSV ve altı ham JSON; gerekirse koordineli çalıştırıcı düzeltmesi.
+- G-022: `docs/hafta-10/g-022-pilot-denetimi.md` ve bu işe özel denetim aracı/testleri. G-020'nin kanıtını değiştirmeden okur.
+- G-023: `docs/hafta-10/g-023-pilot-degerlendirme.md`; sonuç yorumu, 27 senaryo/54 koşu hazırlığı, geçiş kararı ve gerçek ekip anlatımı kaydı.
+
+Bunlar planlanan teslim yollarıdır; dosyaların veya sonuçların hazır olduğu anlamına gelmez. Ortak A*/kısıt/runner değişiklikleri issue üzerinden koordine edilir. Ortak README/tasarım/karar/görev/günlük/deney kayıtlarını Agents komutla entegrasyonda günceller; katkı sahipleri kendi teslim dosyalarını hazırlar.
+
+Hafta çıkışı: Kabul edilmiş CBS doğrulaması, aynı sürüm ve makinede altı gerçek PP/CBS pilot kaydı, bağımsız denetim, engel kalmamış ana deney hazırlığı ve gerçekleşmiş ekip anlatımı. D-001'in eski PP koşuları yeni pilotun yerine geçmez. Ana 54 koşu ve kapsamlı performans analizi 11. haftada yürütülür; 10. haftada ana matris için yalnızca dry-run yapılır.
 
 ## Yeni iş kaydı
 
