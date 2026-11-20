@@ -205,3 +205,10 @@ Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi
 - Codex, kullanıcının #59 talebiyle salt okunur pilot denetim betiğini ve geçici kanıt kopyalarında hata yakalama testlerini ekledi. Betik G-020 teslim kayıtlarını, üretim commit'indeki senaryoları ve bağımsız rota doğrulayıcısını kullanır.
 - Altı koşu ve dört başarılı rota denetimi geçti. Esas sekiz kanıtın teslim commit'iyle bayt eşleşmesi, süre ve sayaç alanları, maliyet ve kalıcı varış hesapları doğrulandı. Yeni 23 test ve tam pakette 719 test geçti. [Gerçek komut çıktısı ve koşu tablosu](hafta-10/g-022-pilot-denetimi.md).
 - Görev panosu, D-002 ve README denetim raporuna bağlandı. Pilot girişleri ve ham kanıtları korundu. [PR #64](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/64) proje incelemesini bekliyor. G-023 değerlendirmesi kendi görevinde izleniyor.
+
+## 2026-11-20 — Açık PR'ların incelemesi ve G-022 kabulü
+
+- Kullanıcının komutuyla Codex açık #57 ve #64'ü inceledi. #64'ün altı kabul koşulu doğrulandı ve incelenen `16d37b2`, `76e1b60` ile main'e alındı; #59 kapandı. Atanmamış insan sorumlusu veya ayrı insan onayı uydurulmadı.
+- Güncel main ile 719 test geçti. Gerçek kayıtların iki Git commit'ine bağlı denetimi, sekiz dosyanın değişmezliği ve 6/6 kayıt / 4/4 rota doğrulandı. Uygulama ve asıl ham kanıt değişmedi; yeni pilot koşulmadı. Ortam, ağaç ve inceleme bağlantıları [kabul kaydında](is-takibi.md#10-hafta--g-022-denetim-teslimi).
+- #57'nin eski görev durumları ile güncel kabul kayıtları çelişti; görev ve günlük dosyalarındaki main çakışmaları doğrulandı. PR'a beklenen değişiklikler satır içi ve genel yorumla yazıldı; bu sürüm birleştirilmedi. PR dalında içerik değişikliği yapılmadı.
+- README, görev panosu, tasarım ve D-002 kabul durumuyla güncellendi. Sonraki iş G-023 değerlendirmesi/ana deney hazırlığı ve #57'nin güncel main ile uzlaştırılmasıdır; haftalık kapanış veya 54 ana deney yapılmış sayılmadı.
