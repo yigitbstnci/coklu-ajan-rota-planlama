@@ -218,3 +218,9 @@ Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi
 - Codex, kullanıcının #60 talebiyle kabul edilmiş G-020/G-022 kanıtlarından altı koşuluk karşılaştırma ve geçiş tablosu hazırladı. G-022 kabulü çalışma sırasında PR #64 ile ana dala geldi. Sonraki ortak kabul kaydı PR #65 de entegrasyon dalına alındı.
 - Gerçek üretici kontrolü 27 senaryo/manifestte bayt eşitliği verdi. Ana dry-run 54 benzersiz koşu, 27 aynı tam hash/yol çifti ve G-005 ayarlarını doğruladı. Mevcut üretim/deney testlerinde 120 test geçti. [Gerçek komutlar, sonuçlar ve kontrol listesi](hafta-10/g-023-pilot-degerlendirme.md).
 - README, görev panosu ve [D-003](deneyler.md#d-003--g-023-pilot-değerlendirmesi-ve-ana-deney-hazırlığı) güncellendi. [PR #66](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/66) inceleme bekliyor. İnsan sorumlusu atanmadı. Ana deney yürütmesi 11. hafta kapsamındadır.
+
+## 2026-11-20 — G-023 kabulü ve 10. hafta kapanışı
+
+- Kullanıcının komutuyla Codex, #66 `e4071e3` sürümünü inceledi ve `aa2d42a` ile birleştirdi; #60 kapandı. 120 ilgili test, gerçek üretici/dry-run, 27 tam girdi çifti ve altı pilot tablo satırının ham verilerle eşleşmesi doğrulandı. Test/ortam/ağaç ve review bağlantısı [kabul kaydında](is-takibi.md#10-hafta--g-023-değerlendirme-ve-hazırlık-teslimi).
+- Ekip anlatımı teyidi kaynak sohbetteki gerçek kullanıcı cevabından doğrulandı; ek not istenmediği için yeniden teyit, katılımcı veya açık soru ayrıntısı üretilmedi. Dört teslimin kabulüyle [10. hafta kapandı](is-takibi.md#10-hafta-kapanışı). Ana 54 koşu çalıştırılmadı; yeni ham veri veya uygulama değişikliği yok.
+- README, görev panosu, teslim raporu ve D-003 kabul durumuyla güncellendi. Eski #57 aynı commit'te kaldığı için önceki geri bildirimi geçerli; PR dalı değiştirilmedi. Sonraki iş, G-023 kontrol listesiyle 11. hafta ana deney yürütmesidir.
