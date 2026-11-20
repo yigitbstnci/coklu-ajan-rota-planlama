@@ -8,7 +8,7 @@ Ekip işleri farklı alanlardan görev bazında üstlenir (K-010). İş alanlar�
 
 ## Genel yol haritası — 6–12. haftalar
 
-**7. hafta tamamlandı.** Teknik teslimler, manuel demo ve ekip içi anlatım [kapanış kaydında](#7-hafta-kapanışı) doğrulandı. Planın 8. haftası vizeye ayrılmıştır; sonraki proje çalışması 9. haftadır.
+**10. hafta tamamlandı.** Dört teslim ve ekip anlatımı [kapanış kaydında](#10-hafta-kapanışı) doğrulandı. Önceki haftaların kabul kayıtları aşağıda korunur; 8. hafta vizeye ayrılmıştı. Sonraki proje çalışması 11. haftanın 54 ana deney koşusu ve analizidir.
 
 Proje: Çoklu Ajan Rota Planlama. Hedef: 6–12. haftaları kapsayan takvimin sonunda, 13. haftaya sunuma hazır girmek. Kullanıcının isteğiyle 8. hafta vizeye ayrılmıştır; altı aktif proje haftası vardır. Aşağıdaki takvim önerilen yol haritasıdır; tamamlanmış işleri göstermez.
 
@@ -201,7 +201,7 @@ Hafta çıkışı: PP için genişletilmiş doğrulama kanıtı, küçük örnek
 | G-021 · CBS kapsamlı doğrulama | Atanmadı | Tamamlandı; Codex komutla inceledi | [#58](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/58), [PR #62](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/62) |
 | G-020 · Altı pilot koşusunun üretimi ve ham kayıt teslimi | Atanmadı | Tamamlandı; Codex komutla inceledi | [#56](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/56), [PR #61](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/61) |
 | G-022 · Pilot sonuçlarının bağımsız denetimi | Atanmadı | Tamamlandı; Codex komutla inceledi | [#59](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/59), [PR #64](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/64), [denetim raporu](hafta-10/g-022-pilot-denetimi.md) |
-| G-023 · Pilot değerlendirmesi ve ana deney hazırlığı | Atanmadı | İncelemede | [#60](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/60), [PR #66](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/66) |
+| G-023 · Pilot değerlendirmesi ve ana deney hazırlığı | Atanmadı | Tamamlandı; Codex komutla inceledi | [#60](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/60), [PR #66](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/66) |
 
 - **Önce G-021:** İncelenen commit `9fe729f`, birleşme `309b623`. Güncel main `4dcf5b9` ile `python -m pytest -q -s` komutunda 696 test geçti. 32/32 referans karşılaştırması tamamlandı: çözülebilir 22 örnekte CBS planı bağımsız doğrulandı ve SoC optimumla eşleşti; referansın kanıtlı çözümsüz bulduğu 10 örnekte CBS zaman aşımı verdi. Mevcut testleri genişleten 3–4 ajan etkileşimleri, ortak süre sınırı ve sayaçlar [teslim notunda](hafta-10/g-021-cbs-dogrulama.md). Gerçek CLI'da CBS 9/8/11, S-001 tek ajan/PP 4/9 SoC değerleri korundu. İnceleme ağacı `80816af445639da892e731492d6391290aa625f4` ile birleşen ağacın eşitliği doğrulandı.
 - **Ardından G-020:** İncelenen teslim commit'i `e6049c3`, birleşme `c85d565`. Metadata'daki temiz üretim commit'i `9fe729f`, önce kabul edilen G-021 sürümüdür. Altı koşu tek sürüm/makinede, Manhattan ve PP `id` ile sırayla, 30 saniye sınırında yapılmış. Üretim ve teslim kopyalarında `--verify` geçti; sekiz dosya orijinalle bayt bayt eşleşti. Girdi hash'leri üretim commit'inden kontrol edildi ve dört başarılı ham rota doğrulandı. [D-002](deneyler.md#d-002--g-020-altı-koşuluk-pilot-teslimi), koşu/prova ayrımını ve ekipçe erişilebilir ham kanıtları bağlar. G-022'ye [nihai commit/path devri](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/59#issuecomment-7022438816) mevcut.
@@ -219,7 +219,12 @@ Hafta çıkışı: PP için genişletilmiş doğrulama kanıtı, küçük örnek
 
 - [Değerlendirme](hafta-10/g-023-pilot-degerlendirme.md) kabul edilen pilot kümesinin altı koşusunu, yöntem başına durum/payda/süre özetini ve ortak çözümlerin maliyet farkını içerir. G-021/G-020/G-022 kabul kanıtları teknik geçiş tablosunda bağlıdır.
 - 27 senaryo/manifest tekrar üretimi, 54 benzersiz koşuluk ana dry-run, tam girdi hash'leri ve protokol ayarları doğrulandı. Mevcut üretim/deney testlerinde 120 test geçti. Hazırlık kaydı [D-003'te](deneyler.md#d-003--g-023-pilot-değerlendirmesi-ve-ana-deney-hazırlığı).
-- Açık teknik engel bulunmadı. [PR #66](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/66) kabul incelemesini bekliyor. Ana deney yürütmesi 11. hafta kapsamında.
+- **Kabul (20 Kasım 2026):** İncelenen `e4071e3`, `aa2d42a` ile main'e alındı; #60 kapandı. Güncel main ile 120 ilgili test, 27 senaryoda bayt eşitliği, 54 koşuluk CLI dry-run ve 27 tam hash/yol/ayar çifti yeniden doğrulandı. Altı tablo satırının süre, durum, maliyet, sayaç ve etiketleri ham JSON ile eşleşti; başarı paydaları, iki başarılı örnekten medyanlar ve ortak çözümlerin sıfır maliyet farkı yeniden hesaplandı. Yerel 102 belge bağlantısı ve biçim kontrolü geçti. Uygulama ve ham kanıtlar değişmedi; tam paket gereksiz yere tekrar çalıştırılmadı. [İnceleme](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/66#pullrequestreview-5994193977).
+- Ortam CPython 3.13.0 / pytest 9.2.0, macOS 27.2.1 / Apple M3. İncelenen birleşik ağaç `db760a313444eb66d22a755b24899fe6969cb8f8` ile gerçek main eşleşti. Zorunlu ayrı onay/CI kontrolü yoktu; değerlendirme Codex tarafından PR sahibinin hesabından yapıldı, bağımsız insan onayı değildir. Ana 54 deney yürütülmedi.
+
+### 10. hafta kapanışı
+
+G-021, G-020, G-022 ve G-023 kabul edildi. Yiğit'in 20 Kasım'da ekip anlatımının gerçekleştiğine dair verdiği doğrudan teyit kaynak sohbetten doğrulandı; kullanıcı ek not istemediği için katılımcı/açık soru ayrıntıları eklenmedi veya uydurulmadı. Bu kapsamla 10. hafta tamamlandı; 11. haftanın ana deney yürütmesine hazırlık kontrolleri hazırdır. Gerçek 54 ana koşu ve analizi sonraki iştir. Eski plan PR #57 aynı sürümle ve önceki düzeltme geri bildirimiyle açık kalır; bu durum tamamlanan teslimleri geri almaz.
 
 ## Yeni iş kaydı
 

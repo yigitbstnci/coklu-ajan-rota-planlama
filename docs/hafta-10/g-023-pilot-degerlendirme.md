@@ -1,6 +1,6 @@
 # G-023 — Pilot değerlendirmesi ve ana deney hazırlığı
 
-[G-023 / #60](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/60) kapsamında denetlenmiş altı pilot kaydı değerlendirildi. 27 ana senaryo ve 54 koşuluk matris hazırlık kontrollerini geçti. **11. haftanın ana deneyine geçiş için açık teknik engel bulunmadı.** Gerçek 54 ana koşu yürütülmedi. [PR #66](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/66) kabul incelemesini bekliyor. İnsan sorumlusu Atanmadı. Kontrolleri Codex yaptı.
+[G-023 / #60](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/60) kapsamında denetlenmiş altı pilot kaydı değerlendirildi. 27 ana senaryo ve 54 koşuluk matris hazırlık kontrollerini geçti. **11. haftanın ana deneyine geçiş için açık teknik engel bulunmadı.** Gerçek 54 ana koşu yürütülmedi. [PR #66](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/66), 20 Kasım 2026'da kabul edilip `aa2d42a` ile main'e alındı; [inceleme kanıtı](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/66#pullrequestreview-5994193977). İnsan sorumlusu Atanmadı. Kontrolleri Codex yaptı; değerlendirme bağımsız insan onayı değildir.
 
 ## Kabul edilen veri ve sürümler
 
@@ -106,7 +106,7 @@ Ayrıntılı geometri/üretim gerekçesinin asıl kaydı [G-018 teslimidir](../h
 | G-022 bağımsız denetim kabulü | Karşılandı | [PR #64 kabul incelemesi](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/64#pullrequestreview-5994011296), birleşme `76e1b60`; 6/6 koşu ve 4/4 rota. |
 | 27 senaryo ve 54 koşu hazırlığı | Karşılandı | Yukarıdaki gerçek `--check`, dry-run, tam hash/ayar doğrulaması ve 120 mevcut test. |
 | Ekip anlatımı | Kullanıcı teyidi mevcut | Yiğit, 20 Kasım 2026'da ekip anlatımının gerçekleştiğini teyit etti. |
-| Açık teknik engel | Yok | Kontrollerde düzeltme gerektiren bulgu çıkmadı. Ortak kayıtlar D-003 ve görev panosuyla güncellendi. G-023 PR kabulü bekleniyor. |
+| Açık teknik engel | Yok | Kontrollerde düzeltme gerektiren bulgu çıkmadı. G-023 PR #66 ile kabul edildi; ortak kayıtlar D-003 ve görev panosunda güncel. |
 
 G-021, G-020 ve G-022 kabulü ile hazırlık kontrolleri birlikte 11. hafta ana deneyinin yürütülmesine teknik dayanak sağlar. Ana deneyin başarı/süre/maliyet sonucu henüz yoktur; bu değerlendirme sonuç üretildiği veya ana deney görevinin tamamlandığı anlamına gelmez.
 
