@@ -199,3 +199,9 @@ Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi
 - Doğrulama: G-021'de 696 test ve 32 referans karşılaştırması geçti; mevcut CBS/tek ajan/PP CLI maliyetleri korundu. G-020'de orijinal ve teslim kayıtları tutarlı, sekiz dosyanın baytları aynı, dört başarılı rota ve üretim sürümündeki girdi hash'leri doğrulandı. Ortam, ağaç kimlikleri ve PR inceleme bağlantıları [kabul kaydında](is-takibi.md#10-hafta--g-021-ve-g-020-kabulü).
 - Ortak kayıtlar: README, görev panosu ve teknik tasarım güncellendi; [D-002](deneyler.md#d-002--g-020-altı-koşuluk-pilot-teslimi) gerçek pilot teslimini D-001 ve provadan ayırdı. PR uygulama/ham kanıt içerikleri değiştirilmedi; yeni deney koşusu yapılmadı. Son main'in test edilen uygulama/test içeriğiyle eşitliği kontrol edildi.
 - Sonraki adım: Açık G-022 bağımsız denetimi ve G-023 değerlendirmesi/ana deney hazırlığı. Bu iki işin veya 10. haftanın tamamlandığı varsayılmadı; 54 ana koşu yürütülmedi.
+
+## 2026-11-20 — G-022 pilot denetimi ve PR teslimi
+
+- Codex, kullanıcının #59 talebiyle salt okunur pilot denetim betiğini ve geçici kanıt kopyalarında hata yakalama testlerini ekledi. Betik G-020 teslim kayıtlarını, üretim commit'indeki senaryoları ve bağımsız rota doğrulayıcısını kullanır.
+- Altı koşu ve dört başarılı rota denetimi geçti. Esas sekiz kanıtın teslim commit'iyle bayt eşleşmesi, süre ve sayaç alanları, maliyet ve kalıcı varış hesapları doğrulandı. Yeni 23 test ve tam pakette 719 test geçti. [Gerçek komut çıktısı ve koşu tablosu](hafta-10/g-022-pilot-denetimi.md).
+- Görev panosu, D-002 ve README denetim raporuna bağlandı. Pilot girişleri ve ham kanıtları korundu. [PR #64](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/64) proje incelemesini bekliyor. G-023 değerlendirmesi kendi görevinde izleniyor.
