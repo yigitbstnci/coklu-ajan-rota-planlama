@@ -212,3 +212,9 @@ Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi
 - Güncel main ile 719 test geçti. Gerçek kayıtların iki Git commit'ine bağlı denetimi, sekiz dosyanın değişmezliği ve 6/6 kayıt / 4/4 rota doğrulandı. Uygulama ve asıl ham kanıt değişmedi; yeni pilot koşulmadı. Ortam, ağaç ve inceleme bağlantıları [kabul kaydında](is-takibi.md#10-hafta--g-022-denetim-teslimi).
 - #57'nin eski görev durumları ile güncel kabul kayıtları çelişti; görev ve günlük dosyalarındaki main çakışmaları doğrulandı. PR'a beklenen değişiklikler satır içi ve genel yorumla yazıldı; bu sürüm birleştirilmedi. PR dalında içerik değişikliği yapılmadı.
 - README, görev panosu, tasarım ve D-002 kabul durumuyla güncellendi. Sonraki iş G-023 değerlendirmesi/ana deney hazırlığı ve #57'nin güncel main ile uzlaştırılmasıdır; haftalık kapanış veya 54 ana deney yapılmış sayılmadı.
+
+## 2026-11-20 — G-023 değerlendirme ve ana deney hazırlığı
+
+- Codex, kullanıcının #60 talebiyle kabul edilmiş G-020/G-022 kanıtlarından altı koşuluk karşılaştırma ve geçiş tablosu hazırladı. G-022 kabulü çalışma sırasında PR #64 ile ana dala geldi. Sonraki ortak kabul kaydı PR #65 de entegrasyon dalına alındı.
+- Gerçek üretici kontrolü 27 senaryo/manifestte bayt eşitliği verdi. Ana dry-run 54 benzersiz koşu, 27 aynı tam hash/yol çifti ve G-005 ayarlarını doğruladı. Mevcut üretim/deney testlerinde 120 test geçti. [Gerçek komutlar, sonuçlar ve kontrol listesi](hafta-10/g-023-pilot-degerlendirme.md).
+- README, görev panosu ve [D-003](deneyler.md#d-003--g-023-pilot-değerlendirmesi-ve-ana-deney-hazırlığı) güncellendi. [PR #66](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/66) inceleme bekliyor. İnsan sorumlusu atanmadı. Ana deney yürütmesi 11. hafta kapsamındadır.
