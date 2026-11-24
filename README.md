@@ -18,6 +18,7 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 - 7. hafta teknik teslimler, manuel demo ve ekip içi anlatımla [tamamlandı](docs/is-takibi.md#7-hafta-kapanışı). Tek ajan için doğrudan uzay-zaman A*, çok ajan için öncelikli planlama (PP) kullanılabilir. Her iki yolda da rota bağımsız doğrulamadan geçer.
 - 9. haftanın dört teknik teslimi ana dalda: [PP ve CBS](docs/is-takibi.md#9-hafta--ilk-entegrasyon-kanıtı), [27 senaryo ve deney kayıt altyapısı](docs/is-takibi.md#9-hafta--ikinci-entegrasyon-kanıtı). Teknik kabul tamamlandı; haftalık ekip anlatımının yapıldığı teyit edilmedi. İki yöntemli pilot ve ana karşılaştırma sonraki haftaların kapsamındadır.
 - 10. haftanın dört teslimi ve ekip anlatımı [tamamlandı](docs/is-takibi.md#10-hafta-kapanışı). [Pilot değerlendirmesi ve ana deney kontrol listesi](docs/hafta-10/g-023-pilot-degerlendirme.md) ana dalda. Ana 54 deney, 11. haftanın sonraki işidir; henüz yürütülmedi.
+- [24 Kasım kontrolünde](docs/deneyler.md#24-kasım-2026--hazırlığın-yeniden-kontrolü) 719 test, pilot denetimi ve 27 senaryo/54 koşu hazırlığı yeniden geçti. Sonraki kabul kayıtları eski planın yerini aldığı için PR #57 birleştirmeden kapatıldı.
 
 ## Dört kişilik çalışma düzeni
 

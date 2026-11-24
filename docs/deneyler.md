@@ -1,12 +1,12 @@
 # Deney Kayıtları
 
-Altı koşuluk iki yöntemli pilotun üretim ve ham kayıt teslimi [D-002](#d-002--g-020-altı-koşuluk-pilot-teslimi) ile mevcut. [Bağımsız G-022 denetimi](hafta-10/g-022-pilot-denetimi.md) teknik kabul aldı. G-023 değerlendirmesi açık ve 54 ana karşılaştırma koşusu yürütülmedi. Bu belge planlanan ve gerçekleşen koşuları ayrı izler.
+Altı koşuluk iki yöntemli pilotun üretim ve ham kayıt teslimi [D-002](#d-002--g-020-altı-koşuluk-pilot-teslimi) ile mevcut. [Bağımsız G-022 denetimi](hafta-10/g-022-pilot-denetimi.md) ve [G-023 değerlendirmesi](#d-003--g-023-pilot-değerlendirmesi-ve-ana-deney-hazırlığı) kabul edildi; 10. hafta tamamlandı. 54 ana karşılaştırma koşusu henüz yürütülmedi. Bu belge planlanan ve gerçekleşen koşuları ayrı izler.
 
 ## Güncel protokol
 
 [PR #23](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/23) ile alınan [G-005 deney planı](hafta-06/g-005-deney-plani.md), matris, sabit ayarlar, tekrar üretim bilgileri ve raporlamanın asıl kaydıdır. Plan **6 pilot + 54 ana = 60 koşu** içerir. Manhattan sezgiseli ve PP için ajan kimliği sırası sabittir. BFS ve diğer sıralar ek deney kapsamındadır. S-003-cep [G-007 araştırma örneği](hafta-06/g-007-algoritmalar.md) olarak kalır.
 
-[Ortak tasarım](tasarim.md#koşu-sonucu-ve-ölçümler) koşu durumu, ayrı senaryo bilgisi ve sayaç sözleşmesini tanımlar. S-001 için **SoC 9, makespan 5** el hesabıdır. Pilot ve ana deneyler uygulama doğrulandıktan sonra kaydedilecek.
+[Ortak tasarım](tasarim.md#koşu-sonucu-ve-ölçümler) koşu durumu, ayrı senaryo bilgisi ve sayaç sözleşmesini tanımlar. S-001 için **SoC 9, makespan 5** el hesabıdır. Gerçek pilot D-002'de kayıtlıdır; ana deneyler yürütüldükten sonra ayrı deney kaydıyla eklenecek.
 
 G-016'nın 60 sabit tohumlu küçük senaryo taraması ve G-017'nin referans çözücü karşılaştırmaları algoritma doğrulamasıdır; G-005'in 60 koşuluk deney matrisi değildir. Tekrar komutları ve kapsam [PP teslim notunda](hafta-09/g-016-pp-dogrulama.md), [CBS teslim notunda](hafta-09/g-017-cbs-ilk-surum.md) ve [entegrasyon kanıtında](is-takibi.md#9-hafta--ilk-entegrasyon-kanıtı). Bu sonuçlardan performans karşılaştırması çıkarılmadı.
 
@@ -73,3 +73,23 @@ python scripts/run_experiments.py --verify deney-ciktilari/g019-kabul-20261118-p
 - **Pilot yorumu.** İki yöntemde de başarı 2/3 geçerli girdili koşu. Ortak çözülen iki senaryoda SoC farkı 0. S-002'nin kanıtlı çözümsüzlük etiketi, PP'nin çözüm bulamaması ve CBS'nin zaman aşımından ayrı tutuldu. Altı satırlık tablo, başarılı süre medyanlarının örnek/timeout sayıları ve yorum sınırları asıl raporda.
 - **Geçiş.** Açık teknik engel gözlenmedi. G-023 PR kabulü bekleniyor. Ana deney yürütmesinde temiz commit sabitleme, yeni çıktı dizini, hata/tekrar kaydı ve ham sonuç teslimi rapordaki kontrol listesiyle izlenecek.
 - **Kabul (20 Kasım 2026).** `e4071e3` teslimi kullanıcı komutuyla incelenip `aa2d42a` ile main'e alındı; #60 kapandı. 120 ilgili test, 27 senaryo/54 koşu hazırlığı ve raporun altı ham satırla sayısal eşleşmesi yeniden doğrulandı. Ekip anlatımının doğrudan kullanıcı teyidi ve ek not istemediği de kontrol edildi. [Kabul/hafta kapanışı](is-takibi.md#10-hafta-kapanışı), önceki inceleme bekliyor durumunun yerini alır. Bu işlem yeni deney sonucu üretmez; 54 ana koşu henüz çalıştırılmadı.
+
+#### 24 Kasım 2026 — hazırlığın yeniden kontrolü
+
+- **Amaç/katkı:** Yiğit'in 10. haftayı kontrol edip 11. haftaya hazırlanma talebiyle Codex. Yeni performans deneyi yapılmadı; D-002 ham kayıtları korunarak D-003 hazırlığı tekrar kontrol edildi.
+- **Sürüm/ortam:** Temiz main `48df685eb8f84799922d0f7cf226fdf3775c3435`, `dirty: false`, macOS 27.2.1 arm64, Apple M3, 8 mantıksal çekirdek, 17.179.869.184 bayt RAM. Bu kontrolün yeni `.venv` ortamı CPython **3.13.2**, pytest 9.2.0; önceki pilotun CPython 3.13.0 kaydı değiştirilmedi. `packages.mapf: null`, pyproject 0.1.0; eksik alan tahmin edilmedi. Eski geçici ortamda pytest bulunmadığı için `.venv` oluşturulup pytest kuruldu.
+- **Komutlar (depo kökü):** Aşağıda `python`, `.venv/bin/python` yorumlayıcısıdır. Üretici, verify ve denetim önce mevcut geçici yorumlayıcıyla da geçti; test ortamı hazırlandıktan sonra aynı salt okunur kontroller yeni ortamla tekrarlandı.
+
+```sh
+python -m pytest -q -s
+python scripts/generate_scenarios.py --check
+python scripts/run_experiments.py --dry-run --group main --methods pp cbs --time-limit 30
+python scripts/run_experiments.py --verify docs/hafta-10/kanit/g-020-pilot
+python scripts/audit_pilot.py docs/hafta-10/kanit/g-020-pilot \
+  --production-commit 9fe729f5ce6263cc136525b94fbc0d03faa3d3fe \
+  --delivery-commit e6049c3f16278d20e66eb27435e69f9d874bf3c6
+```
+
+- **Gerçek sonuç:** Tam test paketi `719 passed in 5.76s`, atlanan yok. Üretici 1.0.0 ile 27 senaryo/manifest yeniden üretimde bayt bayt eşleşti. Dry-run 54 benzersiz ana koşu verdi; G-023'teki salt okunur tam SHA-256/yol/seçenek doğrulaması 27/27 PP/CBS çifti, Manhattan, PP `id` ve 30 s ayarını yeniden doğruladı. Manifest SHA-256 `f32458c5774feab5ce073a6cdab4804c5c25f4f31242a3597ecec883c77549f5` değişmedi.
+- **Pilot denetimi:** Metadata/CSV/JSON tutarlı; üretim/teslim commit'lerine sabitlenen denetimde 6/6 koşu, 4/4 rota ve 8/8 dosya eşleşti. S-001 9/5, S-001-K 8/5; koridor PP `COZUM_BULUNAMADI`, CBS `ZAMAN_ASIMI`, plan/maliyet boş ve ayrı çözümsüzlük etiketi korundu. Yeniden üretim veya denetim asıl kanıtı değiştirmedi.
+- **Geçiş/sınır:** 10. hafta kapanışını geri alacak veya 11. haftaya geçişi engelleyecek teknik bulgu yok. 54 gerçek ana koşu, yeni sonuç tablosu/grafiği ve 11. hafta ekip anlatımı henüz yapılmadı. Yeni görev planı bu kontrolün kapsamı değildir; burada yeni deney kimliği veya sonuç uydurulmadı.

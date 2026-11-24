@@ -224,7 +224,11 @@ Hafta çıkışı: PP için genişletilmiş doğrulama kanıtı, küçük örnek
 
 ### 10. hafta kapanışı
 
-G-021, G-020, G-022 ve G-023 kabul edildi. Yiğit'in 20 Kasım'da ekip anlatımının gerçekleştiğine dair verdiği doğrudan teyit kaynak sohbetten doğrulandı; kullanıcı ek not istemediği için katılımcı/açık soru ayrıntıları eklenmedi veya uydurulmadı. Bu kapsamla 10. hafta tamamlandı; 11. haftanın ana deney yürütmesine hazırlık kontrolleri hazırdır. Gerçek 54 ana koşu ve analizi sonraki iştir. Eski plan PR #57 aynı sürümle ve önceki düzeltme geri bildirimiyle açık kalır; bu durum tamamlanan teslimleri geri almaz.
+G-021, G-020, G-022 ve G-023 kabul edildi. Yiğit'in 20 Kasım'da ekip anlatımının gerçekleştiğine dair verdiği doğrudan teyit kaynak sohbetten doğrulandı; kullanıcı ek not istemediği için katılımcı/açık soru ayrıntıları eklenmedi veya uydurulmadı. Bu kapsamla 10. hafta tamamlandı; 11. haftanın ana deney yürütmesine hazırlık kontrolleri hazırdır. Gerçek 54 ana koşu ve analizi sonraki iştir. Eski plan PR #57 kapanış sırasında aynı sürümle açık kalmıştı; bu durum tamamlanan teslimleri geri almadı.
+
+**24 Kasım yeniden kontrolü:** #56/#58/#59/#60 kapalı ve ilgili #61/#62/#64/#66 birleşmeleri güncel main'in geçmişinde. Temiz `48df685eb8f84799922d0f7cf226fdf3775c3435` üzerinde 719 test, pilotun 6/6 kayıt / 4/4 rota / 8/8 dosya denetimi ve 27 senaryo / 54 koşu hazırlığı yeniden başarılı. [Komut, ortam ve sınırlar](deneyler.md#24-kasım-2026--hazırlığın-yeniden-kontrolü). #57'nin `52b9d78` sürümündeki eski durum tablosu birleştirilmedi; sonraki kabul kayıtları planın yerini aldığı için PR [kapanış gerekçesiyle](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/57#issuecomment-7143843276) kapatıldı. Önceki inceleme ve plan geçmişi korunur.
+
+11. haftaya geçişi engelleyen teknik bulgu gözlenmedi. Gerçek 54 ana koşu ve analizi bu kontrolde yapılmadı. Bu sohbetin kontrol talebi yeni görev açmayı kapsamıyordu; Codex'in yanlışlıkla açtığı #68–#71, uygulanmadan ve tamamlandı sayılmadan geri çekilip kapatıldı.
 
 ## Yeni iş kaydı
 
