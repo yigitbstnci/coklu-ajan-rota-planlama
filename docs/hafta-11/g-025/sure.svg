@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+<rect width="640" height="380" fill="#ffffff"/>
+<text x="320.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Depo haritaları: başarılı koşuların planlama süresi medyanı</text>
+<line x1="70" y1="50" x2="70" y2="310" stroke="#333"/>
+<line x1="70" y1="310" x2="620" y2="310" stroke="#333"/>
+<text x="18" y="180.0" transform="rotate(-90 18 180.0)" text-anchor="middle">Medyan planlama süresi (s, log)</text>
+<line x1="66" y1="310.00" x2="620" y2="310.00" stroke="#ddd"/>
+<text x="62" y="314.00" text-anchor="end" font-size="10">1e-4</text>
+<line x1="66" y1="185.00" x2="620" y2="185.00" stroke="#ddd"/>
+<text x="62" y="189.00" text-anchor="end" font-size="10">1e-3</text>
+<line x1="66" y1="60.00" x2="620" y2="60.00" stroke="#ddd"/>
+<text x="62" y="64.00" text-anchor="end" font-size="10">1e-2</text>
+<text x="161.66666666666669" y="330" text-anchor="middle">2 ajan</text>
+<rect x="112.66666666666669" y="269.34" width="46" height="40.66" fill="#2a6fdb"/>
+<text x="135.66666666666669" y="265.34" text-anchor="middle" font-size="10">0.000212</text>
+<text x="135.66666666666669" y="346" text-anchor="middle" font-size="9" fill="#444">n=3, ZA 0</text>
+<rect x="164.66666666666669" y="263.94" width="46" height="46.06" fill="#d9822b"/>
+<text x="187.66666666666669" y="259.94" text-anchor="middle" font-size="10">0.000234</text>
+<text x="187.66666666666669" y="346" text-anchor="middle" font-size="9" fill="#444">n=3, ZA 0</text>
+<text x="345.0" y="330" text-anchor="middle">4 ajan</text>
+<rect x="296.0" y="210.44" width="46" height="99.56" fill="#2a6fdb"/>
+<text x="319.0" y="206.44" text-anchor="middle" font-size="10">0.000626</text>
+<text x="319.0" y="346" text-anchor="middle" font-size="9" fill="#444">n=3, ZA 0</text>
+<rect x="348.0" y="206.76" width="46" height="103.24" fill="#d9822b"/>
+<text x="371.0" y="202.76" text-anchor="middle" font-size="10">0.00067</text>
+<text x="371.0" y="346" text-anchor="middle" font-size="9" fill="#444">n=3, ZA 0</text>
+<text x="528.3333333333334" y="330" text-anchor="middle">8 ajan</text>
+<rect x="479.33333333333337" y="160.03" width="46" height="149.97" fill="#2a6fdb"/>
+<text x="502.33333333333337" y="156.03" text-anchor="middle" font-size="10">0.00158</text>
+<text x="502.33333333333337" y="346" text-anchor="middle" font-size="9" fill="#444">n=3, ZA 0</text>
+<rect x="531.3333333333334" y="119.37" width="46" height="190.63" fill="#d9822b"/>
+<text x="554.3333333333334" y="115.37" text-anchor="middle" font-size="10">0.00335</text>
+<text x="554.3333333333334" y="346" text-anchor="middle" font-size="9" fill="#444">n=3, ZA 0</text>
+<rect x="480" y="32" width="12" height="12" fill="#2a6fdb"/>
+<text x="496" y="42">PP</text>
+<rect x="550" y="32" width="12" height="12" fill="#d9822b"/>
+<text x="566" y="42">CBS</text>
+<text x="320.0" y="370" text-anchor="middle" font-size="11" fill="#444">Yalnızca planlayıcı süresi (stats.runtime_s); tek ölçüm, tek makine. n = başarılı örnek.</text>
+</svg>
