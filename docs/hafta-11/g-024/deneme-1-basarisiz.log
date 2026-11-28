@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "C:\Users\Berkay\Projeler\coklu-ajan-rota-planlama\scripts\g024\calistir.py", line 115, in main
+    execute.execute(chosen, prod, out, command=command, manifest=manifest, progress=progress)
+    ^^^^^^^^^^^^^^^
+AttributeError: 'function' object has no attribute 'execute'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Berkay\Projeler\coklu-ajan-rota-planlama\scripts\g024\calistir.py", line 135, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\Berkay\Projeler\coklu-ajan-rota-planlama\scripts\g024\calistir.py", line 117, in main
+    if (out / execute.METADATA_NAME).is_file():
+              ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'function' object has no attribute 'METADATA_NAME'
+exit=1

@@ -44,8 +44,13 @@ def load_production(prod: Path):
     if not (prod / "mapf" / "__init__.py").is_file():
         raise SystemExit(f"Üretim checkout'u bulunamadı: {prod}")
     sys.path.insert(0, str(prod))
+    import importlib  # noqa: PLC0415
+
     import mapf  # noqa: PLC0415
-    from mapf.experiments import matrix, execute  # noqa: PLC0415
+
+    # Modül olarak yüklenir: paket ``execute`` adıyla fonksiyonu da dışa aktarır.
+    matrix = importlib.import_module("mapf.experiments.matrix")
+    execute = importlib.import_module("mapf.experiments.execute")
 
     loaded = Path(mapf.__file__).resolve().parent
     if loaded != (prod / "mapf").resolve():
