@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "run_id": "main-bottleneck-a08-s22-cbs",
+  "spec": {
+    "run_id": "main-bottleneck-a08-s22-cbs",
+    "group": "main",
+    "method": "cbs",
+    "scenario_id": "bottleneck-a08-s22",
+    "scenario_path": "scenarios/generated/bottleneck-a08-s22.json",
+    "scenario_sha256": "8945d63b9b0b2217232f0153aa320e74100cd1a97083e0eab9f1c41152023a63",
+    "time_limit_s": 30.0,
+    "options": {
+      "heuristic": "manhattan"
+    },
+    "map_type": "bottleneck",
+    "agent_count": 8,
+    "seed": 22,
+    "generator_version": "1.0.0",
+    "generator_parameters": {
+      "width": 32,
+      "height": 32,
+      "wall_x": 16,
+      "door_y": 16,
+      "pocket_count": 0,
+      "left_room_width": 16,
+      "right_room_width": 15,
+      "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+      "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+    }
+  },
+  "planning_time_s": 30.000099699999964,
+  "runner_wall_time_s": 30.022364200000084,
+  "outer_wall_time_s": 30.022597200000064,
+  "result": {
+    "scenario": "bottleneck-a08-s22",
+    "planner": "cbs",
+    "status": "ZAMAN_ASIMI",
+    "known_unsolvable": false,
+    "soc": null,
+    "makespan": null,
+    "planner_status": "ZAMAN_ASIMI",
+    "stats": {
+      "low_level_calls": 5976,
+      "low_level_expanded": 8820688,
+      "low_level_generated": 11627767,
+      "high_level_nodes": 2984,
+      "high_level_generated": 5968,
+      "runtime_s": 30.000099699999964
+    },
+    "info": {},
+    "plan": null,
+    "validation": null,
+    "scenario_errors": null,
+    "error": null,
+    "wall_time_s": 30.022364200000084
+  },
+  "experiment_id": "g-026-bottleneck",
+  "metadata_file": "metadata.json"
+}
