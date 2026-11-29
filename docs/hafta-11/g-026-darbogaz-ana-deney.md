@@ -122,14 +122,16 @@ Tablolar ve grafikler ham JSON'dan [scripts/g026/analiz.py](../../scripts/g026/a
 
 | Koşu | Durum | Sınıf | Kanıt |
 | --- | --- | --- | --- |
-| `main-bottleneck-a08-s11-cbs` | ZAMAN_ASIMI | Algoritma süre sınırında sonuç bulamadı; kod kusuru değil | Planlama 30,00003 s; 4 460 üst seviye dallanma, 8 920 üretilen düğüm, 8 928 A* çağrısı, 8 623 247 genişletme. Plan yok, maliyet boş. |
-| `main-bottleneck-a08-s22-cbs` | ZAMAN_ASIMI | Algoritma süre sınırında sonuç bulamadı; kod kusuru değil | Planlama 30,0001 s; 2 984 üst seviye dallanma, 5 968 üretilen düğüm, 5 976 A* çağrısı, 8 820 688 genişletme. Plan yok, maliyet boş. |
+| `main-bottleneck-a08-s11-cbs` | ZAMAN_ASIMI | Algoritma süre sınırında sonuç bulamadı; kod kusuru gösteren bulgu yok | Planlama 30,00003 s; 4 460 üst seviye dallanma, 8 920 üretilen düğüm, 8 928 A* çağrısı, 8 623 247 genişletme. Plan yok, maliyet boş. |
+| `main-bottleneck-a08-s22-cbs` | ZAMAN_ASIMI | Algoritma süre sınırında sonuç bulamadı; kod kusuru gösteren bulgu yok | Planlama 30,0001 s; 2 984 üst seviye dallanma, 5 968 üretilen düğüm, 5 976 A* çağrısı, 8 820 688 genişletme. Plan yok, maliyet boş. |
 
-**Neden kod kusuru değil?**
+**Sınıflamanın dayanağı ve sınırı.**
 
 - Kayıtlarda istisna veya geçersiz çıktı yok.
 - Planlayıcı durumu `ZAMAN_ASIMI` ve sayaçlar aramanın sınır dolana kadar sürdüğünü gösteriyor.
 - Aynı CBS kodu bu ailede 7 senaryoda ve diğer ailelerde doğrulanmış planlar üretti.
+
+Bu bulgular bir uygulama kusurunu kesin olarak dışlamaz; zaman aşımı kaydını destekler. Ayrıntılı arama izi veya ek tanılama yapılmadığından kök neden kanıtlanmış değildir.
 
 **Bu senaryolar çözümsüz değil.** PP aynı iki senaryoda bağımsız doğrulanmış plan buldu: SoC 274 ve 288. Dolayısıyla senaryolar çözülebilirdir; CBS'nin zaman aşımı çözümsüzlük kanıtı değildir. `known_unsolvable` iki kayıtta da `false` ve koşu durumunu değiştirmedi. Optimal SoC bilinmiyor. Ek tanılama koşusu yapılmadı; başarı hesabı yalnızca ana ölçümdendir.
 
@@ -152,7 +154,7 @@ Tablolar ve grafikler ham JSON'dan [scripts/g026/analiz.py](../../scripts/g026/a
 
 ## Kısa rapor bölümü (darboğaz haritaları)
 
-**Bu düzende sorunun anlamı.** İki oda arasındaki tek hücrelik kapı, her ajanın geçmek zorunda olduğu ortak bir kaynaktır. Kapı aynı anda tek ajana izin verir ve ajanlar iki yönde gelir. Çatışmalar kaçınılmaz ve yoğundur; çözümde asıl mesele hangi ajanın ne zaman geçeceğidir.
+**Bu düzende sorunun anlamı.** İki oda arasındaki tek hücrelik kapı, her ajanın geçmek zorunda olduğu ortak bir kaynaktır. Kapı aynı anda tek ajana izin verir ve ajanlar iki yönde gelir. Kapıdan geçiş zamanları çakıştığında ajanlar koordine edilmelidir; çatışma yoğunluğu başlangıç/hedef yerleşimine bağlıdır. Bu kümenin 2 ajanlı koşularında CBS üst seviye dallanma sayısı sıfırdır.
 
 **Yöntem ve koşullar.**
 
