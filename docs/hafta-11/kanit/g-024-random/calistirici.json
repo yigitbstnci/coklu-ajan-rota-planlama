@@ -1,0 +1,18 @@
+{
+  "tool_path": "scripts/g024/calistir.py",
+  "tool_sha256": "4a39062c0d552436d4c9cbc679f9049e62f0299eaec101959199b292f4fbbbe9",
+  "tool_repo_commit": "d6d42ab056705e3a7b5751987ee861520d3649b0",
+  "tool_repo_dirty": true,
+  "production_commit": "b5eb4c586efc2745a4117a9495950fcf61d570d3",
+  "map_type": "random",
+  "selection": "build_matrix(groups=('main',)) içinden map_type == 'random'",
+  "command": [
+    "python",
+    "scripts/g024/calistir.py",
+    "--prod",
+    "../coklu-ajan-uretim-b5eb4c5",
+    "--out",
+    "docs/hafta-11/kanit/g-024-random"
+  ],
+  "note": "Bu dosya koşulardan sonra yazılır; metadata/CSV/ham JSON değiştirilmez."
+}
