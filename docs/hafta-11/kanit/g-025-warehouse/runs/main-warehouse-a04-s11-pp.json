@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "run_id": "main-warehouse-a04-s11-pp",
+  "spec": {
+    "run_id": "main-warehouse-a04-s11-pp",
+    "group": "main",
+    "method": "pp",
+    "scenario_id": "warehouse-a04-s11",
+    "scenario_path": "scenarios/generated/warehouse-a04-s11.json",
+    "scenario_sha256": "d7dc7773a4e01378c1113be1bf07681ece463db7e27ce68ab5f2651d8a331c1a",
+    "time_limit_s": 30.0,
+    "options": {
+      "heuristic": "manhattan",
+      "priority": "id"
+    },
+    "map_type": "warehouse",
+    "agent_count": 4,
+    "seed": 11,
+    "generator_version": "1.0.0",
+    "generator_parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 2,
+      "shelf_height": 6,
+      "corridor_width": 1,
+      "shelf_columns": 10,
+      "shelf_rows": 4,
+      "margin_left": 1,
+      "margin_right": 2,
+      "margin_top": 2,
+      "margin_bottom": 3,
+      "margin_rule": "artan pay iki kenara bölünür; küçük yarı sol/üst, büyük yarı sağ/alt",
+      "agent_placement": "2n ayrık koridor hücresi örneklenir; ilk n başlangıç, son n hedef"
+    }
+  },
+  "planning_time_s": 0.0003128000000742759,
+  "runner_wall_time_s": 0.003032300000086252,
+  "outer_wall_time_s": 0.003205400000069858,
+  "result": {
+    "scenario": "warehouse-a04-s11",
+    "planner": "pp",
+    "status": "COZULDU",
+    "known_unsolvable": false,
+    "soc": 53,
+    "makespan": 27,
+    "planner_status": "COZULDU",
+    "stats": {
+      "low_level_expanded": 65,
+      "low_level_generated": 223,
+      "low_level_calls": 4,
+      "high_level_nodes": null,
+      "runtime_s": 0.0003128000000742759
+    },
+    "info": {
+      "priority_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "failed_agent": null
+    },
+    "plan": {
+      "0": [
+        [
+          15,
+          29
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          15,
+          23
+        ],
+        [
+          15,
+          22
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          11
+        ]
+      ],
+      "1": [
+        [
+          28,
+          29
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          27,
+          27
+        ],
+        [
+          27,
+          26
+        ],
+        [
+          27,
+          25
+        ],
+        [
+          27,
+          24
+        ],
+        [
+          27,
+          23
+        ],
+        [
+          27,
+          22
+        ],
+        [
+          27,
+          21
+        ],
+        [
+          27,
+          20
+        ],
+        [
+          27,
+          19
+        ],
+        [
+          27,
+          18
+        ],
+        [
+          27,
+          17
+        ],
+        [
+          27,
+          16
+        ],
+        [
+          27,
+          15
+        ],
+        [
+          27,
+          14
+        ],
+        [
+          27,
+          13
+        ],
+        [
+          27,
+          12
+        ],
+        [
+          27,
+          11
+        ],
+        [
+          27,
+          10
+        ]
+      ],
+      "2": [
+        [
+          14,
+          29
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          14,
+          31
+        ],
+        [
+          13,
+          31
+        ],
+        [
+          12,
+          31
+        ]
+      ],
+      "3": [
+        [
+          8,
+          31
+        ],
+        [
+          8,
+          30
+        ],
+        [
+          7,
+          30
+        ]
+      ]
+    },
+    "validation": {
+      "valid": true,
+      "violations": [],
+      "soc": 53,
+      "makespan": 27
+    },
+    "scenario_errors": null,
+    "error": null,
+    "wall_time_s": 0.003032300000086252
+  },
+  "experiment_id": "g-025-warehouse",
+  "metadata_file": "metadata.json"
+}

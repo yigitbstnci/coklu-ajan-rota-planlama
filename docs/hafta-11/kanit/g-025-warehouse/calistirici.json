@@ -1,0 +1,18 @@
+{
+  "tool_path": "scripts/g025/calistir.py",
+  "tool_sha256": "e8bc0bd72fecc565a04d1007193129f30813f63aba3ba197dcce14c62051d9ef",
+  "tool_repo_commit": "ab34331d65e994396131baff7d3660af320c10d4",
+  "tool_repo_dirty": true,
+  "production_commit": "b5eb4c586efc2745a4117a9495950fcf61d570d3",
+  "map_type": "warehouse",
+  "selection": "build_matrix(groups=('main',)) içinden map_type == 'warehouse'",
+  "command": [
+    "python",
+    "scripts/g025/calistir.py",
+    "--prod",
+    "../coklu-ajan-uretim-b5eb4c5",
+    "--out",
+    "docs/hafta-11/kanit/g-025-warehouse"
+  ],
+  "note": "Bu dosya koşulardan sonra yazılır; metadata/CSV/ham JSON değiştirilmez."
+}
