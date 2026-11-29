@@ -232,3 +232,11 @@ Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi
 - Eski plan [PR #57](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/57), tamamlanan işleri Bekliyor gösterdiği ve sonraki kabul kayıtları planın yerini aldığı için [gerekçesiyle](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/57#issuecomment-7143843276) birleştirmeden kapatıldı. Plan dalı ve inceleme/bulgu geçmişi korunur.
 - Codex, hazırlık talebini görev açma yetkisi olarak yanlış yorumlayıp #68–#71'i açtı. Kullanıcı görev açmayı istemediğini belirttiğinde dördü de `not_planned` gerekçesiyle geri çekilip kapatıldı; yerel görev planı kaldırıldı. Görevler üstlenilmiş, uygulanmış veya tamamlanmış sayılmadı.
 - README, görev panosu, deney belgesindeki eski G-023 açık ifadesi ve D-003 yeniden kontrol kaydı güncellendi. 10. hafta tamamlandı; mevcut kontroller 11. haftaya teknik hazırlığı doğruladı. Bu sohbetin işi kontrol ve kayıtla sınırlandı. Kod, senaryo, protokol veya asıl ham kanıt değişmedi; zamanlanmış izleme kurulmadı.
+
+
+## 2026-11-29 — G-024/G-025/G-026 kabul incelemesi ve entegrasyonu
+
+- Yiğit'in komutuyla Agents üç PR'ı #72/#73/#74 kabul koşullarına göre ayrı çalışma alanlarında inceledi. Gerçek katkı sahibi berkay-yalcinn; ayrı insan onayı yapılmış sayılmadı.
+- Tekil 730/730/731 ve birlikte 753 test geçti. 54 kayıt, 52 geçerli rota/maliyet, iki zaman aşımı, 63 dosya hash'i, üretim/araç Git nesneleri, analiz üretimi ve grafikler denetlendi. Ayrıntı [D-004](deneyler.md#d-004--11-hafta-ana-deney-teslimlerinin-kabulü) kaydında.
+- Rapor medyan yazımı ve kanıtı aşan iki ifade düzeltildi. `.gitattributes` çakışmaları tüm ailelerin satırlarını koruyarak çözüldü; ham kanıta dokunulmadı. #77 ve #78 main'e alındı; bu ortak kayıtlar #79 entegrasyonuna eklendi. PR incelemeleri GitHub'da kayıtlıdır.
+- README, görev panosu ve deney kabul/devir kayıtları güncellendi. Mevcut yerel kirli çalışma korunmuştur. Sıradaki iş #75 / G-027; 11. hafta kapanışı ve ekip anlatımı henüz tamamlandı sayılmadı.

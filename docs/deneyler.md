@@ -93,3 +93,24 @@ python scripts/audit_pilot.py docs/hafta-10/kanit/g-020-pilot \
 - **Gerçek sonuç:** Tam test paketi `719 passed in 5.76s`, atlanan yok. Üretici 1.0.0 ile 27 senaryo/manifest yeniden üretimde bayt bayt eşleşti. Dry-run 54 benzersiz ana koşu verdi; G-023'teki salt okunur tam SHA-256/yol/seçenek doğrulaması 27/27 PP/CBS çifti, Manhattan, PP `id` ve 30 s ayarını yeniden doğruladı. Manifest SHA-256 `f32458c5774feab5ce073a6cdab4804c5c25f4f31242a3597ecec883c77549f5` değişmedi.
 - **Pilot denetimi:** Metadata/CSV/JSON tutarlı; üretim/teslim commit'lerine sabitlenen denetimde 6/6 koşu, 4/4 rota ve 8/8 dosya eşleşti. S-001 9/5, S-001-K 8/5; koridor PP `COZUM_BULUNAMADI`, CBS `ZAMAN_ASIMI`, plan/maliyet boş ve ayrı çözümsüzlük etiketi korundu. Yeniden üretim veya denetim asıl kanıtı değiştirmedi.
 - **Geçiş/sınır:** 10. hafta kapanışını geri alacak veya 11. haftaya geçişi engelleyecek teknik bulgu yok. 54 gerçek ana koşu, yeni sonuç tablosu/grafiği ve 11. hafta ekip anlatımı henüz yapılmadı. Yeni görev planı bu kontrolün kapsamı değildir; burada yeni deney kimliği veya sonuç uydurulmadı.
+
+
+## D-004 — 11. hafta ana deney teslimlerinin kabulü
+
+- **Üretim:** `b5eb4c586efc2745a4117a9495950fcf61d570d3`, metadata'da temiz checkout. Manifest SHA-256 `f32458c5774feab5ce073a6cdab4804c5c25f4f31242a3597ecec883c77549f5`. Ortam ilk ölçüm öncesinde [#72 yorumunda](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/72#issuecomment-7239294465) sabitlendi.
+- **Koşullar:** 32×32; 2/4/8 ajan; tohum 11/22/33; PP kimlik sırası, Manhattan; yöntem başına 30 s, tek ölçüm. Rastgele %20, depo 2×6 raf/1 hücre koridor, darboğaz tek geçit/0 bekleme cebi. 54 kaydın senaryo hashleri üretim Git nesneleriyle eşleşti. Pilot ana kümeye katılmadı.
+- **Makine:** Windows 11 / Intel Family 6 Model 154 / 20 mantıksal çekirdek / 16 831 594 496 bayt RAM; CPython 3.14.6, pytest 9.1.1; kurulu mapf paket sürümü eksik, pyproject 0.1.0. Metadata üç ailede aynı. 28 Kasım UTC ölçüm aralıkları sırasıyla 12:36:14–15, 12:46:13–19, 12:51:28–12:52:33; çakışma yok.
+
+| Teslim | Sabit kanıt sürümü | Sonuç ve rapor |
+| --- | --- | --- |
+| G-024 / PR #77 | `e464942` | 18/18 geçerli çözüm; [rapor](hafta-11/g-024-rastgele-ana-deney.md), [ham kayıt](hafta-11/kanit/g-024-random/), [21 dosya hash listesi](hafta-11/g-024/kanit-hashleri.txt) |
+| G-025 / PR #78 | `df9c658` | 18/18 geçerli çözüm; [rapor](hafta-11/g-025-depo-ana-deney.md), [ham kayıt](hafta-11/kanit/g-025-warehouse/), [21 dosya hash listesi](hafta-11/g-025/kanit-hashleri.txt) |
+| G-026 / PR #79 | `c4e8abb` | 16/18 geçerli çözüm, CBS 8 ajan/tohum 11 ve 22 zaman aşımı; [rapor](hafta-11/g-026-darbogaz-ana-deney.md), [ham kayıt](hafta-11/kanit/g-026-bottleneck/), [21 dosya hash listesi](hafta-11/g-026/kanit-hashleri.txt) |
+
+**29 Kasım kabul doğrulaması (Agents):** Üç ailenin `run_experiments.py --verify`, aileye özel `denetle.py --production-commit … --manifest-sha256 …` ve `analiz.py … --check` kontrolleri geçti. 54/54 kayıt, 52/52 başarılı rota ve maliyet; başarısız iki kayıtta boş plan/maliyet; 63/63 kanıt dosyası hash'i doğrulandı. Çalıştırıcı hashleri kayıtlı araç commit'lerindeki Git baytlarıyla aynı. Durum/başarı paydaları, eşleşmiş maliyet farkları ve medyanlar yeniden hesaplandı. Altı vakanın tek ajanlı alt sınırları ayrı BFS hesabıyla, rota farkları ham planlarla kontrol edildi. Dokuz grafik görüntülenerek okundu.
+
+Tekil PR ağaçlarında 730 / 730 / 731 test; üç teslimin birleşik `1da4758` ağacında 753 test geçti (macOS, CPython 3.13 / pytest 9.2). Bundan sonraki farklar yalnızca iki rapor düzeltmesi ve ortak kabul kayıtlarıdır. Üretimde bildirilen Windows pilot denetim testi başarısızlığı korunur; bu incelemede Windows ortamı tekrar kurulmadı. macOS'ta `core.autocrlf=true` ile ilgili tek test de geçti; Windows kök neden açıklaması katkı sahibinin bildirimi olarak değerlendirilir, bağımsız doğrulanmış değildir.
+
+G-024'te 4 ajan PP medyanının rapor yazımı 0,00087 s olarak düzeltildi. G-026'da zaman aşımından kesin 'kod kusuru yok' sonucu çıkarılması ve çatışmanın her senaryoda kaçınılmaz olduğu genellemesi kaldırıldı. Ham ölçümler, planlayıcılar ve protokol değiştirilmedi; yeni zaman ölçümü yapılmadı. İlk başarısız G-024 başlatma denemesi ve gerekçesi teslim raporunda korunur.
+
+G-027 bu değişmez kanıtları kullanarak çapraz karşılaştırma ve rapor taslağını teslim edecek; ekip anlatımı ayrıca teyit edilecek. İki zaman aşımı çözümsüzlük kanıtı değildir: PP aynı senaryolarda geçerli plan bulmuştur.
