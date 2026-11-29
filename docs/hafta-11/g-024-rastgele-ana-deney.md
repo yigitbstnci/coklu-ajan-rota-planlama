@@ -84,7 +84,7 @@ Tablolar ve grafikler ham JSON'dan [scripts/g024/analiz.py](../../scripts/g024/a
 | ---: | --- | ---: | ---: | --- | ---: | ---: | ---: |
 | 2 | PP | 3/3 | 0 | 0,00044, n=3 | 49 | 90 | uygulanamaz |
 | 2 | CBS | 3/3 | 0 | 0,00044, n=3 | 49 | 90 | 0 |
-| 4 | PP | 3/3 | 0 | 0,00089, n=3 | 99 | 202 | uygulanamaz |
+| 4 | PP | 3/3 | 0 | 0,00087, n=3 | 99 | 202 | uygulanamaz |
 | 4 | CBS | 3/3 | 0 | 0,00084, n=3 | 99 | 202 | 0 |
 | 8 | PP | 3/3 | 0 | 0,0031, n=3 | 236 | 750 | uygulanamaz |
 | 8 | CBS | 3/3 | 0 | 0,0205, n=3 | 230 | 5671 | 8 |
