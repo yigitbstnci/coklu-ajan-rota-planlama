@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+<rect width="640" height="380" fill="#ffffff"/>
+<text x="320.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Rastgele haritalar (%20 engel): başarı oranı</text>
+<line x1="70" y1="50" x2="70" y2="310" stroke="#333"/>
+<line x1="70" y1="310" x2="620" y2="310" stroke="#333"/>
+<text x="18" y="180.0" transform="rotate(-90 18 180.0)" text-anchor="middle">Başarı oranı (COZULDU / geçerli girdi)</text>
+<line x1="66" y1="310.00" x2="620" y2="310.00" stroke="#ddd"/>
+<text x="62" y="314.00" text-anchor="end" font-size="10">0%</text>
+<line x1="66" y1="247.50" x2="620" y2="247.50" stroke="#ddd"/>
+<text x="62" y="251.50" text-anchor="end" font-size="10">25%</text>
+<line x1="66" y1="185.00" x2="620" y2="185.00" stroke="#ddd"/>
+<text x="62" y="189.00" text-anchor="end" font-size="10">50%</text>
+<line x1="66" y1="122.50" x2="620" y2="122.50" stroke="#ddd"/>
+<text x="62" y="126.50" text-anchor="end" font-size="10">75%</text>
+<line x1="66" y1="60.00" x2="620" y2="60.00" stroke="#ddd"/>
+<text x="62" y="64.00" text-anchor="end" font-size="10">100%</text>
+<text x="161.66666666666669" y="330" text-anchor="middle">2 ajan</text>
+<rect x="112.66666666666669" y="60.00" width="46" height="250.00" fill="#2a6fdb"/>
+<text x="135.66666666666669" y="56.00" text-anchor="middle" font-size="10">1.00</text>
+<text x="135.66666666666669" y="346" text-anchor="middle" font-size="9" fill="#444">3/3, ZA 0</text>
+<rect x="164.66666666666669" y="60.00" width="46" height="250.00" fill="#d9822b"/>
+<text x="187.66666666666669" y="56.00" text-anchor="middle" font-size="10">1.00</text>
+<text x="187.66666666666669" y="346" text-anchor="middle" font-size="9" fill="#444">3/3, ZA 0</text>
+<text x="345.0" y="330" text-anchor="middle">4 ajan</text>
+<rect x="296.0" y="60.00" width="46" height="250.00" fill="#2a6fdb"/>
+<text x="319.0" y="56.00" text-anchor="middle" font-size="10">1.00</text>
+<text x="319.0" y="346" text-anchor="middle" font-size="9" fill="#444">3/3, ZA 0</text>
+<rect x="348.0" y="60.00" width="46" height="250.00" fill="#d9822b"/>
+<text x="371.0" y="56.00" text-anchor="middle" font-size="10">1.00</text>
+<text x="371.0" y="346" text-anchor="middle" font-size="9" fill="#444">3/3, ZA 0</text>
+<text x="528.3333333333334" y="330" text-anchor="middle">8 ajan</text>
+<rect x="479.33333333333337" y="60.00" width="46" height="250.00" fill="#2a6fdb"/>
+<text x="502.33333333333337" y="56.00" text-anchor="middle" font-size="10">1.00</text>
+<text x="502.33333333333337" y="346" text-anchor="middle" font-size="9" fill="#444">3/3, ZA 0</text>
+<rect x="531.3333333333334" y="60.00" width="46" height="250.00" fill="#d9822b"/>
+<text x="554.3333333333334" y="56.00" text-anchor="middle" font-size="10">1.00</text>
+<text x="554.3333333333334" y="346" text-anchor="middle" font-size="9" fill="#444">3/3, ZA 0</text>
+<rect x="480" y="32" width="12" height="12" fill="#2a6fdb"/>
+<text x="496" y="42">PP</text>
+<rect x="550" y="32" width="12" height="12" fill="#d9822b"/>
+<text x="566" y="42">CBS</text>
+<text x="320.0" y="370" text-anchor="middle" font-size="11" fill="#444">Her çubuk 3 senaryo (tohum 11/22/33). Etiket: başarı/payda, ZA = zaman aşımı. Sınır 30 s.</text>
+</svg>

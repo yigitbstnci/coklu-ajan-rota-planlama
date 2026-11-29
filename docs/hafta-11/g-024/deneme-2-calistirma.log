@@ -1,0 +1,19 @@
+main-random-a02-s11-pp             COZULDU SoC 49 makespan 28  plan 0.0011746000000130152
+main-random-a02-s11-cbs            COZULDU SoC 49 makespan 28  plan 0.001006599999982427
+main-random-a02-s22-pp             COZULDU SoC 49 makespan 42  plan 0.0003468999999540756
+main-random-a02-s22-cbs            COZULDU SoC 49 makespan 42  plan 0.0003216000000065833
+main-random-a02-s33-pp             COZULDU SoC 69 makespan 39  plan 0.0004377999999860549
+main-random-a02-s33-cbs            COZULDU SoC 69 makespan 39  plan 0.00043549999998049316
+main-random-a04-s11-pp             COZULDU SoC 82 makespan 31  plan 0.0005317000000104599
+main-random-a04-s11-cbs            COZULDU SoC 82 makespan 31  plan 0.0005349000000478554
+main-random-a04-s22-pp             COZULDU SoC 99 makespan 34  plan 0.0019308999999338994
+main-random-a04-s22-cbs            COZULDU SoC 99 makespan 34  plan 0.0017632000000276093
+main-random-a04-s33-pp             COZULDU SoC 99 makespan 38  plan 0.0008682000000135304
+main-random-a04-s33-cbs            COZULDU SoC 99 makespan 38  plan 0.0008432999999286039
+main-random-a08-s11-pp             COZULDU SoC 236 makespan 39  plan 0.010358500000052118
+main-random-a08-s11-cbs            COZULDU SoC 230 makespan 42  plan 0.10849940000002789
+main-random-a08-s22-pp             COZULDU SoC 248 makespan 45  plan 0.0031381000000010317
+main-random-a08-s22-cbs            COZULDU SoC 248 makespan 45  plan 0.02047030000005634
+main-random-a08-s33-pp             COZULDU SoC 213 makespan 48  plan 0.0016199000000369779
+main-random-a08-s33-cbs            COZULDU SoC 213 makespan 48  plan 0.0015938000000232933
+exit=0

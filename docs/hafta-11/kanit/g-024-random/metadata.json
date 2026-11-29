@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "experiment_id": "g-024-random",
+  "status": "tamamlandi",
+  "started_at_utc": "2026-11-28T12:36:14Z",
+  "finished_at_utc": "2026-11-28T12:36:15Z",
+  "command": [
+    "python",
+    "scripts/g024/calistir.py",
+    "--prod",
+    "../coklu-ajan-uretim-b5eb4c5",
+    "--out",
+    "docs/hafta-11/kanit/g-024-random"
+  ],
+  "environment": {
+    "git": {
+      "commit": "b5eb4c586efc2745a4117a9495950fcf61d570d3",
+      "branch": "HEAD",
+      "dirty": false,
+      "changed_files": []
+    },
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cpu_model": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_bytes": 16831594496,
+    "python_version": "3.14.6",
+    "python_implementation": "CPython",
+    "packages": {
+      "mapf": null,
+      "pytest": "9.1.1"
+    },
+    "mapf_pyproject_version": "0.1.0",
+    "missing": [
+      "packages.mapf"
+    ]
+  },
+  "manifest": {
+    "path": "scenarios/generated/manifest.json",
+    "sha256": "f32458c5774feab5ce073a6cdab4804c5c25f4f31242a3597ecec883c77549f5"
+  },
+  "settings": {
+    "execution": "tek makine, sırayla, paralel koşu yok",
+    "default_heuristic": "manhattan",
+    "default_pp_priority": "id",
+    "time_limits_s": [
+      30.0
+    ],
+    "time_definitions": {
+      "planning_time_s": "planner_result.stats.runtime_s",
+      "runner_wall_time_s": "RunResult.wall_time_s: geçerlilik denetimi + planlama + doğrulama",
+      "outer_wall_time_s": "dosya okuma + hash + ayrıştırma + runner_wall_time_s"
+    }
+  },
+  "planned_runs": [
+    {
+      "run_id": "main-random-a02-s11-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "random-a02-s11",
+      "scenario_path": "scenarios/generated/random-a02-s11.json",
+      "scenario_sha256": "a15414f4ac20354614a888451bf44b53973dbc4a248a3bb8b817547ff0deac4d",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "random",
+      "agent_count": 2,
+      "seed": 11,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a02-s11-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "random-a02-s11",
+      "scenario_path": "scenarios/generated/random-a02-s11.json",
+      "scenario_sha256": "a15414f4ac20354614a888451bf44b53973dbc4a248a3bb8b817547ff0deac4d",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "random",
+      "agent_count": 2,
+      "seed": 11,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a02-s22-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "random-a02-s22",
+      "scenario_path": "scenarios/generated/random-a02-s22.json",
+      "scenario_sha256": "27cbfe514279b9504801e425791156e167a751d6f3f7988d6c98058bd7837b87",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "random",
+      "agent_count": 2,
+      "seed": 22,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a02-s22-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "random-a02-s22",
+      "scenario_path": "scenarios/generated/random-a02-s22.json",
+      "scenario_sha256": "27cbfe514279b9504801e425791156e167a751d6f3f7988d6c98058bd7837b87",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "random",
+      "agent_count": 2,
+      "seed": 22,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a02-s33-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "random-a02-s33",
+      "scenario_path": "scenarios/generated/random-a02-s33.json",
+      "scenario_sha256": "1ceecc0c4e42ec07577d9c5d867e90d0ed4be0bae9661370fe9c9b9b8da93f9d",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "random",
+      "agent_count": 2,
+      "seed": 33,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a02-s33-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "random-a02-s33",
+      "scenario_path": "scenarios/generated/random-a02-s33.json",
+      "scenario_sha256": "1ceecc0c4e42ec07577d9c5d867e90d0ed4be0bae9661370fe9c9b9b8da93f9d",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "random",
+      "agent_count": 2,
+      "seed": 33,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a04-s11-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "random-a04-s11",
+      "scenario_path": "scenarios/generated/random-a04-s11.json",
+      "scenario_sha256": "53e42d7ac8ac171c519b574ee8dacae662af0eef765a69efe8129ea84335462a",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "random",
+      "agent_count": 4,
+      "seed": 11,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a04-s11-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "random-a04-s11",
+      "scenario_path": "scenarios/generated/random-a04-s11.json",
+      "scenario_sha256": "53e42d7ac8ac171c519b574ee8dacae662af0eef765a69efe8129ea84335462a",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "random",
+      "agent_count": 4,
+      "seed": 11,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a04-s22-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "random-a04-s22",
+      "scenario_path": "scenarios/generated/random-a04-s22.json",
+      "scenario_sha256": "7b291e6743ee11d11364da8ce3ede059f2aaa30868d69b55aee6d123db212951",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "random",
+      "agent_count": 4,
+      "seed": 22,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a04-s22-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "random-a04-s22",
+      "scenario_path": "scenarios/generated/random-a04-s22.json",
+      "scenario_sha256": "7b291e6743ee11d11364da8ce3ede059f2aaa30868d69b55aee6d123db212951",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "random",
+      "agent_count": 4,
+      "seed": 22,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a04-s33-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "random-a04-s33",
+      "scenario_path": "scenarios/generated/random-a04-s33.json",
+      "scenario_sha256": "f9c690995c9c3c885c1a82ed2f84da2e02a0c5cb5dcbce315081952193fb40ab",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "random",
+      "agent_count": 4,
+      "seed": 33,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a04-s33-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "random-a04-s33",
+      "scenario_path": "scenarios/generated/random-a04-s33.json",
+      "scenario_sha256": "f9c690995c9c3c885c1a82ed2f84da2e02a0c5cb5dcbce315081952193fb40ab",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "random",
+      "agent_count": 4,
+      "seed": 33,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a08-s11-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "random-a08-s11",
+      "scenario_path": "scenarios/generated/random-a08-s11.json",
+      "scenario_sha256": "30d40bc2761903ad43afd16531b6254c5a85cad3699c5b1154d08b9b4ecff9d7",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "random",
+      "agent_count": 8,
+      "seed": 11,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a08-s11-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "random-a08-s11",
+      "scenario_path": "scenarios/generated/random-a08-s11.json",
+      "scenario_sha256": "30d40bc2761903ad43afd16531b6254c5a85cad3699c5b1154d08b9b4ecff9d7",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "random",
+      "agent_count": 8,
+      "seed": 11,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a08-s22-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "random-a08-s22",
+      "scenario_path": "scenarios/generated/random-a08-s22.json",
+      "scenario_sha256": "b21181e6da9b80202c0f71ad63efc1e083956686360b6ef40ec0493653525bf2",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "random",
+      "agent_count": 8,
+      "seed": 22,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a08-s22-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "random-a08-s22",
+      "scenario_path": "scenarios/generated/random-a08-s22.json",
+      "scenario_sha256": "b21181e6da9b80202c0f71ad63efc1e083956686360b6ef40ec0493653525bf2",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "random",
+      "agent_count": 8,
+      "seed": 22,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a08-s33-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "random-a08-s33",
+      "scenario_path": "scenarios/generated/random-a08-s33.json",
+      "scenario_sha256": "124c96a10fea086c223ef37faca8ba9aebee049c06deb423d8bbd60b8c0b8198",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "random",
+      "agent_count": 8,
+      "seed": 33,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    },
+    {
+      "run_id": "main-random-a08-s33-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "random-a08-s33",
+      "scenario_path": "scenarios/generated/random-a08-s33.json",
+      "scenario_sha256": "124c96a10fea086c223ef37faca8ba9aebee049c06deb423d8bbd60b8c0b8198",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "random",
+      "agent_count": 8,
+      "seed": 33,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "obstacle_ratio": 0.2,
+        "obstacle_count": 205,
+        "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+        "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+        "max_attempts": 100,
+        "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+      }
+    }
+  ],
+  "completed_runs": [
+    "main-random-a02-s11-pp",
+    "main-random-a02-s11-cbs",
+    "main-random-a02-s22-pp",
+    "main-random-a02-s22-cbs",
+    "main-random-a02-s33-pp",
+    "main-random-a02-s33-cbs",
+    "main-random-a04-s11-pp",
+    "main-random-a04-s11-cbs",
+    "main-random-a04-s22-pp",
+    "main-random-a04-s22-cbs",
+    "main-random-a04-s33-pp",
+    "main-random-a04-s33-cbs",
+    "main-random-a08-s11-pp",
+    "main-random-a08-s11-cbs",
+    "main-random-a08-s22-pp",
+    "main-random-a08-s22-cbs",
+    "main-random-a08-s33-pp",
+    "main-random-a08-s33-cbs"
+  ],
+  "error": null
+}

@@ -1,0 +1,19 @@
+main-warehouse-a02-s11-pp          COZULDU SoC 23 makespan 22  plan 0.00018100000011145312
+main-warehouse-a02-s11-cbs         COZULDU SoC 23 makespan 22  plan 0.00017790000015338592
+main-warehouse-a02-s22-pp          COZULDU SoC 40 makespan 25  plan 0.00021150000020497828
+main-warehouse-a02-s22-cbs         COZULDU SoC 40 makespan 25  plan 0.00023360000000138825
+main-warehouse-a02-s33-pp          COZULDU SoC 65 makespan 36  plan 0.0003762999999707972
+main-warehouse-a02-s33-cbs         COZULDU SoC 65 makespan 36  plan 0.0003670000000965956
+main-warehouse-a04-s11-pp          COZULDU SoC 53 makespan 27  plan 0.0003128000000742759
+main-warehouse-a04-s11-cbs         COZULDU SoC 53 makespan 27  plan 0.00033030000008693605
+main-warehouse-a04-s22-pp          COZULDU SoC 120 makespan 37  plan 0.0006673000000319007
+main-warehouse-a04-s22-cbs         COZULDU SoC 120 makespan 37  plan 0.0006697000001167908
+main-warehouse-a04-s33-pp          COZULDU SoC 112 makespan 43  plan 0.000625900000159163
+main-warehouse-a04-s33-cbs         COZULDU SoC 112 makespan 43  plan 0.0010685999998258922
+main-warehouse-a08-s11-pp          COZULDU SoC 161 makespan 38  plan 0.0021335999999791966
+main-warehouse-a08-s11-cbs         COZULDU SoC 160 makespan 38  plan 5.789015999999947
+main-warehouse-a08-s22-pp          COZULDU SoC 158 makespan 41  plan 0.0013461999999435648
+main-warehouse-a08-s22-cbs         COZULDU SoC 156 makespan 41  plan 0.0027247000000443222
+main-warehouse-a08-s33-pp          COZULDU SoC 233 makespan 42  plan 0.0015839000000141823
+main-warehouse-a08-s33-cbs         COZULDU SoC 233 makespan 42  plan 0.0033497000001716515
+exit=0
