@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "experiment_id": "g-026-bottleneck",
+  "status": "tamamlandi",
+  "started_at_utc": "2026-11-28T12:51:28Z",
+  "finished_at_utc": "2026-11-28T12:52:33Z",
+  "command": [
+    "python",
+    "scripts/g026/calistir.py",
+    "--prod",
+    "../coklu-ajan-uretim-b5eb4c5",
+    "--out",
+    "docs/hafta-11/kanit/g-026-bottleneck"
+  ],
+  "environment": {
+    "git": {
+      "commit": "b5eb4c586efc2745a4117a9495950fcf61d570d3",
+      "branch": "HEAD",
+      "dirty": false,
+      "changed_files": []
+    },
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cpu_model": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 20,
+    "ram_bytes": 16831594496,
+    "python_version": "3.14.6",
+    "python_implementation": "CPython",
+    "packages": {
+      "mapf": null,
+      "pytest": "9.1.1"
+    },
+    "mapf_pyproject_version": "0.1.0",
+    "missing": [
+      "packages.mapf"
+    ]
+  },
+  "manifest": {
+    "path": "scenarios/generated/manifest.json",
+    "sha256": "f32458c5774feab5ce073a6cdab4804c5c25f4f31242a3597ecec883c77549f5"
+  },
+  "settings": {
+    "execution": "tek makine, sırayla, paralel koşu yok",
+    "default_heuristic": "manhattan",
+    "default_pp_priority": "id",
+    "time_limits_s": [
+      30.0
+    ],
+    "time_definitions": {
+      "planning_time_s": "planner_result.stats.runtime_s",
+      "runner_wall_time_s": "RunResult.wall_time_s: geçerlilik denetimi + planlama + doğrulama",
+      "outer_wall_time_s": "dosya okuma + hash + ayrıştırma + runner_wall_time_s"
+    }
+  },
+  "planned_runs": [
+    {
+      "run_id": "main-bottleneck-a02-s11-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "bottleneck-a02-s11",
+      "scenario_path": "scenarios/generated/bottleneck-a02-s11.json",
+      "scenario_sha256": "22317fb9a3d469c82d75bf377f5cf06612ea69566e2b45e24ee15c75c1e6b57f",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 2,
+      "seed": 11,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a02-s11-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "bottleneck-a02-s11",
+      "scenario_path": "scenarios/generated/bottleneck-a02-s11.json",
+      "scenario_sha256": "22317fb9a3d469c82d75bf377f5cf06612ea69566e2b45e24ee15c75c1e6b57f",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 2,
+      "seed": 11,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a02-s22-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "bottleneck-a02-s22",
+      "scenario_path": "scenarios/generated/bottleneck-a02-s22.json",
+      "scenario_sha256": "05989a029c398946b35c8c03073fe237ed45abbba609b0107cceb818b5bd5082",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 2,
+      "seed": 22,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a02-s22-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "bottleneck-a02-s22",
+      "scenario_path": "scenarios/generated/bottleneck-a02-s22.json",
+      "scenario_sha256": "05989a029c398946b35c8c03073fe237ed45abbba609b0107cceb818b5bd5082",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 2,
+      "seed": 22,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a02-s33-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "bottleneck-a02-s33",
+      "scenario_path": "scenarios/generated/bottleneck-a02-s33.json",
+      "scenario_sha256": "2a81934cf644ca20c4218dc4928be14cad15d6f662610ac8289bd3441fa35df4",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 2,
+      "seed": 33,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a02-s33-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "bottleneck-a02-s33",
+      "scenario_path": "scenarios/generated/bottleneck-a02-s33.json",
+      "scenario_sha256": "2a81934cf644ca20c4218dc4928be14cad15d6f662610ac8289bd3441fa35df4",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 2,
+      "seed": 33,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a04-s11-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "bottleneck-a04-s11",
+      "scenario_path": "scenarios/generated/bottleneck-a04-s11.json",
+      "scenario_sha256": "b35c1e103683bca621b5d061ccce78d529daf43605c685d8d6ec28f6c94b2e35",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 4,
+      "seed": 11,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a04-s11-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "bottleneck-a04-s11",
+      "scenario_path": "scenarios/generated/bottleneck-a04-s11.json",
+      "scenario_sha256": "b35c1e103683bca621b5d061ccce78d529daf43605c685d8d6ec28f6c94b2e35",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 4,
+      "seed": 11,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a04-s22-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "bottleneck-a04-s22",
+      "scenario_path": "scenarios/generated/bottleneck-a04-s22.json",
+      "scenario_sha256": "8ac7866edeec9e6e0d19531e0f2fe9184dc00171ac874606a54794e59b9627dd",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 4,
+      "seed": 22,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a04-s22-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "bottleneck-a04-s22",
+      "scenario_path": "scenarios/generated/bottleneck-a04-s22.json",
+      "scenario_sha256": "8ac7866edeec9e6e0d19531e0f2fe9184dc00171ac874606a54794e59b9627dd",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 4,
+      "seed": 22,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a04-s33-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "bottleneck-a04-s33",
+      "scenario_path": "scenarios/generated/bottleneck-a04-s33.json",
+      "scenario_sha256": "7f728504cf68877f7cf44666d2a455d9e6ca65cf31a2a7514e55b45e201fc10d",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 4,
+      "seed": 33,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a04-s33-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "bottleneck-a04-s33",
+      "scenario_path": "scenarios/generated/bottleneck-a04-s33.json",
+      "scenario_sha256": "7f728504cf68877f7cf44666d2a455d9e6ca65cf31a2a7514e55b45e201fc10d",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 4,
+      "seed": 33,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a08-s11-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "bottleneck-a08-s11",
+      "scenario_path": "scenarios/generated/bottleneck-a08-s11.json",
+      "scenario_sha256": "d2472080bb078bcaf74fa4f4011ca999aecf0b0a3c5a157747f0e61240122f73",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 8,
+      "seed": 11,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a08-s11-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "bottleneck-a08-s11",
+      "scenario_path": "scenarios/generated/bottleneck-a08-s11.json",
+      "scenario_sha256": "d2472080bb078bcaf74fa4f4011ca999aecf0b0a3c5a157747f0e61240122f73",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 8,
+      "seed": 11,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a08-s22-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "bottleneck-a08-s22",
+      "scenario_path": "scenarios/generated/bottleneck-a08-s22.json",
+      "scenario_sha256": "8945d63b9b0b2217232f0153aa320e74100cd1a97083e0eab9f1c41152023a63",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 8,
+      "seed": 22,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a08-s22-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "bottleneck-a08-s22",
+      "scenario_path": "scenarios/generated/bottleneck-a08-s22.json",
+      "scenario_sha256": "8945d63b9b0b2217232f0153aa320e74100cd1a97083e0eab9f1c41152023a63",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 8,
+      "seed": 22,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a08-s33-pp",
+      "group": "main",
+      "method": "pp",
+      "scenario_id": "bottleneck-a08-s33",
+      "scenario_path": "scenarios/generated/bottleneck-a08-s33.json",
+      "scenario_sha256": "2a704830388ff219076faa2d16da781d09dd3a372389a31c79f2edf63e6aba4a",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan",
+        "priority": "id"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 8,
+      "seed": 33,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    },
+    {
+      "run_id": "main-bottleneck-a08-s33-cbs",
+      "group": "main",
+      "method": "cbs",
+      "scenario_id": "bottleneck-a08-s33",
+      "scenario_path": "scenarios/generated/bottleneck-a08-s33.json",
+      "scenario_sha256": "2a704830388ff219076faa2d16da781d09dd3a372389a31c79f2edf63e6aba4a",
+      "time_limit_s": 30.0,
+      "options": {
+        "heuristic": "manhattan"
+      },
+      "map_type": "bottleneck",
+      "agent_count": 8,
+      "seed": 33,
+      "generator_version": "1.0.0",
+      "generator_parameters": {
+        "width": 32,
+        "height": 32,
+        "wall_x": 16,
+        "door_y": 16,
+        "pocket_count": 0,
+        "left_room_width": 16,
+        "right_room_width": 15,
+        "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+        "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+      }
+    }
+  ],
+  "completed_runs": [
+    "main-bottleneck-a02-s11-pp",
+    "main-bottleneck-a02-s11-cbs",
+    "main-bottleneck-a02-s22-pp",
+    "main-bottleneck-a02-s22-cbs",
+    "main-bottleneck-a02-s33-pp",
+    "main-bottleneck-a02-s33-cbs",
+    "main-bottleneck-a04-s11-pp",
+    "main-bottleneck-a04-s11-cbs",
+    "main-bottleneck-a04-s22-pp",
+    "main-bottleneck-a04-s22-cbs",
+    "main-bottleneck-a04-s33-pp",
+    "main-bottleneck-a04-s33-cbs",
+    "main-bottleneck-a08-s11-pp",
+    "main-bottleneck-a08-s11-cbs",
+    "main-bottleneck-a08-s22-pp",
+    "main-bottleneck-a08-s22-cbs",
+    "main-bottleneck-a08-s33-pp",
+    "main-bottleneck-a08-s33-cbs"
+  ],
+  "error": null
+}

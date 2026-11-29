@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "run_id": "main-bottleneck-a02-s33-pp",
+  "spec": {
+    "run_id": "main-bottleneck-a02-s33-pp",
+    "group": "main",
+    "method": "pp",
+    "scenario_id": "bottleneck-a02-s33",
+    "scenario_path": "scenarios/generated/bottleneck-a02-s33.json",
+    "scenario_sha256": "2a81934cf644ca20c4218dc4928be14cad15d6f662610ac8289bd3441fa35df4",
+    "time_limit_s": 30.0,
+    "options": {
+      "heuristic": "manhattan",
+      "priority": "id"
+    },
+    "map_type": "bottleneck",
+    "agent_count": 2,
+    "seed": 33,
+    "generator_version": "1.0.0",
+    "generator_parameters": {
+      "width": 32,
+      "height": 32,
+      "wall_x": 16,
+      "door_y": 16,
+      "pocket_count": 0,
+      "left_room_width": 16,
+      "right_room_width": 15,
+      "direction_rule": "çift kimlik sol→sağ, tek kimlik sağ→sol",
+      "agent_placement": "başlangıç bir odada, hedef karşı odada; tüm başlangıç/hedef hücreleri ayrık"
+    }
+  },
+  "planning_time_s": 0.0007272999998804153,
+  "runner_wall_time_s": 0.0034747999998216983,
+  "outer_wall_time_s": 0.0036733000001731853,
+  "result": {
+    "scenario": "bottleneck-a02-s33",
+    "planner": "pp",
+    "status": "COZULDU",
+    "known_unsolvable": false,
+    "soc": 63,
+    "makespan": 34,
+    "planner_status": "COZULDU",
+    "stats": {
+      "low_level_expanded": 151,
+      "low_level_generated": 575,
+      "low_level_calls": 2,
+      "high_level_nodes": null,
+      "runtime_s": 0.0007272999998804153
+    },
+    "info": {
+      "priority_order": [
+        0,
+        1
+      ],
+      "failed_agent": null
+    },
+    "plan": {
+      "0": [
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          17,
+          22
+        ],
+        [
+          17,
+          23
+        ],
+        [
+          17,
+          24
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          17,
+          26
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          24,
+          28
+        ],
+        [
+          25,
+          28
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          27,
+          28
+        ]
+      ],
+      "1": [
+        [
+          30,
+          27
+        ],
+        [
+          30,
+          26
+        ],
+        [
+          30,
+          25
+        ],
+        [
+          30,
+          24
+        ],
+        [
+          30,
+          23
+        ],
+        [
+          30,
+          22
+        ],
+        [
+          30,
+          21
+        ],
+        [
+          30,
+          20
+        ],
+        [
+          30,
+          19
+        ],
+        [
+          30,
+          18
+        ],
+        [
+          30,
+          17
+        ],
+        [
+          30,
+          16
+        ],
+        [
+          29,
+          16
+        ],
+        [
+          28,
+          16
+        ],
+        [
+          27,
+          16
+        ],
+        [
+          26,
+          16
+        ],
+        [
+          25,
+          16
+        ],
+        [
+          24,
+          16
+        ],
+        [
+          23,
+          16
+        ],
+        [
+          22,
+          16
+        ],
+        [
+          21,
+          16
+        ],
+        [
+          20,
+          16
+        ],
+        [
+          19,
+          16
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          14,
+          14
+        ]
+      ]
+    },
+    "validation": {
+      "valid": true,
+      "violations": [],
+      "soc": 63,
+      "makespan": 34
+    },
+    "scenario_errors": null,
+    "error": null,
+    "wall_time_s": 0.0034747999998216983
+  },
+  "experiment_id": "g-026-bottleneck",
+  "metadata_file": "metadata.json"
+}

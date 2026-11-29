@@ -1,0 +1,19 @@
+main-bottleneck-a02-s11-pp         COZULDU SoC 45 makespan 25  plan 0.0007401000000299973
+main-bottleneck-a02-s11-cbs        COZULDU SoC 45 makespan 25  plan 0.0015538000000105967
+main-bottleneck-a02-s22-pp         COZULDU SoC 65 makespan 38  plan 0.002047599999968952
+main-bottleneck-a02-s22-cbs        COZULDU SoC 65 makespan 38  plan 0.0018308999999590014
+main-bottleneck-a02-s33-pp         COZULDU SoC 63 makespan 34  plan 0.0007272999998804153
+main-bottleneck-a02-s33-cbs        COZULDU SoC 63 makespan 34  plan 0.0007054999998672429
+main-bottleneck-a04-s11-pp         COZULDU SoC 115 makespan 40  plan 0.0036115000000336295
+main-bottleneck-a04-s11-cbs        COZULDU SoC 113 makespan 36  plan 0.20620759999997063
+main-bottleneck-a04-s22-pp         COZULDU SoC 125 makespan 41  plan 0.02165910000007898
+main-bottleneck-a04-s22-cbs        COZULDU SoC 125 makespan 41  plan 0.07418150000012247
+main-bottleneck-a04-s33-pp         COZULDU SoC 98 makespan 37  plan 0.0073829999998906715
+main-bottleneck-a04-s33-cbs        COZULDU SoC 95 makespan 36  plan 0.0684776000000511
+main-bottleneck-a08-s11-pp         COZULDU SoC 274 makespan 47  plan 0.04073940000012044
+main-bottleneck-a08-s11-cbs        ZAMAN_ASIMI  plan 30.00002960000006
+main-bottleneck-a08-s22-pp         COZULDU SoC 288 makespan 54  plan 0.026985500000137108
+main-bottleneck-a08-s22-cbs        ZAMAN_ASIMI  plan 30.000099699999964
+main-bottleneck-a08-s33-pp         COZULDU SoC 232 makespan 48  plan 0.02306910000015705
+main-bottleneck-a08-s33-cbs        COZULDU SoC 221 makespan 44  plan 3.9680879999998524
+exit=0

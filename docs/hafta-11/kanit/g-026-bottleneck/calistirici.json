@@ -1,0 +1,18 @@
+{
+  "tool_path": "scripts/g026/calistir.py",
+  "tool_sha256": "7ddbd323518d02e68255e6befbb7aa6581a2ca124f1dc2e41e7afd8c23f91ad0",
+  "tool_repo_commit": "e0660f20d7321f4a4059bc88b0bee95940e06e6e",
+  "tool_repo_dirty": true,
+  "production_commit": "b5eb4c586efc2745a4117a9495950fcf61d570d3",
+  "map_type": "bottleneck",
+  "selection": "build_matrix(groups=('main',)) içinden map_type == 'bottleneck'",
+  "command": [
+    "python",
+    "scripts/g026/calistir.py",
+    "--prod",
+    "../coklu-ajan-uretim-b5eb4c5",
+    "--out",
+    "docs/hafta-11/kanit/g-026-bottleneck"
+  ],
+  "note": "Bu dosya koşulardan sonra yazılır; metadata/CSV/ham JSON değiştirilmez."
+}

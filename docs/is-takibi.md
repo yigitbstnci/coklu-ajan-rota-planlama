@@ -8,7 +8,7 @@ Ekip işleri farklı alanlardan görev bazında üstlenir (K-010). İş alanlar�
 
 ## Genel yol haritası — 6–12. haftalar
 
-**10. hafta tamamlandı.** Dört teslim ve ekip anlatımı [kapanış kaydında](#10-hafta-kapanışı) doğrulandı. Önceki haftaların kabul kayıtları aşağıda korunur; 8. hafta vizeye ayrılmıştı. Sonraki proje çalışması 11. haftanın 54 ana deney koşusu ve analizidir.
+**10. hafta tamamlandı.** Dört teslim ve ekip anlatımı [kapanış kaydında](#10-hafta-kapanışı) doğrulandı. Önceki haftaların kabul kayıtları aşağıda korunur; 8. hafta vizeye ayrılmıştı. 11. haftanın üç deney teslimi kabul edildi; sıradaki iş G-027 çapraz değerlendirme ve rapor taslağıdır. 11. hafta henüz kapanmadı.
 
 Proje: Çoklu Ajan Rota Planlama. Hedef: 6–12. haftaları kapsayan takvimin sonunda, 13. haftaya sunuma hazır girmek. Kullanıcının isteğiyle 8. hafta vizeye ayrılmıştır; altı aktif proje haftası vardır. Aşağıdaki takvim önerilen yol haritasıdır; tamamlanmış işleri göstermez.
 
@@ -19,7 +19,7 @@ Proje: Çoklu Ajan Rota Planlama. Hedef: 6–12. haftaları kapsayan takvimin so
 | 8 | Vize haftası — proje görevi planlanmaz. | Sınavlara ayrılmış hafta. |
 | 9 | Öncelikli planlamayı tamamlama; bekleme, kavşak ve dar geçit testlerini yapma. Ortak A* üzerinden CBS geliştirmesine paralel başlama. | Test edilmiş temel yöntem ve CBS'nin ilk sürümü. |
 | 10 | CBS'yi tamamlayıp çatışma çözümünü test etme; iki yöntemi ortak deney düzenine bağlama. Harita çeşitlerini tamamlayıp pilot deneylerle hataları giderme. | Aynı senaryolarda çalışan iki yöntem ve doğrulanmış karşılaştırma altyapısı. |
-| 11 | Farklı ajan sayıları ve engel oranlarıyla deneyleri yürütme; süre, başarı, düğüm sayısı ve yol maliyetini analiz etme. | Sonuç tabloları/grafikleri, başarısızlık analizi ve rapor taslağı. |
+| 11 | Sabit aile kurallarında farklı ajan sayıları ve harita türleriyle deneyleri yürütme; süre, başarı, düğüm sayısı ve yol maliyetini analiz etme. | Sonuç tabloları/grafikleri, başarısızlık analizi ve rapor taslağı. |
 | 12 | Son hataları giderme; rapor ve sunumu tamamlama; demo, yedek demo kaydı ve ekip sunum provası hazırlama. | 13. hafta için hazır sunum, rapor ve gösterilebilir proje. |
 
 PR’lar tek çıktıya odaklanan küçük parçalarla hazırlanır. Kullanıcı hafta ortasında ve sonunda komutla inceleme başlatabilir. Ekip üyeleri aktif haftaların sonunda katkılarını birbirine kısa örneklerle anlatır.
@@ -233,3 +233,19 @@ G-021, G-020, G-022 ve G-023 kabul edildi. Yiğit'in 20 Kasım'da ekip anlatım�
 ## Yeni iş kaydı
 
 Kalıcı G-... kimliği, kapsam, sorumlu, gözden geçiren, durum, bağımlılıklar ve tamamlanma ölçütü ekle. İş sırasında değiştirilmesi beklenen dosya/bileşenleri belirt. Bitişte doğrulama kanıtını ve varsa inceleme sonucunu kaydet. Yeni uygulama işleri, problem ve arayüzler netleştikçe bu panoya eklenir.
+
+
+## 11. hafta — Ana deney teslimleri
+
+29 Kasım 2026: Yiğit'in komutuyla Agents kabul incelemesi yaptı. Geçerli dağılım #72–#75'tir; eski #68–#71 kullanılmaz.
+
+| İş | Sorumlu | İnceleyen | Durum ve teslim | Bağımlılık |
+| --- | --- | --- | --- | --- |
+| G-024 — Rastgele 18 koşu, denetim ve analiz | berkay-yalcinn | Agents, komutla | Tamamlandı; [#72](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/72), [PR #77](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/77), teslim `e464942`, birleşme `58e87a0` | G-023 |
+| G-025 — Depo 18 koşu, denetim ve analiz | berkay-yalcinn | Agents, komutla | Tamamlandı; [#73](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/73), [PR #78](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/78), teslim `df9c658`, birleşme `d337ad6` | G-023 |
+| G-026 — Darboğaz 18 koşu, denetim ve analiz | berkay-yalcinn | Agents, komutla | Kabul koşulları doğrulandı; [#74](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/74), [PR #79](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/79). Kanıt ve düzeltilmiş rapor teslimi `c4e8abb`; bu entegrasyonun main'e birleşmesiyle tamamlanır. | G-023 |
+| G-027 — 54 koşunun çapraz denetimi, karşılaştırma ve rapor taslağı | Atanmadı | Agents, komutla | Bekliyor; [#75](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/75) | G-024/G-025/G-026 |
+
+Kabul kanıtı ve değişmez teslim bağlantıları [D-004](deneyler.md#d-004--11-hafta-ana-deney-teslimlerinin-kabulü) kaydındadır. Her aile 9 senaryo/18 koşu, bağımsız rota ve maliyet doğrulaması, üç tekrar üretilebilir grafik, en az iki kanıtlı vaka ve kısa rapor teslim etti. İnsan incelemesi uydurulmadı; depo sahibinin hesabından Agents incelemesi yapıldı. Zorunlu ayrı onay veya CI kontrolü bulunmuyordu; main yetki kuralları değiştirilmedi.
+
+Bu kabul incelemesi G-027'nin dört kişilik plan içindeki bağımsız çapraz analiz ve rapor tesliminin yerine geçmez. Ekip anlatımı teyit edilmedi; 11. hafta kapanmadı.
