@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "run_id": "main-random-a04-s33-cbs",
+  "spec": {
+    "run_id": "main-random-a04-s33-cbs",
+    "group": "main",
+    "method": "cbs",
+    "scenario_id": "random-a04-s33",
+    "scenario_path": "scenarios/generated/random-a04-s33.json",
+    "scenario_sha256": "f9c690995c9c3c885c1a82ed2f84da2e02a0c5cb5dcbce315081952193fb40ab",
+    "time_limit_s": 30.0,
+    "options": {
+      "heuristic": "manhattan"
+    },
+    "map_type": "random",
+    "agent_count": 4,
+    "seed": 33,
+    "generator_version": "1.0.0",
+    "generator_parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.2,
+      "obstacle_count": 205,
+      "obstacle_count_rule": "floor(obstacle_ratio * width * height + 0.5)",
+      "connectivity": "tüm serbest hücreler tek 4-komşu bileşen; değilse aynı akışla yeniden dene",
+      "max_attempts": 100,
+      "agent_placement": "2n ayrık serbest hücre örneklenir; ilk n başlangıç, son n hedef"
+    }
+  },
+  "planning_time_s": 0.0008432999999286039,
+  "runner_wall_time_s": 0.0050900999999612395,
+  "outer_wall_time_s": 0.005267699999990327,
+  "result": {
+    "scenario": "random-a04-s33",
+    "planner": "cbs",
+    "status": "COZULDU",
+    "known_unsolvable": false,
+    "soc": 99,
+    "makespan": 38,
+    "planner_status": "COZULDU",
+    "stats": {
+      "low_level_calls": 4,
+      "low_level_expanded": 202,
+      "low_level_generated": 628,
+      "high_level_nodes": 0,
+      "high_level_generated": 1,
+      "runtime_s": 0.0008432999999286039
+    },
+    "info": {},
+    "plan": {
+      "0": [
+        [
+          20,
+          28
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          18,
+          23
+        ],
+        [
+          17,
+          23
+        ],
+        [
+          16,
+          23
+        ],
+        [
+          15,
+          23
+        ],
+        [
+          14,
+          23
+        ],
+        [
+          13,
+          23
+        ],
+        [
+          12,
+          23
+        ],
+        [
+          11,
+          23
+        ],
+        [
+          10,
+          23
+        ],
+        [
+          9,
+          23
+        ],
+        [
+          8,
+          23
+        ],
+        [
+          7,
+          23
+        ],
+        [
+          6,
+          23
+        ],
+        [
+          5,
+          23
+        ],
+        [
+          4,
+          23
+        ],
+        [
+          4,
+          24
+        ],
+        [
+          4,
+          25
+        ],
+        [
+          3,
+          25
+        ],
+        [
+          2,
+          25
+        ]
+      ],
+      "1": [
+        [
+          30,
+          7
+        ],
+        [
+          30,
+          8
+        ],
+        [
+          30,
+          9
+        ],
+        [
+          29,
+          9
+        ],
+        [
+          29,
+          10
+        ],
+        [
+          28,
+          10
+        ],
+        [
+          27,
+          10
+        ],
+        [
+          27,
+          9
+        ],
+        [
+          26,
+          9
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          24,
+          9
+        ],
+        [
+          24,
+          10
+        ],
+        [
+          24,
+          11
+        ],
+        [
+          24,
+          12
+        ],
+        [
+          24,
+          13
+        ],
+        [
+          23,
+          13
+        ],
+        [
+          22,
+          13
+        ],
+        [
+          21,
+          13
+        ],
+        [
+          20,
+          13
+        ],
+        [
+          19,
+          13
+        ],
+        [
+          18,
+          13
+        ],
+        [
+          17,
+          13
+        ]
+      ],
+      "2": [
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          17
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          19
+        ],
+        [
+          21,
+          19
+        ],
+        [
+          22,
+          19
+        ],
+        [
+          23,
+          19
+        ],
+        [
+          24,
+          19
+        ],
+        [
+          25,
+          19
+        ],
+        [
+          26,
+          19
+        ],
+        [
+          27,
+          19
+        ],
+        [
+          28,
+          19
+        ]
+      ],
+      "3": [
+        [
+          23,
+          28
+        ],
+        [
+          23,
+          27
+        ],
+        [
+          23,
+          26
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          23,
+          22
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          18,
+          21
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          15,
+          21
+        ]
+      ]
+    },
+    "validation": {
+      "valid": true,
+      "violations": [],
+      "soc": 99,
+      "makespan": 38
+    },
+    "scenario_errors": null,
+    "error": null,
+    "wall_time_s": 0.0050900999999612395
+  },
+  "experiment_id": "g-024-random",
+  "metadata_file": "metadata.json"
+}
