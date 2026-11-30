@@ -1,0 +1,459 @@
+{
+  "production_commit": "b5eb4c586efc2745a4117a9495950fcf61d570d3",
+  "manifest": {
+    "path": "scenarios/generated/manifest.json",
+    "sha256": "f32458c5774feab5ce073a6cdab4804c5c25f4f31242a3597ecec883c77549f5"
+  },
+  "families": [
+    {
+      "task": "G-024",
+      "map_type": "random",
+      "label": "Rastgele",
+      "evidence": "docs/hafta-11/kanit/g-024-random",
+      "hash_list": "docs/hafta-11/g-024/kanit-hashleri.txt",
+      "family_results": "docs/hafta-11/g-024/sonuclar.json",
+      "delivery_commit": "e464942d12a4b21f0e9dbdeaebe4f9fd77c37139",
+      "pr": "77",
+      "experiment_id": "g-024-random",
+      "measurement_utc": [
+        "2026-11-28T12:36:14Z",
+        "2026-11-28T12:36:15Z"
+      ],
+      "metadata_command": [
+        "python",
+        "scripts/g024/calistir.py",
+        "--prod",
+        "../coklu-ajan-uretim-b5eb4c5",
+        "--out",
+        "docs/hafta-11/kanit/g-024-random"
+      ]
+    },
+    {
+      "task": "G-025",
+      "map_type": "warehouse",
+      "label": "Depo",
+      "evidence": "docs/hafta-11/kanit/g-025-warehouse",
+      "hash_list": "docs/hafta-11/g-025/kanit-hashleri.txt",
+      "family_results": "docs/hafta-11/g-025/sonuclar.json",
+      "delivery_commit": "df9c65878ba4359677b5c00db9b767923380b544",
+      "pr": "78",
+      "experiment_id": "g-025-warehouse",
+      "measurement_utc": [
+        "2026-11-28T12:46:13Z",
+        "2026-11-28T12:46:19Z"
+      ],
+      "metadata_command": [
+        "python",
+        "scripts/g025/calistir.py",
+        "--prod",
+        "../coklu-ajan-uretim-b5eb4c5",
+        "--out",
+        "docs/hafta-11/kanit/g-025-warehouse"
+      ]
+    },
+    {
+      "task": "G-026",
+      "map_type": "bottleneck",
+      "label": "Darboğaz",
+      "evidence": "docs/hafta-11/kanit/g-026-bottleneck",
+      "hash_list": "docs/hafta-11/g-026/kanit-hashleri.txt",
+      "family_results": "docs/hafta-11/g-026/sonuclar.json",
+      "delivery_commit": "c4e8abbd8b0cec555c3f13d8959c995632e544e4",
+      "pr": "79",
+      "experiment_id": "g-026-bottleneck",
+      "measurement_utc": [
+        "2026-11-28T12:51:28Z",
+        "2026-11-28T12:52:33Z"
+      ],
+      "metadata_command": [
+        "python",
+        "scripts/g026/calistir.py",
+        "--prod",
+        "../coklu-ajan-uretim-b5eb4c5",
+        "--out",
+        "docs/hafta-11/kanit/g-026-bottleneck"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/calistirici.json",
+      "sha256": "5bd1556eb5b963c726aab3dc8fec8a5e6224434ab693e4854eb59d9ec75c8f13",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/metadata.json",
+      "sha256": "695082701717bd2ac677151aa8b6decbe4c2433e80445285706017260b808d37",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a02-s11-cbs.json",
+      "sha256": "7f825cb4e7d57788c1fd9234d065b76cbb745ddfee3702ba3bdce4cd143b3ccc",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a02-s11-pp.json",
+      "sha256": "82852903fd4d25013c9a1646107b9e199511f3dd380a35dcf539df7797a3052c",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a02-s22-cbs.json",
+      "sha256": "5fb332c845f70b1356c31c155ddbb61c9ddf5e9c422ff11fdf936f78d8221fd6",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a02-s22-pp.json",
+      "sha256": "7611a67daa3570cab571322cc381a487655eefb615e1eddd87cbaf0fd3d3ff49",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a02-s33-cbs.json",
+      "sha256": "34e68a1fda2b7a7168ad14a47591090c57887e21a8f695237c54503f32f098a8",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a02-s33-pp.json",
+      "sha256": "8a42ead1ca75abcd89188cd16e9089e67601c6d537ee4d5a48dd3129c2ddc43b",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a04-s11-cbs.json",
+      "sha256": "f8a8927dc3c857d0166786a9b6abd254e7296b3651e6f5f25ea60287fb399c56",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a04-s11-pp.json",
+      "sha256": "9387a143c05e1bded78ed282d4d7b73e7c781313729eae3177cd1ff32bb801a3",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a04-s22-cbs.json",
+      "sha256": "b6253199985137911c47531bce43b779dc06114dfd0ec6fd021ed9de352cfe97",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a04-s22-pp.json",
+      "sha256": "b25b94b3bf5636c300f84523c7c2a15642c825aee230bc6f70fd124c69455dad",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a04-s33-cbs.json",
+      "sha256": "3edf85b685f0faf4a126ffa3fc2bb1bf58fcc66d251617aa42314ea85e1b1f60",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a04-s33-pp.json",
+      "sha256": "1b6e0ee332f29ba25b006a4b8376e9ad081abd712ad2ee1c3547a50ebfe911fb",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a08-s11-cbs.json",
+      "sha256": "470396b2b519edcd38160df5891131d106b20a95c4b61a60d96fc460cf0d74c6",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a08-s11-pp.json",
+      "sha256": "7d78d0252d155698b514f935607dbee1d401ab96556e11f9f427a35cc8af34f3",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a08-s22-cbs.json",
+      "sha256": "d0fdb29ece5ca10b6477f6bce13b4898870cbf61b8833f89539cd501071fcb1c",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a08-s22-pp.json",
+      "sha256": "ab8f2a6f8ceb4d4fc2e910935b2e6a9297c7032308f4f61609d9af03a1bfddef",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a08-s33-cbs.json",
+      "sha256": "e941704ebd794aa431afb1677fa80474627fbb6d746694f501a0a5f7f818875d",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/runs/main-random-a08-s33-pp.json",
+      "sha256": "2c93022ac3987ff26a49cd4e8a01b1f1986b177d51c6a25a716aeadd77b2d592",
+      "git_match": true
+    },
+    {
+      "task": "G-024",
+      "path": "docs/hafta-11/kanit/g-024-random/summary.csv",
+      "sha256": "82ed58911c49f17f932400830120745a6ee5841ff9eb5e1e321118f6a9583dbf",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/calistirici.json",
+      "sha256": "1dd68c70f124d3b1b054524ff096b4f0306adb67267a9110b2cf54a3a907c094",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/metadata.json",
+      "sha256": "33384b07abb54a5bcac325eddc27ca7334767f390c5cd4bb81e28e97a9e61482",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a02-s11-cbs.json",
+      "sha256": "3852865ba7985730309f46b0e7b04b11a2fd4c070b17fc34ca101cb701d4edfb",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a02-s11-pp.json",
+      "sha256": "72fbada8e7cc622cdfeeac76e33881fd5f16c7a980be18253b932428d4915a50",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a02-s22-cbs.json",
+      "sha256": "3693455e884cbdbca6764a326f116eee6d37166f912f9e0cc53406f400c92a31",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a02-s22-pp.json",
+      "sha256": "db2ea85aa81f47963a81b5d851ebb4c161c0d63c421fd2cc9f0f2716d8d3d722",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a02-s33-cbs.json",
+      "sha256": "f9819a7a2629e8676cd6ed1d49504b0d3266c46fc0fab39f511f979ddbcca8d2",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a02-s33-pp.json",
+      "sha256": "70490a9ef242226416f157904292506327df609d2f60065d175a421e92b08ad1",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a04-s11-cbs.json",
+      "sha256": "d50d83121aec76c7914ee3a95264feeb73f9f833880f8c72d4d6dffd1e4074c5",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a04-s11-pp.json",
+      "sha256": "5f8ece5b7501756185a17e7d2e1ac016c39a5875cd886a69421b7e8501682459",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a04-s22-cbs.json",
+      "sha256": "fce1c9307021578be15aa2b209d4d6c81545bb7f5aef726b9e61b880b86a5930",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a04-s22-pp.json",
+      "sha256": "9b6438112bd8099120d74ef7b7ef3dcfacec8d31e244f57b4d5f23a4dbdfadbe",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a04-s33-cbs.json",
+      "sha256": "0001846be8ae67be3509f45defb4c70ca019ae6c96df5a3bd9b029ea209033d7",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a04-s33-pp.json",
+      "sha256": "a9718b0ab9fdbf5f6636954e5f4f3d58f56478ddf0be8e739784f2672476f552",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a08-s11-cbs.json",
+      "sha256": "80054c0609d17bcb3911301fc4f233910513afb51cdf9f4a2229e91240ef6078",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a08-s11-pp.json",
+      "sha256": "f7a5208042a50ed46d561eccea99afab5d76d74bf3c4115680bd7b47574f61c2",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a08-s22-cbs.json",
+      "sha256": "6e5cdc66721bad32b9e92145b0cec7d9144901c00a4e83f99777e705e6945228",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a08-s22-pp.json",
+      "sha256": "6d3bdce8e1b71fd7e8aae343067b6e0ae278aaf25ca229ff1983ddc7e9b212ec",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a08-s33-cbs.json",
+      "sha256": "452cd1df546186f62ea34bf36e89616428dee9aa2dbb63e7698708a857c1dc69",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/runs/main-warehouse-a08-s33-pp.json",
+      "sha256": "fe29df37c349657ada4c4a34bbdcd6c19b74922be3af7b5ad82f89c4253d5441",
+      "git_match": true
+    },
+    {
+      "task": "G-025",
+      "path": "docs/hafta-11/kanit/g-025-warehouse/summary.csv",
+      "sha256": "2580f562950807c56bd9f7f84fe215afb93544af9554c43d6c98658becdcb221",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/calistirici.json",
+      "sha256": "c7a3386b70b539ffed10f7af74d1eb8e2ec302f7d6454eccabe3372b3a5417aa",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/metadata.json",
+      "sha256": "bf6438b19665f0f67d690e3815fb0e273a042e142f4dcb914af714d1d22024c1",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a02-s11-cbs.json",
+      "sha256": "9e8edc7c55accc06b5d62751f09a49c8f60def4f3a4fd2d694271259cca9e653",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a02-s11-pp.json",
+      "sha256": "53a5be63d6d0edab8798d68b343720668944e09be3560d4d625020be4350a171",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a02-s22-cbs.json",
+      "sha256": "a1e2d042be205c6a19ca99eb9a07482892cb85974d17534d31dd6de875dda1c4",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a02-s22-pp.json",
+      "sha256": "15473a2ab36f4502bd2d73eb9068d0cfca9274a44f4e64177e0b406062b1e99a",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a02-s33-cbs.json",
+      "sha256": "fabbf345a68588a176e8230ba0cd884e3262c8fc35462ebdc52c4d1d26d24a7c",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a02-s33-pp.json",
+      "sha256": "12e07e6d4398babea761da5f4060f7b8350d161ef49d0681386355eb70b676d4",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a04-s11-cbs.json",
+      "sha256": "ed416763f871e28eaacbf3e2ea5f5832649387f1e01ce33b13e471ec103c0f81",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a04-s11-pp.json",
+      "sha256": "280f04af0d233185d6f8455fc93c11b8b09b36892eaba93bacfc75aa617ec9ae",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a04-s22-cbs.json",
+      "sha256": "c61d4c25c94e7002e7b125691850bba7f9602af3ba1aea085919e86621015a6d",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a04-s22-pp.json",
+      "sha256": "1b5f1f6ee76493a4a1700ef49c822e23f217f98ff40c236b2dad89fe966e97c6",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a04-s33-cbs.json",
+      "sha256": "53a5f06d6707daba4e876feca60fef86fe06f790eba6822973158f58a80b80d2",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a04-s33-pp.json",
+      "sha256": "2d4b22843ae4121a87e806d5bc81a341151510ce13bdb5c1274cc330db139216",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a08-s11-cbs.json",
+      "sha256": "7cbd1e3b924918183ebaa191af2fb7c2e58194c74b2f53fa9ddae0bea5586e29",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a08-s11-pp.json",
+      "sha256": "cff068d8546738698bcc67e21026acd7c612e38bfd210bb235f9c2c9d47917d0",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a08-s22-cbs.json",
+      "sha256": "3e83f651ab6868553919b6754eb56c920718b05013efc4a8bd302d34f90fcf45",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a08-s22-pp.json",
+      "sha256": "ee5f85841369c04f4f8b9f08a6008f417d224cf1d7a4b944d8d8b18ca8e7e72f",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a08-s33-cbs.json",
+      "sha256": "a5efc77bd051b2a2fa76abf8ca040a9c0b73a18244561ad7547692843be240fb",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/runs/main-bottleneck-a08-s33-pp.json",
+      "sha256": "23db3c9b69da63272e4641e68ec924f7861cd44ce1843d2f8f82d97aa6e5ce09",
+      "git_match": true
+    },
+    {
+      "task": "G-026",
+      "path": "docs/hafta-11/kanit/g-026-bottleneck/summary.csv",
+      "sha256": "13f1b6e9ec1764ac844d050cb0f7a267ae51769458f500dcd9dece1e6b18a9de",
+      "git_match": true
+    }
+  ],
+  "note": "Kaynak kümeler ayrı deneylerdir; bu dosya birleşik metadata değil, envanterdir."
+}
