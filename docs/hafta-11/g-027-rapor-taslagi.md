@@ -1,6 +1,6 @@
 # G-027 — 54 koşunun çapraz denetimi, karşılaştırması ve 11. hafta rapor taslağı
 
-İş: [#75](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/75). Sorumlu: Atanmadı. Taban: `main` `4904139`.
+İş: [#75](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/75). Sorumlu: berkay-yalcinn. Taban: `main` `4904139`.
 
 Bu görev yeni ana koşu üretmez. G-024, G-025 ve G-026'nın kabul edilmiş teslimlerini sabit commit'lerden değiştirmeden okur ve bütün kümeyi yeniden denetler. Ardından birleşik tablo ve grafikleri üretir ve üç rapor bölümünü tek bir taslakta birleştirir.
 
@@ -128,11 +128,11 @@ PP 27/27, CBS 25/27. Geçersiz girdi yok.
 | Rastgele | PP | 0,00044 [3] | 0,00087 [3] | 0,0031 [3] |
 | Rastgele | CBS | 0,00044 [3] | 0,00084 [3] | 0,0205 [3] |
 | Depo | PP | 0,00021 [3] | 0,00063 [3] | 0,0016 [3] |
-| Depo | CBS | 0,00023 [3] | 0,00067 [3] | 0,0034 [3] |
+| Depo | CBS | 0,00023 [3] | 0,00067 [3] | 0,0033 [3] |
 | Darboğaz | PP | 0,00074 [3] | 0,0074 [3] | 0,027 [3] |
 | Darboğaz | CBS | 0,0016 [3] | 0,074 [3] | 3,97 [**1**] |
 
-Darboğaz 8 ajan CBS medyanı tek başarılı örnektir. İki zaman aşımı (30 s) medyana girmez, başarı paydasında kalır. Depo 8 ajan CBS medyanı 0,0034 s olsa da aynı hücrede bir koşu 5,79 s sürdü (`warehouse-a08-s11`); medyan bu yayılımı göstermez.
+Darboğaz 8 ajan CBS medyanı tek başarılı örnektir. İki zaman aşımı (30 s) medyana girmez, başarı paydasında kalır. Depo 8 ajan CBS medyanı 0,0033 s olsa da aynı hücrede bir koşu 5,79 s sürdü (`warehouse-a08-s11`); medyan bu yayılımı göstermez.
 
 ![Başarılı süre medyanı](g-027/sure.svg)
 
@@ -200,11 +200,11 @@ Darboğaz 8 ajan CBS medyanı tek başarılı örnektir. İki zaman aşımı (30
 
 Bu kümede:
 
-- **Rastgele ve depo:** İki yöntem de her ajan sayısında bütün senaryoları milisaniyeler içinde çözdü ve çoğunlukla aynı maliyeti buldu. CBS'nin maliyet üstünlüğü yalnızca 8 ajanda ve küçük (1–6 adım) kaldı.
+- **Rastgele ve depo:** İki yöntem de her ajan sayısında bütün senaryoları çözdü ve çoğunlukla aynı maliyeti buldu. Süreler çoğunlukla milisaniye mertebesindeydi; depo `a08-s11` CBS koşusu 5,79 s sürdü. CBS'nin maliyet üstünlüğü yalnızca 8 ajanda ve küçük (1–6 adım) kaldı.
 - **Darboğaz:** Tek geçit iki yöntem arasındaki ödünleşimi belirginleştirdi.
   - CBS çözdüğü senaryolarda en büyük maliyet kazancını sağladı: 4 ajanda 2–3, 8 ajanda 11 adım.
   - Aynı düzende arama büyüklüğü ajan sayısıyla çok hızlı arttı ve 8 ajanda 3 senaryonun 2'sinde 30 s sınırında sonuç vermedi.
-  - PP her senaryoda hızlı ve geçerli ama daha pahalı planlar üretti.
+  - PP her senaryoda hızlı ve geçerli plan üretti; iki yöntemin de çözdüğü yedi darboğaz senaryosunun üçünde daha pahalı, dördünde eşit SoC elde etti.
 
 Gözlenen maliyet farklarının nedenleri ham rotalarda gösterildi: PP'nin sabit sırasının hedef, koridor ve kapı çatışmalarını düşük öncelikli ajanlara yüklemesi. Bu bulgular üç tohumluk bir kümeye dayanıyor; 12. haftadaki rapor ve sunum bu sınırlarla birlikte sunulmalı.
 
@@ -217,12 +217,12 @@ Gözlenen maliyet farklarının nedenleri ham rotalarda gösterildi: PP'nin sabi
 | Rastgele aile teslimi (G-024) | Kabul edildi | PR #77, D-004 |
 | Depo aile teslimi (G-025) | Kabul edildi | PR #78, D-004 |
 | Darboğaz aile teslimi (G-026) | Kabul edildi | PR #79, D-004 |
-| 54 kaydın çapraz denetimi | Bu teslimde yapıldı; kabul bekliyor | Bölüm A; `capraz.py --check`, 17 test |
-| Birleşik analiz (tablo + 3 grafik) | Bu teslimde yapıldı; kabul bekliyor | `docs/hafta-11/g-027/` |
-| Hata analizi | Bu teslimde yapıldı; kabul bekliyor | B.5 |
-| Rapor taslağı | Bu teslimde yapıldı; kabul bekliyor | Bölüm B |
-| Ekip içi kısa anlatım | **Bekliyor** | Gerçekleştiğine dair teyit yok; tarih ve teyit kaydedilince güncellenecek |
-| Ortak kayıtlar (görev panosu, `deneyler.md`, günlük) | Bekliyor | Komutla entegrasyonda güncellenecek; bu PR yalnızca kendi teslim dosyalarını değiştirir |
+| 54 kaydın çapraz denetimi | Kabul incelemesinde doğrulandı | Bölüm A; `capraz.py --check`, 17 test |
+| Birleşik analiz (tablo + 3 grafik) | Kabul incelemesinde doğrulandı | `docs/hafta-11/g-027/` |
+| Hata analizi | Kabul incelemesinde doğrulandı | B.5 |
+| Rapor taslağı | Kabul incelemesinde doğrulandı | Bölüm B |
+| Ekip anlatım belgesi | Hazır; güncel kabul koşulu karşılandı | [Anlatım rehberi](ekip-anlatimi.md); 2 Aralık kullanıcı talebiyle toplantı teyidi yerine belge teslimi. Toplantı yapılmış sayılmadı. |
+| Ortak kayıtlar (görev panosu, `deneyler.md`, günlük) | Güncellendi | PR #80 kabul entegrasyonu; [D-005](../deneyler.md#d-005--g-027-çapraz-analiz-kabulü) |
 
 Raporun son tasarımı, sunum, demo/yedek video ve sunum provası 12. haftanın kapsamındadır.
 
@@ -239,3 +239,10 @@ Tam test paketi sonucu PR açıklamasındadır.
 
 - **Ortam:** Bu denetim Windows'ta (CPython 3.14.6) çalıştırıldı.
 - **Bilinen test başarısızlığı:** Bu makinede `tests/test_pilot_audit.py::test_pilot_passes_read_only_without_planners` testinin bilinen başarısızlığı sürüyor. D-004'e göre macOS'ta geçiyor; bu iş kapsamında düzeltilmedi.
+
+
+### 2 Aralık 2026 — Kabul incelemesi
+
+İlk teslim `6af82fa` üzerinde 770 test geçti. İncelemede tüm süre/eşleşme örnekleri boşken grafik üretiminin hata vermesi ve eksik kayıt bulgusundan sonra analiz aşamasına devam edilmesi düzeltildi; üç regresyon testi eklendi. Son tam paket **773 test** geçti (macOS 27.2.1 arm64, CPython 3.13.2, pytest 9.2.0); G-027 test sayısı 20 oldu. `--check` ile 54/54 kayıt, 52/52 rota, 63/63 kaynak dosya ve türetilmiş dosyaların bayt eşitliği yeniden doğrulandı. Kaynak kanıtlar değişmedi. Raporun tüm koşuları milisaniye düzeyinde ve bütün PP çözümlerini daha pahalı gösteren genellemeleri ile depo medyanının yuvarlaması düzeltildi. Windows test sonucu yukarıda tarihsel kayıt olarak korunur; Windows yeniden çalıştırılmadı.
+
+Kullanıcı 2 Aralık'ta gerçek ekip anlatımı teyidi yerine bir anlatım Markdown belgesini yeterli kabul etti. [K-013](../kararlar.md#k-013--11-hafta-anlatım-belgesi) bu koşul değişikliğini kaydeder; toplantı/katılım gerçekleşmiş sayılmaz. Güncel kabul koşulları karşılandı; bu teslimin main'e birleşmesi 11. hafta kapanışını tamamlar.

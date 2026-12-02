@@ -763,7 +763,7 @@ def success_svg(table) -> str:
 def time_svg(table) -> str:
     vals = [t["median_planning_time_s_solved"] for t in table if t["median_planning_time_s_solved"]]
     base, top = H - BOTTOM, TOP + 6
-    lo, hi = math.floor(math.log10(min(vals))), math.ceil(math.log10(max(vals)))
+    lo, hi = (math.floor(math.log10(min(vals))), math.ceil(math.log10(max(vals)))) if vals else (-4, 0)
     hi = hi if hi > lo else lo + 1
     y_of = lambda v: base - (math.log10(v) - lo) / (hi - lo) * (base - top)  # noqa: E731
     body = _axes("Medyan planlama süresi (s, log)", [(y_of(10.0 ** e), f"1e{e}") for e in range(lo, hi + 1)])
@@ -778,7 +778,7 @@ def time_svg(table) -> str:
 def soc_svg(pair_summary) -> str:
     base, top = H - BOTTOM, TOP + 6
     vals = [s["mean_soc_diff"] for s in pair_summary if s["mean_soc_diff"] is not None]
-    hi, lo = max(max(vals), 1.0), min(min(vals), 0.0)
+    hi, lo = (max(max(vals), 1.0), min(min(vals), 0.0)) if vals else (1.0, 0.0)
     y_of = lambda v: base - (v - lo) / (hi - lo) * (base - top)  # noqa: E731
     step = max(1, math.ceil((hi - lo) / 5))
     body = _axes("Ortalama SoC_PP − SoC_CBS (adım)", [(y_of(v), str(v)) for v in range(int(lo), int(math.ceil(hi)) + 1, step)])
@@ -807,6 +807,8 @@ def soc_svg(pair_summary) -> str:
 
 def build(root: Path, read_git: GitReader | None = git_blob) -> tuple[list[str], dict[str, bytes]]:
     problems, derived = audit_all(root, read_git)
+    if problems:
+        return problems, {}
     rows = derived["rows"]
     table = group_table(rows)
     pairs, pair_summary = matched_costs(rows)

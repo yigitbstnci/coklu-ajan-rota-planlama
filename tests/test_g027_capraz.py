@@ -263,3 +263,39 @@ def test_eslesme_yoksa_sahte_sifir_yok():
     assert s["matched"] == 0 and s["mean_soc_diff"] is None and s["sum_soc_diff"] is None
     t = capraz.group_table(rows)[0]
     assert t["success_rate"] == 0 and t["median_planning_time_s_solved"] is None
+
+
+@pytest.mark.parametrize("mode", ["timeout", "unmatched"])
+def test_bos_orneklerde_grafikler_uretilir(mode):
+    """Tamamen boş süre/eşleşme kümeleri de sıfır sonuç uydurmadan çizilir."""
+    import re
+    import xml.etree.ElementTree as ET
+
+    rows = [
+        _row(fam["map_type"], n, seed, method,
+             "COZULDU" if mode == "unmatched" and method == "pp" else "ZAMAN_ASIMI",
+             soc=10 if mode == "unmatched" and method == "pp" else None,
+             mk=5 if mode == "unmatched" and method == "pp" else None,
+             t=0.1 if mode == "unmatched" and method == "pp" else 30.0, hl=1)
+        for fam in capraz.FAMILIES for n in capraz.AGENT_COUNTS
+        for seed in capraz.SEEDS for method in capraz.METHODS
+    ]
+    table = capraz.group_table(rows)
+    _, summary = capraz.matched_costs(rows)
+    duration = capraz.time_svg(table)
+    cost = capraz.soc_svg(summary)
+    ET.fromstring(duration)
+    ET.fromstring(cost)
+    assert "başarı yok" in duration and "ortak çözüm yok" in cost
+    cost_data = json.loads(re.search(r"<desc>(.*)</desc>", cost).group(1))
+    assert all(d["mean_soc_diff"] is None and d["matched"] == 0 for d in cost_data)
+    if mode == "timeout":
+        time_data = json.loads(re.search(r"<desc>(.*)</desc>", duration).group(1))
+        assert all(d["value"] is None for d in time_data)
+
+
+def test_eksik_kayitta_build_analiz_uretmez(copy_root):
+    _run(copy_root, "G-025", "main-warehouse-a02-s11-cbs").unlink()
+    problems, files = capraz.build(copy_root)
+    assert any("ham kayıt yok" in p for p in problems)
+    assert files == {}

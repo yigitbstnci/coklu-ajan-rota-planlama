@@ -115,3 +115,12 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 - Etkilenen bileşenler, görevler ve belgeler:
 - Uygulama/doğrulama durumu:
 - Varsa yerine geçtiği / yerine geçen karar:
+
+
+## K-013 — 11. hafta anlatım belgesi
+
+- Tarih/durum: 2026-12-02, Yiğit tarafından kabul edildi.
+- Bağlam: G-027/#75, teknik teslimlere ek olarak gerçek ekip anlatımı teyidi istiyordu. Kullanıcı kabul incelemesi ve uygun PR'ın birleşmesini istedi; “ekip içi anlatım için bir anlatım md si oluştur yeter” dedi.
+- Karar: Yalnızca 11. hafta kapanışında toplantı teyidi yerine [ekip anlatım rehberi](hafta-11/ekip-anlatimi.md) teslim edilir. Diğer teknik kabul koşulları korunur.
+- Seçenek/gerekçe: Gerçek toplantı teyidini beklemek yerine dört kişinin kullanabileceği, kaynaklı açıklama ve kontrol sorularını içeren belge seçildi; dayanak doğrudan kullanıcı talebidir.
+- Etki: #75, G-027 raporunun kapanış tablosu ve görev kaydı güncellenir. Önceki toplantı koşulu bu hafta için yerini belge teslimine bırakır; gerçekleşmiş toplantı, katılım veya sunum provası uydurulmaz. Diğer haftaların şartları değişmez.

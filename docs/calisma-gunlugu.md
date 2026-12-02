@@ -240,3 +240,11 @@ Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi
 - Tekil 730/730/731 ve birlikte 753 test geçti. 54 kayıt, 52 geçerli rota/maliyet, iki zaman aşımı, 63 dosya hash'i, üretim/araç Git nesneleri, analiz üretimi ve grafikler denetlendi. Ayrıntı [D-004](deneyler.md#d-004--11-hafta-ana-deney-teslimlerinin-kabulü) kaydında.
 - Rapor medyan yazımı ve kanıtı aşan iki ifade düzeltildi. `.gitattributes` çakışmaları tüm ailelerin satırlarını koruyarak çözüldü; ham kanıta dokunulmadı. #77 ve #78 main'e alındı; bu ortak kayıtlar #79 entegrasyonuna eklendi. PR incelemeleri GitHub'da kayıtlıdır.
 - README, görev panosu ve deney kabul/devir kayıtları güncellendi. Mevcut yerel kirli çalışma korunmuştur. Sıradaki iş #75 / G-027; 11. hafta kapanışı ve ekip anlatımı henüz tamamlandı sayılmadı.
+
+
+## 2026-12-02 — G-027 kabulü ve 11. hafta kapanış teslimi
+
+- Yiğit'in komutuyla Agents, berkay-yalcinn'in PR #80 teslimini #75 kabul koşullarıyla karşılaştırdı. Yerel klasördeki mevcut değişiklikler korunarak ayrı geçici worktree kullanıldı.
+- 54/54 kayıt, 52/52 rota ve 63/63 değişmez kaynak dosya doğrulandı; üç grafik görüntülendi. İlk 770 testten sonra iki boş-grafik sınır durumu ve eksik kayıtta analize devam sorunu düzeltildi; son **773 test** geçti. Kanıt ve komutlar [D-005](deneyler.md#d-005--g-027-çapraz-analiz-kabulü) kaydındadır.
+- Kullanıcının yeni talebiyle [ekip-anlatimi.md](hafta-11/ekip-anlatimi.md) hazırlandı; toplantı teyidi koşulunun yerine belge teslimi [K-013](kararlar.md#k-013--11-hafta-anlatım-belgesi) ile kaydedildi. Gerçek toplantı veya bağımsız insan incelemesi uydurulmadı.
+- Rapor genellemeleri/yuvarlama, README, görev, karar ve deney kayıtları güncellendi; aynı PR'a eklendi. Ana deney ve türetilmiş kanıt dosyaları değişmedi. Sonraki kapsam 12. haftanın rapor/sunum/demo/provasıdır.
