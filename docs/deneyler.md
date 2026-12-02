@@ -114,3 +114,14 @@ Tekil PR ağaçlarında 730 / 730 / 731 test; üç teslimin birleşik `1da4758` 
 G-024'te 4 ajan PP medyanının rapor yazımı 0,00087 s olarak düzeltildi. G-026'da zaman aşımından kesin 'kod kusuru yok' sonucu çıkarılması ve çatışmanın her senaryoda kaçınılmaz olduğu genellemesi kaldırıldı. Ham ölçümler, planlayıcılar ve protokol değiştirilmedi; yeni zaman ölçümü yapılmadı. İlk başarısız G-024 başlatma denemesi ve gerekçesi teslim raporunda korunur.
 
 G-027 bu değişmez kanıtları kullanarak çapraz karşılaştırma ve rapor taslağını teslim edecek; ekip anlatımı ayrıca teyit edilecek. İki zaman aşımı çözümsüzlük kanıtı değildir: PP aynı senaryolarda geçerli plan bulmuştur.
+
+
+## D-005 — G-027 çapraz analiz kabulü
+
+- Tarih/katkı: 2026-12-02; berkay-yalcinn'in G-027/#75 teslimi, Yiğit'in komutuyla Agents tarafından incelendi. İlk teslim `6af82faafab224ff71ce29e1cb83519f69b5cee7`, taban `4904139`. Sonraki inceleme düzeltmeleri aynı [PR #80](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/80) üzerinden teslim edilir.
+- Kaynaklar: D-004'teki üç sabit aile teslimi/üretim sürümü ve ortamı korunur. Yeni ana koşu yapılmadı. [Rapor](hafta-11/g-027-rapor-taslagi.md), [envanter](hafta-11/g-027/envanter.json), [54 izlenebilir satır](hafta-11/g-027/satirlar.csv) ve [sayısal tablolar](hafta-11/g-027/sonuclar.md) asıl kayıtlardır.
+- Gerçek doğrulama: `python -m pytest -q` ilk teslimde 770, inceleme düzeltmelerinden sonra **773 passed**; `python scripts/g027/capraz.py --out docs/hafta-11/g-027 --check` başarılı. 63/63 kaynak dosya sabit Git nesneleriyle, 54/54 koşu kapsam/ortam/sözleşmeyle, 52/52 rota/maliyet bağımsız doğrulayıcıyla eşleşti. Üç aile kontrol hücresi ve çizim verileri test edildi; üç SVG görüntülenerek kontrol edildi. Türetilmiş dosyalar bayt bayt aynı kaldı.
+- İnceleme ortamı: macOS 27.2.1 arm64, CPython 3.13.2, pytest 9.2.0. Katkı sahibinin Windows'ta bildirdiği pilot testi başarısızlığı başarılı sayılmadı; Windows yeniden çalıştırılmadı.
+- Düzeltmeler: Boş başarılı/eşleşmiş örneklerde süre ve SoC grafikleri açık eksik-veri etiketi üretir; eksik/bozuk kanıt bulgusunda `build` türetilmiş veri üretmeden döner. Üç regresyon testi eklendi. Gerçek ham ölçümler, algoritmalar ve senaryolar değişmedi.
+- Sonuç: PP 27/27, CBS 25/27; iki CBS darboğaz/8 ajan zaman aşımı başarı paydasında. 25 maliyet eşleşmesinin 19'u eşit, 6'sında CBS daha ucuz. Zaman aşımı çözümsüzlük değildir. Üç tohum, tek ölçüm ve düzen/yoğunluk karışıklığı nedeniyle evrensel üstünlük iddiası yok.
+- Kapanış: [K-013](kararlar.md#k-013--11-hafta-anlatım-belgesi) uyarınca anlatım belgesi teslim edildi; gerçek toplantı teyidi artık bu haftanın kapanış koşulu değildir. PR #80 entegrasyonu ile teknik kabul ve hafta kapanışı tamamlanır.

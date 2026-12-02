@@ -8,7 +8,7 @@ Ekip işleri farklı alanlardan görev bazında üstlenir (K-010). İş alanlar�
 
 ## Genel yol haritası — 6–12. haftalar
 
-**10. hafta tamamlandı.** Dört teslim ve ekip anlatımı [kapanış kaydında](#10-hafta-kapanışı) doğrulandı. Önceki haftaların kabul kayıtları aşağıda korunur; 8. hafta vizeye ayrılmıştı. 11. haftanın üç deney teslimi kabul edildi; sıradaki iş G-027 çapraz değerlendirme ve rapor taslağıdır. 11. hafta henüz kapanmadı.
+**10. hafta tamamlandı.** Dört teslim ve ekip anlatımı [kapanış kaydında](#10-hafta-kapanışı) doğrulandı. Önceki haftaların kabul kayıtları aşağıda korunur; 8. hafta vizeye ayrılmıştı. 11. haftanın dört teslimi kabul edildi; [kapanış kaydı](#11-hafta-kapanışı) PR #80 entegrasyonuyla tamamlanır. Sıradaki kapsam 12. haftadır.
 
 Proje: Çoklu Ajan Rota Planlama. Hedef: 6–12. haftaları kapsayan takvimin sonunda, 13. haftaya sunuma hazır girmek. Kullanıcının isteğiyle 8. hafta vizeye ayrılmıştır; altı aktif proje haftası vardır. Aşağıdaki takvim önerilen yol haritasıdır; tamamlanmış işleri göstermez.
 
@@ -243,9 +243,16 @@ Kalıcı G-... kimliği, kapsam, sorumlu, gözden geçiren, durum, bağımlılı
 | --- | --- | --- | --- | --- |
 | G-024 — Rastgele 18 koşu, denetim ve analiz | berkay-yalcinn | Agents, komutla | Tamamlandı; [#72](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/72), [PR #77](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/77), teslim `e464942`, birleşme `58e87a0` | G-023 |
 | G-025 — Depo 18 koşu, denetim ve analiz | berkay-yalcinn | Agents, komutla | Tamamlandı; [#73](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/73), [PR #78](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/78), teslim `df9c658`, birleşme `d337ad6` | G-023 |
-| G-026 — Darboğaz 18 koşu, denetim ve analiz | berkay-yalcinn | Agents, komutla | Kabul koşulları doğrulandı; [#74](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/74), [PR #79](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/79). Kanıt ve düzeltilmiş rapor teslimi `c4e8abb`; bu entegrasyonun main'e birleşmesiyle tamamlanır. | G-023 |
-| G-027 — 54 koşunun çapraz denetimi, karşılaştırma ve rapor taslağı | Atanmadı | Agents, komutla | Bekliyor; [#75](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/75) | G-024/G-025/G-026 |
+| G-026 — Darboğaz 18 koşu, denetim ve analiz | berkay-yalcinn | Agents, komutla | Tamamlandı; [#74](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/74), [PR #79](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/79). Kanıt ve düzeltilmiş rapor teslimi `c4e8abb`; `4904139` birleşmesiyle main'dedir. | G-023 |
+| G-027 — 54 koşunun çapraz denetimi, karşılaştırma ve rapor taslağı | berkay-yalcinn | Agents, komutla | Kabul edildi; [PR #80](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/80) entegrasyonu; [#75](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/75) | G-024/G-025/G-026 |
 
 Kabul kanıtı ve değişmez teslim bağlantıları [D-004](deneyler.md#d-004--11-hafta-ana-deney-teslimlerinin-kabulü) kaydındadır. Her aile 9 senaryo/18 koşu, bağımsız rota ve maliyet doğrulaması, üç tekrar üretilebilir grafik, en az iki kanıtlı vaka ve kısa rapor teslim etti. İnsan incelemesi uydurulmadı; depo sahibinin hesabından Agents incelemesi yapıldı. Zorunlu ayrı onay veya CI kontrolü bulunmuyordu; main yetki kuralları değiştirilmedi.
 
 Bu kabul incelemesi G-027'nin dört kişilik plan içindeki bağımsız çapraz analiz ve rapor tesliminin yerine geçmez. Ekip anlatımı teyit edilmedi; 11. hafta kapanmadı.
+
+
+### 11. hafta kapanışı
+
+2 Aralık 2026: G-024/G-025/G-026 main'dedir. G-027 / [PR #80](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/80) için 54 kaydın denetimi, birleşik tablo/üç grafik, hata analizi ve rapor taslağı doğrulandı; 773 test geçti. [D-005](deneyler.md#d-005--g-027-çapraz-analiz-kabulü) ayrıntılı kabul kanıtıdır.
+
+Yiğit'in talebiyle gerçek anlatım teyidi koşulunun yerini [ekip anlatım belgesi](hafta-11/ekip-anlatimi.md) aldı ([K-013](kararlar.md#k-013--11-hafta-anlatım-belgesi)). Belge hazır; toplantı yapılmış sayılmadı. Güncel koşullar karşılandı ve PR #80'in main'e birleşmesiyle G-027 ve 11. hafta tamamlanır. Sıradaki iş 12. hafta rapor, sunum, demo/yedek video ve provadır; bu incelemede yeni issue açılmadı.
