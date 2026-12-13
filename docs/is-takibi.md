@@ -261,3 +261,7 @@ Yiğit'in talebiyle gerçek anlatım teyidi koşulunun yerini [ekip anlatım bel
 
 - Sorumlu ve gözden geçiren Atanmadı. Durum incelemede. Bağımlılık G-017, G-021, G-027. [D-006 kanıtı](deneyler.md#d-006--cbs-çatışma-önceliği) ve [doğrulama](calisma-gunlugu.md#2026-12-13--g-028-cbs-optimizasyon-deneyi).
 - CBS ve CLI'da isteğe bağlı seçim, referans testleri ve ayrı deney kaydı. Kabul için temel davranış korunmalı, bağımsız doğrulama ve küçük örneklerde optimum kontrolleri geçmeli, 27 senaryoda aynı süre sınırıyla başarı, eşleşmiş SoC, süre ve düğüm sayıları karşılaştırılmalı.
+
+### G-030 — Tek kapıda çizelgeleme destekli CBS
+
+Sorumlu ve gözden geçiren Atanmadı. Durum devam ediyor. G-028 (#81) tabanında CBS, CLI ve deney araçları. G-029 yerel ölçümleri araştırma motivasyonudur. Kabul için alt sınır gerekçesi, kısıtsız geri dönüş, bağımsız referans testleri, eş girdili karşılaştırma ve 30 saniyede %85 üstü başarı hedefi incelenecek. Eski deneyler korunacak.
