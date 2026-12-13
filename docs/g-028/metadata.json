@@ -1,0 +1,28 @@
+{
+  "commit": "bf6f4e455c7b2257b22d98de77983a2c80817017",
+  "system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.2",
+  "limit_s": 30,
+  "variants": [
+    [
+      "first",
+      "manhattan"
+    ],
+    [
+      "first-cache",
+      "manhattan"
+    ],
+    [
+      "cardinal",
+      "manhattan"
+    ],
+    [
+      "cardinal-bypass",
+      "manhattan"
+    ],
+    [
+      "cardinal-bypass",
+      "bfs"
+    ]
+  ]
+}

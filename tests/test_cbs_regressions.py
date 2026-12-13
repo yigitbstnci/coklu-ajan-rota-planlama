@@ -137,7 +137,11 @@ def _small_scenario(agent_count: int, seed: int) -> Scenario:
 
 
 @pytest.mark.parametrize("agent_count,seed", SEEDS, ids=[f"a{n}-s{s:02d}" for n, s in SEEDS])
-def test_sabit_tohumda_cbs_referans_optimumuyla_uyumlu(agent_count, seed):
+@pytest.mark.parametrize("strategy,heuristic", [
+    ("first", "manhattan"), ("first-cache", "manhattan"), ("cardinal", "manhattan"),
+    ("cardinal-bypass", "manhattan"), ("cardinal-bypass", "bfs"),
+])
+def test_sabit_tohumda_cbs_referans_optimumuyla_uyumlu(agent_count, seed, strategy, heuristic):
     scenario = _small_scenario(agent_count, seed)
     assert not check_scenario(scenario)
     state_bound = perm(scenario.grid.num_free(), agent_count) * 2**agent_count
@@ -149,7 +153,7 @@ def test_sabit_tohumda_cbs_referans_optimumuyla_uyumlu(agent_count, seed):
         print(f"{scenario.id} REFERANS_TAMAMLANMADI: {exc}")
         raise
 
-    result = cbs.plan(scenario, CBS_TIME_LIMIT_S, options={"heuristic": "manhattan"})
+    result = cbs.plan(scenario, CBS_TIME_LIMIT_S, options={"heuristic": heuristic, "strategy": strategy})
     report = validate(scenario, result.plan) if result.plan is not None else None
     print(json.dumps({
         "id": scenario.id,

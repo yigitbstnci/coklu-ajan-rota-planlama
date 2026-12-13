@@ -259,5 +259,5 @@ Yiğit'in talebiyle gerçek anlatım teyidi koşulunun yerini [ekip anlatım bel
 
 ### G-028 — CBS kardinal çatışma önceliği
 
-- Sorumlu ve gözden geçiren Atanmadı. Durum Devam ediyor. Bağımlılık G-017, G-021, G-027.
+- Sorumlu ve gözden geçiren Atanmadı. Durum incelemede. Bağımlılık G-017, G-021, G-027. [D-006 kanıtı](deneyler.md#d-006--cbs-çatışma-önceliği) ve [doğrulama](calisma-gunlugu.md#2026-12-13--g-028-cbs-optimizasyon-deneyi).
 - CBS ve CLI'da isteğe bağlı seçim, referans testleri ve ayrı deney kaydı. Kabul için temel davranış korunmalı, bağımsız doğrulama ve küçük örneklerde optimum kontrolleri geçmeli, 27 senaryoda aynı süre sınırıyla başarı, eşleşmiş SoC, süre ve düğüm sayıları karşılaştırılmalı.

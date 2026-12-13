@@ -125,3 +125,32 @@ G-027 bu değişmez kanıtları kullanarak çapraz karşılaştırma ve rapor ta
 - Düzeltmeler: Boş başarılı/eşleşmiş örneklerde süre ve SoC grafikleri açık eksik-veri etiketi üretir; eksik/bozuk kanıt bulgusunda `build` türetilmiş veri üretmeden döner. Üç regresyon testi eklendi. Gerçek ham ölçümler, algoritmalar ve senaryolar değişmedi.
 - Sonuç: PP 27/27, CBS 25/27; iki CBS darboğaz/8 ajan zaman aşımı başarı paydasında. 25 maliyet eşleşmesinin 19'u eşit, 6'sında CBS daha ucuz. Zaman aşımı çözümsüzlük değildir. Üç tohum, tek ölçüm ve düzen/yoğunluk karışıklığı nedeniyle evrensel üstünlük iddiası yok.
 - Kapanış: [K-013](kararlar.md#k-013--11-hafta-anlatım-belgesi) uyarınca anlatım belgesi teslim edildi; gerçek toplantı teyidi artık bu haftanın kapanış koşulu değildir. PR #80 entegrasyonu ile teknik kabul ve hafta kapanışı tamamlanır.
+
+## D-006 — CBS çatışma önceliği
+
+13 Aralık 2026, G-028. Amaç, maliyeti koruyarak 30 saniyede çözülen senaryo sayısını artırmak. [K-014](kararlar.md#k-014--g-028-cbs-çatışma-seçimi) ve [yöntem](tasarim.md#g-028--cbs-seçenekleri). Bu ek deney D-005'in tarihsel sonuçlarını değiştirmez.
+
+- Temiz üretim commit'i `bf6f4e455c7b2257b22d98de77983a2c80817017`, macOS 27.2.1 arm64, Apple M3, 16 GiB RAM, CPython 3.13.2, yalnız standart kütüphane. [Ortam](g-028/metadata.json) ve [135 ham kayıt, sayaç ve rotalar](g-028/runs.jsonl).
+- G-005 ana kümesi, üretici 1.0.0. 32×32 rastgele (%20), depo ve darboğaz × 2/4/8 ajan × 11/22/33 tohumları. Başlangıç ve hedefler [senaryo dosyalarında](../scenarios/generated), dosya adı satırdaki scenario + .json. Her girdi özeti D-005 ile eşleşti.
+- Depo kökünde `python scripts/generate_scenarios.py --check` ve `python -m scripts.compare_cbs deney-ciktilari/g028` çalıştırıldı. Yeni ölçüm için boşta bir dizin adı seç. Beş varyant tek makinede sıralı, senaryodan senaryoya başlangıç sırası döndürülerek birer kez ölçüldü. Çıktılar docs/g-028 altına kopyalandı. PR sürümünde `python -m scripts.audit_cbs docs/g-028` girdi özetlerini, kapsama ve durumları, 131 çözümün rotalarını, maliyetlerini ve ortak SoC eşitliğini tekrar kontrol eder. Son sütunları senaryo başına SoC/saniye/dallanma olarak okuruz.
+
+| CBS seçeneği | Çözülen | Başarılı süre medyanı (ms) | Ortak 25 toplam süre (s) | Ortak 25 dallanma |
+|---|---:|---:|---:|---:|
+| first | 25/27 | 0,940 | 6,9949 | 3409 |
+| first-cache | 25/27 | 0,840 | 0,8338 | 3409 |
+| cardinal | 27/27 | 1,080 | 0,5203 | 354 |
+| cardinal-bypass | 27/27 | 1,070 | 0,5044 | 186 |
+| cardinal-bypass + BFS | 27/27 | 3,383 | 0,3789 | 182 |
+
+Son satır dışında Manhattan kullanıldı. Süre planlayıcı duvar saatidir. Girdi ve doğrulama dahil değildir. Başarı paydasına zaman aşımı dahildir. Dört zaman aşımının tamamı ilk iki yöntemdedir. Ortak 25 senaryoda doğrulanmış SoC beş yöntemde aynı. Temel CBS'nin durumları ve çözdüğü örneklerde SoC ve dallanma D-005 ile uyuştu.
+
+| 8 ajanlı örnek | first (s) | first-cache (s) | cardinal (s) | cardinal-bypass (s) | cardinal-bypass + BFS (s) | Çözüm SoC |
+|---|---:|---:|---:|---:|---:|---:|
+| bottleneck s11 | zaman aşımı | zaman aşımı | 3,452 | 3,439 | 0,301 | 260 |
+| bottleneck s22 | zaman aşımı | zaman aşımı | 21,994 | 21,686 | 3,471 | 288 |
+| bottleneck s33 | 2,684 | 0,315 | 0,190 | 0,182 | 0,140 | 221 |
+| warehouse s11 | 3,917 | 0,230 | 0,050 | 0,044 | 0,047 | 160 |
+
+Önbellek tek başına ortak toplam süreyi ciddi ölçüde azalttı ancak iki süre aşımını gideremedi. Aynı önbellekle kardinal seçim bu iki örneği de çözdü. Bypass depo s11'de 105 dallanmayı 28'e indirdi. BFS darboğaz s22'de 8189 yerine 8187 dallanma ile çok daha kısa sürede bitirdi. A* iş yükü ile üst seviye dallanma sayısı ayrı ölçülmeli.
+
+Toplam süreyi az sayıda ağır örnek belirliyor. Örneğin depo 8 ajan s22'de kardinal seçim 4 yerine 7 dallanma gerektirdi. BFS tablosu kolay örneklerde maliyetli olabilir. Medyanlar farklı başarı kümelerine ait. Bu ölçümler tek tekrarlı, her hücrede üç tohum var. Daha büyük ekipler, farklı donanım veya bütün haritalar için hız garantisi çıkarılamaz. Bu nedenle hızlı demo için darboğazda son kombinasyonu öneriyoruz, genel varsayılan korunuyor.
