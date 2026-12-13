@@ -81,3 +81,13 @@ Bu belge [G-002 problem kurallarını](hafta-06/g-002-problem-kurallari.md), [G-
 [PR #61](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/61), bu kabul edilen üretim sürümündeki altı gerçek PP/CBS pilot koşusunu ve değişmemiş ham kayıtlarını teslim etti. [D-002](deneyler.md#d-002--g-020-altı-koşuluk-pilot-teslimi) bu veri kümesini eski PP altyapı doğrulamasından ayırır. Üretim/teslim kabulü G-020'ye, bağımsız sonuç denetimi G-022'ye, değerlendirme/ana deney hazırlığı G-023'e aittir. Bu incelemede model, sayaç, durum veya ölçüm sözleşmesi değiştirilmedi.
 
 G-022 / [PR #64](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/64) ile `scripts/audit_pilot.py` eklendi. Salt okunur araç, metadata'daki üretim commit'inden senaryoları okur; isteğe bağlı tam üretim/teslim commit'leriyle girdileri ve sekiz kanıt dosyasını sabitler. Kayıt bağları, seçenekler, süre ve sayaç alanlarından sonra ham rotaları bağımsız doğrulayıcıdan geçirir ve kalıcı varışlardan maliyeti ayrıca hesaplar. Planlayıcı çağırmaz ve deney sonucunu yenilemez. [Komutlar, denetim toleransı ve sınırlar](hafta-10/g-022-pilot-denetimi.md#tekrar-komutları-ve-gerçek-çıktı); model/algoritma/ham kanıt sözleşmeleri korunur.
+
+## G-028 — CBS seçenekleri
+
+`run_scenario(s, "cbs", options={"strategy": "cardinal-bypass", "heuristic": "bfs"})` çağrısında iki seçenek bağımsızdır. Varsayılanlar `first` ve `manhattan`. Temel yöntemde ilk zaman sıralı çatışma seçilir. `first-cache` aynı sırayla çalışır. Bu ve iki kardinal seçenek, ajan kimliği ve sıralı kısıt demetiyle anahtarlanan en çok 2048 alt arama sonucunu tek planlama çağrısı içinde paylaşır.
+
+`cardinal` her adayın iki kısıtını ayrı ayrı dener. Önceki en düşük bireysel maliyeti koruyamayan dal sayısı 2, 1, 0 ise sırasıyla kardinal, yarı kardinal, kardinal olmayan sınıfı seçilir. Yol bulunamayan dal artış sayılır. Süre aşılırsa bütün arama durur. İlk en yüksek sınıf kazanır. Aynı hücrede üç veya daha fazla ajan varsa kimlik sırasındaki ardışık çiftler adaydır. Çözüm kontrolü hiçbir ortak işgali atlamaz. Kenarlarda kalkış zamanı, kısa rotalarda kalıcı park esas alınır.
+
+`cardinal-bypass` ayrıca eş maliyetli bir çocuk rotası aday çatışma sayısını kesin azaltırsa düğümün yollarını günceller. Geçici kısıt taşınmaz, iki dalın çözüm alanı korunur. Azalan tam sayı aynı düğümde sonsuz değişimi engeller. Diğer durumlarda iki standart CBS dalı korunur. Öncelik kuyruğu her zaman SoC ve ekleme sırasına göre çalışır.
+
+A* sayaçları seçim denemeleri dahil gerçek aramaları sayar. Önbellek isabetleri yeni çağrı sayılmaz. `info` içindeki cardinal/semi/non seçim sayıları bypass işlemlerini de içerir. Bypass yeni düğüm veya dallanma sayılmaz. [K-014](kararlar.md#k-014--g-028-cbs-çatışma-seçimi).

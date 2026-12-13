@@ -22,7 +22,7 @@ import sys
 
 from mapf.core import status
 from mapf.core.scenario import Agent, Scenario, ScenarioFormatError, load_scenario
-from mapf.planners import PLANNERS
+from mapf.planners import PLANNERS, cbs
 from mapf.planners.single_agent import single_agent_error
 from mapf.runner import RunResult, run_scenario, select_agents
 from mapf.search.heuristics import NAMES as HEURISTICS
@@ -36,6 +36,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--planner", choices=sorted(PLANNERS), default="tek", help="Koordinatör (varsayılan: tek)")
     p.add_argument("--agents", type=int, nargs="+", metavar="ID", help="Yalnızca bu ajanları planla (örn. --agents 0)")
     p.add_argument("--heuristic", choices=HEURISTICS, default="manhattan", help="A* sezgiseli (varsayılan: manhattan)")
+    p.add_argument("--cbs-strategy", choices=cbs.STRATEGIES, help="CBS çatışma seçimi (varsayılan: first)")
     p.add_argument("--priority", metavar="SIRA", help="PP öncelik sırası: id (varsayılan) veya longest_first")
     p.add_argument("--time-limit", type=float, default=30.0, metavar="SN", help="Süre sınırı, saniye (varsayılan: 30)")
     p.add_argument("--frames", action="store_true", help="Her zaman adımında haritayı çiz")
@@ -46,6 +47,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.cbs_strategy and args.planner != "cbs":
+        parser.error("--cbs-strategy yalnızca --planner cbs ile kullanılabilir")
     if args.priority is not None:
         if args.planner != "pp":
             parser.error("--priority yalnızca --planner pp ile kullanılabilir")
@@ -73,6 +76,8 @@ def main(argv: list[str] | None = None) -> int:
     options = {"heuristic": args.heuristic}
     if args.planner == "pp":
         options["priority"] = args.priority or "id"
+    if args.cbs_strategy:
+        options["strategy"] = args.cbs_strategy
     result = run_scenario(scenario, args.planner, args.time_limit, options)
     print(render(scenario, result, options, frames=args.frames))
 
@@ -100,6 +105,8 @@ def _marks(scenario: Scenario) -> tuple[dict, dict]:
 def render(scenario: Scenario, result: RunResult, options: dict, frames: bool = False) -> str:
     grid = scenario.grid
     details = f"sezgisel: {options['heuristic']}"
+    if "strategy" in options:
+        details += f", strateji: {options['strategy']}"
     if "priority" in options:
         details += f", öncelik: {options['priority']}"
     out = [

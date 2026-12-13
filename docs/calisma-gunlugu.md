@@ -248,3 +248,9 @@ Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi
 - 54/54 kayıt, 52/52 rota ve 63/63 değişmez kaynak dosya doğrulandı; üç grafik görüntülendi. İlk 770 testten sonra iki boş-grafik sınır durumu ve eksik kayıtta analize devam sorunu düzeltildi; son **773 test** geçti. Kanıt ve komutlar [D-005](deneyler.md#d-005--g-027-çapraz-analiz-kabulü) kaydındadır.
 - Kullanıcının yeni talebiyle [ekip-anlatimi.md](hafta-11/ekip-anlatimi.md) hazırlandı; toplantı teyidi koşulunun yerine belge teslimi [K-013](kararlar.md#k-013--11-hafta-anlatım-belgesi) ile kaydedildi. Gerçek toplantı veya bağımsız insan incelemesi uydurulmadı.
 - Rapor genellemeleri/yuvarlama, README, görev, karar ve deney kayıtları güncellendi; aynı PR'a eklendi. Ana deney ve türetilmiş kanıt dosyaları değişmedi. Sonraki kapsam 12. haftanın rapor/sunum/demo/provasıdır.
+
+## 2026-12-13 — G-028 CBS optimizasyon deneyi
+
+Yiğit'in talebiyle Codex, ayrı dalda [K-014](kararlar.md#k-014--g-028-cbs-çatışma-seçimi) seçeneklerini, CLI'ı, karşılaştırma ve denetim araçlarını uyguladı. [D-006](deneyler.md#d-006--cbs-çatışma-önceliği) ölçümleri ve doğrulanmış rotalar eklendi. Mevcut 54 kayıt değişmedi.
+
+CPython 3.13.2 ve pytest 9.2.0 ile `python -m pytest -q` 908 test geçti. Beş ayarın her biri 32 küçük referans senaryosuyla karşılaştırıldı. Çözümsüz örneklerde süre aşımı çözümsüzlük kanıtı sayılmadı. README'deki tek senaryo komutu 260 SoC verdi. G-027 --check 54/54 koşu, 52 rota ve 63/63 dosyayı doğruladı. Windows'ta tekrar çalıştırılmadı. Sıradaki adım komutla PR incelemesi.

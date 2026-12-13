@@ -124,3 +124,9 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 - Karar: Yalnızca 11. hafta kapanışında toplantı teyidi yerine [ekip anlatım rehberi](hafta-11/ekip-anlatimi.md) teslim edilir. Diğer teknik kabul koşulları korunur.
 - Seçenek/gerekçe: Gerçek toplantı teyidini beklemek yerine dört kişinin kullanabileceği, kaynaklı açıklama ve kontrol sorularını içeren belge seçildi; dayanak doğrudan kullanıcı talebidir.
 - Etki: #75, G-027 raporunun kapanış tablosu ve görev kaydı güncellenir. Önceki toplantı koşulu bu hafta için yerini belge teslimine bırakır; gerçekleşmiş toplantı, katılım veya sunum provası uydurulmaz. Diğer haftaların şartları değişmez.
+
+## K-014 — G-028 CBS çatışma seçimi
+
+13 Aralık 2026. PR'da uygulanan öneri, ekip kabulü bekliyor. D-005'te iki darboğaz koşusu süre sınırında kaldı. [Boyarski vd., ICBS, IJCAI 2015](https://ijcai.org/proceedings/2015/110) çalışmasındaki çatışma önceliği ve bypass fikirlerini ayrı seçeneklerle sınadık. Tam ICBS veya ajan birleştirme uygulanmadı.
+
+MDD ile tüm optimal yolları katmanlamak yerine iki dalın maliyetlerini mevcut uzay-zaman A* ile doğrudan hesaplıyoruz. Bu yöntem ek arama yapabilir ama mevcut hedefte kalma ve kenar sözleşmelerini yeniden kullanır. Aynı alt problemi tekrar çözmemek için koşu içi sınırlı önbellek var. Yalnız önbellek seçeneği karşılaştırmayı mümkün kılıyor. D-006 tek ölçümlü olduğundan varsayılanı değiştirmiyoruz. Önceki deneyler orijinal ayarlarıyla korunur.

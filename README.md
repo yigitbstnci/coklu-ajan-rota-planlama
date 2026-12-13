@@ -169,3 +169,13 @@ python scripts/run_experiments.py --verify docs/hafta-10/kanit/g-020-pilot
 | `scripts/` | Senaryo üretimi ve deney komutları |
 | `scenarios/` | Elle kurulmuş pilot/araştırma senaryoları; `generated/` altında 27 ana senaryo ve manifest |
 | `tests/` | Testler; `tests/oracle.py` küçük senaryolar için kesin referans çözücü |
+
+### CBS çatışma önceliğini denemek (G-028)
+
+```sh
+python -m mapf scenarios/generated/bottleneck-a08-s11.json --planner cbs --cbs-strategy cardinal-bypass --heuristic bfs
+python -m scripts.audit_cbs docs/g-028
+python -m scripts.compare_cbs deney-ciktilari/yeni-karsilastirma
+```
+
+İlk komut tek senaryo çalıştırır. İkincisi mevcut [D-006](docs/deneyler.md#d-006--cbs-çatışma-önceliği) kanıtını denetler. Sonuncusu temiz Git çalışma ağacında henüz olmayan bir dizine 135 yeni ölçüm yazar. `--cbs-strategy` seçenekleri `first` (varsayılan), `first-cache`, `cardinal` ve `cardinal-bypass`. [Yöntem ve sayaçlar](docs/tasarim.md#g-028--cbs-seçenekleri).
