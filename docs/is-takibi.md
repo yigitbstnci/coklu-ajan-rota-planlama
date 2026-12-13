@@ -256,3 +256,8 @@ Bu kabul incelemesi G-027'nin dört kişilik plan içindeki bağımsız çapraz 
 2 Aralık 2026: G-024/G-025/G-026 main'dedir. G-027 / [PR #80](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/80) için 54 kaydın denetimi, birleşik tablo/üç grafik, hata analizi ve rapor taslağı doğrulandı; 773 test geçti. [D-005](deneyler.md#d-005--g-027-çapraz-analiz-kabulü) ayrıntılı kabul kanıtıdır.
 
 Yiğit'in talebiyle gerçek anlatım teyidi koşulunun yerini [ekip anlatım belgesi](hafta-11/ekip-anlatimi.md) aldı ([K-013](kararlar.md#k-013--11-hafta-anlatım-belgesi)). Belge hazır; toplantı yapılmış sayılmadı. Güncel koşullar karşılandı ve PR #80'in main'e birleşmesiyle G-027 ve 11. hafta tamamlanır. Sıradaki iş 12. hafta rapor, sunum, demo/yedek video ve provadır; bu incelemede yeni issue açılmadı.
+
+### G-028 — CBS kardinal çatışma önceliği
+
+- Sorumlu ve gözden geçiren Atanmadı. Durum Devam ediyor. Bağımlılık G-017, G-021, G-027.
+- CBS ve CLI'da isteğe bağlı seçim, referans testleri ve ayrı deney kaydı. Kabul için temel davranış korunmalı, bağımsız doğrulama ve küçük örneklerde optimum kontrolleri geçmeli, 27 senaryoda aynı süre sınırıyla başarı, eşleşmiş SoC, süre ve düğüm sayıları karşılaştırılmalı.
