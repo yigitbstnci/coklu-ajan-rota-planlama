@@ -14,6 +14,8 @@ Her belgenin ayrı görevi vardır: tasarım güncel modeli, kararlar gerekçeyi
 
 ## Mevcut durum
 
+- [G-028 ekip sunumu](docs/g-028/ekip-sunumu.md) iki darboğazın nasıl çözüldüğünü ve 135 koşunun sonuçlarını dört bölümde anlatır. [PR #81](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/81) ana dalda.
+
 - 6. haftanın dört belge teslimi ve [ortak tasarım](docs/tasarim.md) ana dalda. [#14](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/issues/14) Yiğit’in talebiyle kapatıldı. [6. hafta kapanış notları](docs/hafta-06/README.md#kapanış-notları) ekip teyidi ve anlatım durumunu kaydeder.
 - 7. hafta teknik teslimler, manuel demo ve ekip içi anlatımla [tamamlandı](docs/is-takibi.md#7-hafta-kapanışı). Tek ajan için doğrudan uzay-zaman A*, çok ajan için öncelikli planlama (PP) kullanılabilir. Her iki yolda da rota bağımsız doğrulamadan geçer.
 - 9. haftanın dört teknik teslimi ana dalda: [PP ve CBS](docs/is-takibi.md#9-hafta--ilk-entegrasyon-kanıtı), [27 senaryo ve deney kayıt altyapısı](docs/is-takibi.md#9-hafta--ikinci-entegrasyon-kanıtı). Teknik kabul tamamlandı; haftalık ekip anlatımının yapıldığı teyit edilmedi. İki yöntemli pilot ve ana karşılaştırma sonraki haftaların kapsamındadır.

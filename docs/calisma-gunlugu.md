@@ -254,3 +254,7 @@ Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi
 Yiğit'in talebiyle Codex, ayrı dalda [K-014](kararlar.md#k-014--g-028-cbs-çatışma-seçimi) seçeneklerini, CLI'ı, karşılaştırma ve denetim araçlarını uyguladı. [D-006](deneyler.md#d-006--cbs-çatışma-önceliği) ölçümleri ve doğrulanmış rotalar eklendi. Mevcut 54 kayıt değişmedi.
 
 CPython 3.13.2 ve pytest 9.2.0 ile `python -m pytest -q` 908 test geçti. Beş ayarın her biri 32 küçük referans senaryosuyla karşılaştırıldı. Çözümsüz örneklerde süre aşımı çözümsüzlük kanıtı sayılmadı. README'deki tek senaryo komutu 260 SoC verdi. G-027 --check 54/54 koşu, 52 rota ve 63/63 dosyayı doğruladı. Windows'ta tekrar çalıştırılmadı. Sıradaki adım komutla PR incelemesi.
+
+## 2026-12-13 — G-028 kabulü ve ekip sunumu
+
+Yiğit'in komutuyla Codex [PR #81](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/81) için seçim sırasını, eş maliyetli bypass koşulunu, ortak süre sınırını ve deney kanıtlarını kontrol etti. İncelenen 41660d6 ile 908 yerel test, D-006 denetimi ve G-027 çapraz kontrolü geçti. Birleşme 393be36 ile incelenen ağacın eşitliği doğrulandı. Ayrı insan onayı veya CI sonucu kaydedilmedi. [Kısa sunum](g-028/ekip-sunumu.md) yöntem kaynağını, ölçümleri ve demo komutunu bir araya getirir. Ekip toplantısı yapılmış sayılmadı.

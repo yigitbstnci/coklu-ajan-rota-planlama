@@ -130,3 +130,5 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 13 Aralık 2026. PR'da uygulanan öneri, ekip kabulü bekliyor. D-005'te iki darboğaz koşusu süre sınırında kaldı. [Boyarski vd., ICBS, IJCAI 2015](https://ijcai.org/proceedings/2015/110) çalışmasındaki çatışma önceliği ve bypass fikirlerini ayrı seçeneklerle sınadık. Tam ICBS veya ajan birleştirme uygulanmadı.
 
 MDD ile tüm optimal yolları katmanlamak yerine iki dalın maliyetlerini mevcut uzay-zaman A* ile doğrudan hesaplıyoruz. Bu yöntem ek arama yapabilir ama mevcut hedefte kalma ve kenar sözleşmelerini yeniden kullanır. Aynı alt problemi tekrar çözmemek için koşu içi sınırlı önbellek var. Yalnız önbellek seçeneği karşılaştırmayı mümkün kılıyor. D-006 tek ölçümlü olduğundan varsayılanı değiştirmiyoruz. Önceki deneyler orijinal ayarlarıyla korunur.
+
+13 Aralık 2026 güncellemesi — [PR #81](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/81) ile K-014 kabul edildi. Varsayılan seçim korunuyor.
