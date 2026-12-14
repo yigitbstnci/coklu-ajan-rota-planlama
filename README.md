@@ -52,6 +52,8 @@ Ortak özel depo: [yigitbstnci/coklu-ajan-rota-planlama](https://github.com/yigi
 4. Repo sahibi Agents üzerinden “PR'ları kontrol et” komutu verir. Agents gereksinimleri, değişiklikleri ve kontrolleri inceler; eksik varsa PR'a geri bildirim yazar, uygunsa repo kurallarına uyarak incelenen sürümü birleştirir.
 5. Birleştirme sonrasında görev kaydı ve çalışma günlüğü güncellenir; ekip güncel `main` üzerinden devam eder.
 
+[K-018](docs/kararlar.md#k-018--main-birleştirme-yetkisinin-ekibe-açılması) uyarınca yazma yetkili tüm ekip üyeleri PR birleştirebilir. Main’e doğrudan push, force-push ve dal silme engelleri korunur. Agents incelemesi kullanıcı komutuyla başlatılır.
+
 Zamanlanmış kontrol ve GitHub auto-merge kullanılmaz. İnsan incelemesi gereken durumlarda bu şart korunur; Agents değerlendirmesi bağımsız bir insan hesabının onayı gibi gösterilmez. Ayrıntılı agent kuralları [AGENTS.md](AGENTS.md) dosyasındadır. Ekip üyelerinin repo erişimi, GitHub kullanıcı adları belirlendiğinde ayrıca düzenlenecek.
 
 ## Çalıştırma

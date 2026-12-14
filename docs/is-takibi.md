@@ -273,3 +273,8 @@ Sorumlu ve gözden geçiren Atanmadı. Durum tamamlandı. [PR #83](https://githu
 Sorumlu ve gözden geçiren Atanmadı. Durum teknik kabul verildi. [PR #84](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/84) main ile birleştiğinde görev tamamlanır. G-030 (#83) tabanında üretici, çizelgeleme ve ayrı deney komutları. Kabul için beş parametrik aile, bağımsız harita ve ajan tohumları, eski kümenin bayt eşitliği, farklı geçitlerde eş girdili karşılaştırma ve bağımsız doğrulama gerekir.
 
 [Üretici ve görsel](g-031/README.md) ile [D-009 sonuçları](deneyler.md#d-009--geometri-deneyi) hazır. [Geliştirme raporu](g-031/gelistirme-raporu.md) eklendi. 991 test ve D-009 denetimi geçti.
+
+
+### G-006 — Main yetkisinin ekibe açılması
+
+14 Aralık 2026: Yiğit’in talebiyle Codex, yazma yetkili tüm ekip üyelerine main’e PR birleştirme yetkisini açtı. Durum: uygulandı ve GitHub ayarları yeniden okunarak doğrulandı. İnsan ataması yapılmadı. Önceki owner-only yetki kararı [K-018](kararlar.md#k-018--main-birleştirme-yetkisinin-ekibe-açılması) ile değişti; PR, doğrudan push, force-push ve dal silme korumaları korunuyor. Bu idari güncelleme için yeni haftalık görev veya issue açılmadı.

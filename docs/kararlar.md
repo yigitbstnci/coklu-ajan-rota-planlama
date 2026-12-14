@@ -98,7 +98,7 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 
 ## K-012 — Main birleştirme yetkisi
 
-- Tarih ve durum: 2026-11-10, kullanıcı kararıyla kabul edildi.
+- Tarih ve durum: 2026-11-10, kullanıcı kararıyla kabul edildi. 2026-12-14 tarihinde yetki kapsamı K-018 ile değiştirildi; aşağıdaki kayıt tarihçedir.
 - Karar: Main dalına yalnızca depo yöneticisi Yiğit PR birleştirir. Ekip üyeleri kendi dallarına katkıda bulunabilir ve PR açabilir. PR incelemesi K-002 ve depo kuralları uyarınca kullanıcı komutuyla yürütülür.
 - Gerekçe: Ortak ana dalın birleştirme kontrolünü depo sahibinde tutmak.
 - Uygulama: GitHub main ruleset güncellemeyi sınırlar; yöneticinin istisnası yalnızca PR içindir. Main üzerinde mevcut PR zorunluluğu korunur. Bu düzen, yönetici rolü başka bir hesaba verilmedikçe yalnızca Yiğit’i kapsar.
@@ -148,3 +148,13 @@ Seçenekler arasında genel CBS'yi tek başına kullanmak, bir geçiş sırasın
 ### 14 Aralık 2026 — Entegrasyon kaydı
 
 K-014 [#81](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/81), K-015 [#83](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/83) ile ana dala alındı. K-016 ve K-017 teknik kabulü [#84](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/84) kapsamındadır. Önceki öneri durumları tarihçe olarak korundu.
+
+
+## K-018 — Main birleştirme yetkisinin ekibe açılması
+
+- Tarih/durum: 2026-12-14, Yiğit’in “Reponun main değiştirme yetkisini tüm contributor’lara aç” talebiyle kabul edildi ve uygulandı.
+- Bağlam/seçenekler: K-012 yalnızca yöneticinin PR birleştirmesine izin veriyordu. Koruma kuralını kaldırmak yerine aktif kuralın PR üzerinden geçerli rol istisnası genişletildi.
+- Karar: Write, Maintain ve Admin rollerinin tamamı main’e PR birleştirebilir. Depoya erişimi olmayan eski katkı sahiplerine erişim verilmez; mevcut collaborator izinleri değiştirilmez. Gelecekte yazma yetkisi verilen ekip üyeleri de rol kapsamına girer.
+- Uygulama: [26965115 numaralı ruleset](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/rules/26965115) aktif tutuldu. `refs/heads/main` güncelleme kuralı korunarak RepositoryRole 2/4/5 için yalnızca `pull_request` istisnası tanımlandı. Kuralın adı “Main birleştirme yetkisi — yazma yetkili ekip” oldu.
+- Doğrulama: GitHub API’den yeniden okundu; PR zorunluluğu ve klasik dal koruması önceki değerlerle aynı. Doğrudan push engeli, force-push ve dal silme korumaları sürüyor. canfidan, Melhisk03 ve berkay-yalcinn Write; yigitbstnci Admin rolünde. Başka kullanıcı kimliğiyle gerçek birleştirme denenmedi.
+- Etki: K-012’nin yalnızca yöneticiye ayrılan birleştirme yetkisinin yerine geçer. K-002 komutla Agents inceleme düzeni korunur; algoritmalar, deneyler ve görev kabul ölçütleri değişmez.

@@ -274,3 +274,10 @@ Yiğit'in talebiyle Codex, açık #83'ün dc74b88 sürümünden ayrı dal açtı
 Yiğit'in komutuyla Codex, [#83](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/83) ve [#84](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/84) değişikliklerini bağımlılık sırasıyla kontrol etti. #83'te dc74b88 ile 939 test geçti. fcd06eb birleşmesinin ağacı sınanan sürümle aynı. #84'ün hedefi bundan sonra main olarak değiştirildi. e8156a3 üzerinde 991 test geçti. Kabul güncellemesi yalnız belge içeriyor.
 
 Tek kapı alt sınırı ve serbest aramaya dönüş, tohum ayrımı, geçit seçimi, eş girdiler ve kapsam sınırları kontrol edildi. Eski 27 girdi, G-027, D-006, D-008 ve #84'te D-009 denetimleri geçti. Testler yerel macOS sonuçlarıdır. GitHub üzerinde zorunlu ayrı insan onayı veya CI denetimi görülmedi. Bu kayıt bağımsız insan onayı değildir. Windows yeniden çalıştırılmadı.
+
+
+## 2026-12-14 — Main PR birleştirme yetkisi
+
+Yiğit’in doğrudan talebiyle Codex, [K-018](kararlar.md#k-018--main-birleştirme-yetkisinin-ekibe-açılması) kapsamında aktif main ruleset’inin PR istisnasını Write/Maintain/Admin rollerine genişletti. Kullanıcıların mevcut depo rolleri ve diğer dal korumaları değiştirilmedi. GitHub API’den ayarlar tekrar okundu; main PR zorunluluğu, doğrudan push engeli, force-push ve dal silme korumaları doğrulandı. Başka ekip üyesinin hesabıyla işlem yapılmış sayılmadı.
+
+Kuralı tamamen devre dışı bırakma önerisi otomatik onay denetimince reddedildi ve uygulanmadı. Bunun yerine kural aktif tutularak yalnız PR kapsamındaki izin genişletildi. AGENTS, README, görev ve karar kayıtları ayrı dokümantasyon dalında güncellendi. Kod/deney değişikliği olmadığı için test paketi çalıştırılmadı; belge farkları ve biçim kontrol edildi.
