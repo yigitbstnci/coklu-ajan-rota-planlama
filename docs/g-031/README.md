@@ -1,6 +1,6 @@
 # Harita ve ajan tohumlarını ayrı kullanmak
 
-[Harita örnekleri](haritalar.svg) · [Geçit karşılaştırması](sonuclar.md) · [Deney koşulları](../deneyler.md#d-009--geometri-deneyi)
+[Geliştirme raporu](gelistirme-raporu.md) · [Harita örnekleri](haritalar.svg) · [Geçit karşılaştırması](sonuclar.md) · [Deney koşulları](../deneyler.md#d-009--geometri-deneyi)
 
 ## Tek senaryo
 

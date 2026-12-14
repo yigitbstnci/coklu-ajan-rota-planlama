@@ -270,6 +270,6 @@ Sorumlu ve gözden geçiren Atanmadı. Durum incelemede. G-028 (#81) tabanında 
 
 ### G-031 — Bağımsız tohumlar ve geometri deneyi
 
-Sorumlu ve gözden geçiren Atanmadı. Durum yerel uygulama ve deney doğrulandı. G-030 (#83) tabanında üretici, çizelgeleme ve ayrı deney komutları. Kabul için beş parametrik aile, bağımsız harita ve ajan tohumları, eski kümenin bayt eşitliği, farklı geçitlerde eş girdili karşılaştırma ve bağımsız doğrulama gerekir.
+Sorumlu ve gözden geçiren Atanmadı. Durum incelemede. G-030 (#83) tabanında üretici, çizelgeleme ve ayrı deney komutları. Kabul için beş parametrik aile, bağımsız harita ve ajan tohumları, eski kümenin bayt eşitliği, farklı geçitlerde eş girdili karşılaştırma ve bağımsız doğrulama gerekir.
 
-[Üretici ve görsel](g-031/README.md) ile [D-009 sonuçları](deneyler.md#d-009--geometri-deneyi) hazır. GitHub incelemesi ve entegrasyon yapılmadı.
+[Üretici ve görsel](g-031/README.md) ile [D-009 sonuçları](deneyler.md#d-009--geometri-deneyi) hazır. [Geliştirme raporu](g-031/gelistirme-raporu.md) eklendi. İnceleme ve entegrasyon bekleniyor.

@@ -266,3 +266,5 @@ Yerel tam pakette 939 test geçti. Yirmi küçük örnek bağımsız Dijkstra il
 Yiğit'in talebiyle Codex, açık #83'ün dc74b88 sürümünden ayrı dal açtı. [K-016](kararlar.md#k-016--harita-ve-yerleşim-rastgeleliğini-ayırma) ve K-017 kapsamında bağımsız tohumları, parametrik aileleri, uzun ve paralel geçitleri, komut satırı araçlarını ve [D-009](deneyler.md#d-009--geometri-deneyi) deneyini hazırladı. G-030 dalı ve main değişmedi.
 
 991 yerel test geçti. Küçük tek ve paralel geçitlerde bağımsız ortak durum Dijkstra çözümüyle maliyet eşitliği sınandı. 135 senaryo tekrar üretildi, 108 koşu ve 106 başarılı rota kümesi denetlendi. Eski 27 girdi, D-006 ve D-008 denetimleri geçti. SVG yeniden üretildi ve görüntülendi. Windows denenmedi. G-031 ayrı yerel dalda tutuluyor.
+
+14 Aralık 2026 — Yiğit’in isteğiyle Codex, G-031 PR teslimine [geliştirme raporunu](g-031/gelistirme-raporu.md) ekledi. #83 bağımlılığı, API geçişi, sonuç alanları ve iki zaman aşımı açıklandı. Kod ve ölçümler değişmedi.
