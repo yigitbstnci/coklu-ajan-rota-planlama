@@ -2,7 +2,7 @@
 
 **Harita değiştiğinde aynı robotlar nasıl davranıyor?** Önceki darboğaz deneyinde 69 farklı yerleşim aynı kapıyı kullanıyordu. G-031 ile haritayı ve ajanları ayrı üretebiliyoruz. Altı farklı geçit düzenini karşılaştırırken başlangıç ve hedefleri sabit tuttuk. PP tüm 54 örneği, çizelgelemeli CBS 52 örneği çözdü.
 
-Bu değişiklik [#83](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/83) içindeki tek kapı çizelgelemesine dayanıyor. G-031'i ayrı incelemek için karşılaştırma tabanı #83'ün dalıdır. Önce #83 birleştirilmeli, ardından G-031'in hedefi ve farkı güncel main üzerinde kontrol edilmelidir.
+Bu değişiklik [#83](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/83) içindeki tek kapı çizelgelemesine dayanıyor. #83 ana dala fcd06eb ile alındıktan sonra [#84](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/84) doğrudan main dalını hedefleyecek şekilde güncellendi.
 
 ## Uygulama kodunda neler değişti?
 

@@ -144,3 +144,7 @@ Seçenekler arasında genel CBS'yi tek başına kullanmak, bir geçiş sırasın
 ## K-017 — Geçiş kaynaklarını ayrı çizelgeleme
 
 14 Aralık 2026. G-031 yerel dalında uygulandı. K-015'in kapsamı tek sıra uzun ve paralel geçitlere genişletildi. En yakın geçide zorunlu atama daha iyi bir çözümü eleyebilir. Bu nedenle geçit seçimini de alt sınır hesabına dahil ettik. Kanıt tamamlanamazsa serbest CBS geri dönüşü korunur. [Gerekçe ve sınırlar](g-031/README.md#uzun-ve-paralel-koridorlarda-çizelgeleme).
+
+### 14 Aralık 2026 — Entegrasyon kaydı
+
+K-014 [#81](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/81), K-015 [#83](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/83) ile ana dala alındı. K-016 ve K-017 teknik kabulü [#84](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/84) kapsamındadır. Önceki öneri durumları tarihçe olarak korundu.

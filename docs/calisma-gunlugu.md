@@ -268,3 +268,9 @@ Yiğit'in talebiyle Codex, açık #83'ün dc74b88 sürümünden ayrı dal açtı
 991 yerel test geçti. Küçük tek ve paralel geçitlerde bağımsız ortak durum Dijkstra çözümüyle maliyet eşitliği sınandı. 135 senaryo tekrar üretildi, 108 koşu ve 106 başarılı rota kümesi denetlendi. Eski 27 girdi, D-006 ve D-008 denetimleri geçti. SVG yeniden üretildi ve görüntülendi. Windows denenmedi. G-031 ayrı yerel dalda tutuluyor.
 
 14 Aralık 2026 — Yiğit’in isteğiyle Codex, G-031 PR teslimine [geliştirme raporunu](g-031/gelistirme-raporu.md) ekledi. #83 bağımlılığı, API geçişi, sonuç alanları ve iki zaman aşımı açıklandı. Kod ve ölçümler değişmedi.
+
+## 2026-12-14 — G-030 ve G-031 entegrasyon incelemesi
+
+Yiğit'in komutuyla Codex, [#83](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/83) ve [#84](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/84) değişikliklerini bağımlılık sırasıyla kontrol etti. #83'te dc74b88 ile 939 test geçti. fcd06eb birleşmesinin ağacı sınanan sürümle aynı. #84'ün hedefi bundan sonra main olarak değiştirildi. e8156a3 üzerinde 991 test geçti. Kabul güncellemesi yalnız belge içeriyor.
+
+Tek kapı alt sınırı ve serbest aramaya dönüş, tohum ayrımı, geçit seçimi, eş girdiler ve kapsam sınırları kontrol edildi. Eski 27 girdi, G-027, D-006, D-008 ve #84'te D-009 denetimleri geçti. Testler yerel macOS sonuçlarıdır. GitHub üzerinde zorunlu ayrı insan onayı veya CI denetimi görülmedi. Bu kayıt bağımsız insan onayı değildir. Windows yeniden çalıştırılmadı.
