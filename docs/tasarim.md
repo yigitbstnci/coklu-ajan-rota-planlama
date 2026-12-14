@@ -101,3 +101,7 @@ A* sayaçları seçim denemeleri dahil gerçek aramaları sayar. Önbellek isabe
 - `info.source` çizelgeyle çözümde `schedule`, genel aramaya geçişte `fallback` olur. Başarı için ayrıca koşu durumuna bakılır. `lower_bound` uygulanamadığında null, `attempts` denenen atama sayısıdır. Çizelge çözümünde `gate` kapı koordinatı, `slots` ajan kimliğinden geçiş anına eşlemedir.
 - `fixed_calls` ve `fixed_expanded` varsa sabit zamanlı alt aramayı ölçer. `low_level_*` yalnız A* içindir. Üst düzey sayaçlar tüm denemeleri toplar. İç aramada kardinal sınıfı, atamanın sabit maliyetini koruyamayan dal sayısına göredir. `runtime_s` DP dahil toplam planlama süresidir.
 - Tek sayıdaki ajanlar için sağ odadaki hedeflerin başlangıç indisi sağdan çıkan ajan sayısına göre düzeltildi. Eski çift sayılı girdilerin içeriği ve D-006'nın beş seçenekli deney matrisi korunur.
+
+## G-031 — Parametrik üretim ve geçişler
+
+[Kullanım ve parametreler](g-031/README.md) üretim sözleşmesini ve çoklu geçit alt sınırını tanımlar. Eski MAP_TYPES ve üretim sürümü sabit deney kümesi içindir. PARAMETRIC_TYPES iki tohumlu beş aileyi gösterir. Yeni senaryo metadata'sında map_seed, agent_seed, geometry_sha256 ve parameters bulunur. Çizelge çözümünde info.entrances her ajanın giriş hücresini, slots giriş zamanını, corridor_length geçidin hücre sayısını taşır. Tek giriş koordinatında info.gate korunur. G-030 süre ve geri dönüş kuralları geçerlidir.

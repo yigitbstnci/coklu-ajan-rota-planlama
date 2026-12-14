@@ -235,9 +235,10 @@ def _place_uniform(rng: random.Random, grid: Grid, n: int) -> list[tuple[Cell, C
     return list(zip(picks[:n], picks[n:]))
 
 
-def _place_bottleneck(rng: random.Random, grid: Grid, n: int, wall_x: int) -> list[tuple[Cell, Cell]]:
+def _place_bottleneck(rng: random.Random, grid: Grid, n: int, wall_x: int,
+                      last_x: int | None = None) -> list[tuple[Cell, Cell]]:
     left = [c for c in grid.free_cells() if c[0] < wall_x]
-    right = [c for c in grid.free_cells() if c[0] > wall_x]
+    right = [c for c in grid.free_cells() if c[0] > (wall_x if last_x is None else last_x)]
     left_to_right = [i for i in range(n) if i % 2 == 0]
     right_to_left = [i for i in range(n) if i % 2 == 1]
     # Her odada: oradan çıkanların başlangıçları + oraya gelenlerin hedefleri.
@@ -258,17 +259,86 @@ def _place_bottleneck(rng: random.Random, grid: Grid, n: int, wall_x: int) -> li
 # ---- senaryo ve küme --------------------------------------------------------
 
 
+PARAMETRIC_TYPES = (*MAP_TYPES, "maze", "multi_room")
+
+
+def _parametric(kind, n, map_seed, agent_seed, w, h, ratio, opts):
+    from mapf.generation import layouts
+
+    if kind not in PARAMETRIC_TYPES:
+        raise GenerationParameterError(f"Bilinmeyen harita: {kind}")
+    _require_int(n, "agent_count", 1)
+    _require_int(map_seed, "map_seed", 0)
+    _require_int(agent_seed, "agent_seed", 0)
+    _require_int(w, "width", 5)
+    _require_int(h, "height", 5)
+    rng = random.Random(map_seed)
+    placement = random.Random(agent_seed)
+    try:
+        if kind == "random":
+            ratio = rng.choice([0.1, 0.2, 0.3]) if ratio is None else ratio
+            layouts.probability(ratio, "obstacle_ratio")
+            grid, params = layouts.random_layout(w, h, rng, opts, ratio, obstacle_count(w*h, ratio))
+        else:
+            if ratio is not None:
+                raise ValueError("obstacle_ratio yalnız random için kullanılabilir")
+            grid, params = layouts.BUILDERS[kind](w, h, rng, opts)
+        if kind == "bottleneck":
+            x = params["wall_x"]
+            last = x + params["corridor_length"] - 1
+            if "placement_width" in opts:
+                band = layouts.integer(opts.pop("placement_width"), 1, min(x, w-last-1), "placement_width")
+                params["placement_width"] = band
+                x, last = band, w-band-1
+        if opts:
+            raise ValueError(f"Geçersiz parametreler: {sorted(opts)}")
+    except ValueError as exc:
+        raise GenerationParameterError(str(exc)) from exc
+    if not free_space_connected(grid):
+        raise GenerationError("Serbest alan bağlı değil")
+    if kind == "bottleneck":
+        pairs = _place_bottleneck(placement, grid, n, x, last)
+    else:
+        pairs = _place_uniform(placement, grid, n)
+    agents = tuple(Agent(i, start, goal) for i, (start, goal) in enumerate(pairs))
+    geometry = hashlib.sha256("\n".join(grid.rows).encode()).hexdigest()
+    metadata = dict(name=GENERATOR_NAME, version="2.0.0", map_type=kind, agent_count=n,
+                    map_seed=map_seed, agent_seed=agent_seed, geometry_sha256=geometry,
+                    parameters=dict(width=w, height=h, **params),
+                    actual_obstacle_ratio=1-grid.num_free()/(w*h))
+    digest = hashlib.sha256(json.dumps(metadata, sort_keys=True).encode()).hexdigest()[:12]
+    scenario = Scenario(f"{kind}-a{n:02d}-m{map_seed}-p{agent_seed}-{digest}", grid, agents, metadata)
+    errors = check_scenario(scenario)
+    if errors:
+        raise GenerationError(str(errors))
+    return scenario
+
+
 def generate_scenario(
     map_type: str,
     agent_count: int,
-    seed: int,
+    seed: int | None = None,
     *,
+    map_seed: int | None = None,
+    agent_seed: int | None = None,
     width: int = WIDTH,
     height: int = HEIGHT,
-    obstacle_ratio: float = OBSTACLE_RATIO,
+    obstacle_ratio: float | None = None,
     max_attempts: int = DEFAULT_MAX_ATTEMPTS,
+    **layout,
 ) -> Scenario:
-    """Tek senaryo üretir. Aynı girdiler her zaman aynı senaryoyu verir."""
+    """Eski seed ya da bağımsız map_seed ve agent_seed ile senaryo üretir.
+
+    İki tohumlu modda aile parametreleri için docs/g-031/README.md dosyasına bakın.
+    """
+    if map_seed is not None or agent_seed is not None:
+        if seed is not None or max_attempts != DEFAULT_MAX_ATTEMPTS:
+            raise GenerationParameterError("İki tohumlu kullanımda seed ve max_attempts seçilmez")
+        return _parametric(map_type, agent_count, map_seed, agent_seed, width, height, obstacle_ratio, layout)
+    if layout:
+        raise GenerationParameterError("Harita seçenekleri map_seed ve agent_seed gerektirir")
+    if obstacle_ratio is None:
+        obstacle_ratio = OBSTACLE_RATIO
     if map_type not in MAP_TYPES:
         raise GenerationParameterError(f"map_type {MAP_TYPES} içinden olmalı, bulunan: {map_type!r}")
     _require_int(agent_count, "agent_count", 1)

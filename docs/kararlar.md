@@ -136,3 +136,15 @@ MDD ile tüm optimal yolları katmanlamak yerine iki dalın maliyetlerini mevcut
 14 Aralık 2026, G-030. Uygulandı, PR kabulü bekleniyor. Tek kapıdaki ikili çatışmaların maliyetini [D-008](deneyler.md#d-008--tek-kapı-çizelgelemesi) kontrol grubunda yeniden ölçtük.
 
 Seçenekler arasında genel CBS'yi tek başına kullanmak, bir geçiş sırasını kesinleştirmek ve sıra önerisini maliyet sınırıyla sınamak vardı. İlkinde arama büyüyebiliyor. İkincisinde daha iyi bir sıra elenebiliyor. Üçüncüsünü seçtik. Çizelgeye bağlı adayın maliyeti kanıtlanan alt sınıra eşit olmalı. Başarı sağlanamazsa kalan süreyle çizelge kısıtı taşımayan CBS'ye dönülür. Varsayılan ayar değişmez. [Kaynaklar, türetim ve sınırlar](g-030/arastirma.md).
+
+## K-016 — Harita ve yerleşim rastgeleliğini ayırma
+
+14 Aralık 2026. G-031 yerel dalında uygulandı, ekip kabulü bekleniyor. Önceki üreticide tek tohum iki aşamayı da belirliyor, depo ve darboğaz geometrileri sabit kalıyordu. Önceki sonuçları değiştirmemek için tek tohumlu yolu koruduk. İki bağımsız üreteç, aile ayarları ve geometri özeti ekledik. Geçit etkisini ayırabilmek için eş konumlu robotlarla çalıştık. [Yöntem](g-031/README.md) ve [D-009](deneyler.md#d-009--geometri-deneyi).
+
+## K-017 — Geçiş kaynaklarını ayrı çizelgeleme
+
+14 Aralık 2026. G-031 yerel dalında uygulandı. K-015'in kapsamı tek sıra uzun ve paralel geçitlere genişletildi. En yakın geçide zorunlu atama daha iyi bir çözümü eleyebilir. Bu nedenle geçit seçimini de alt sınır hesabına dahil ettik. Kanıt tamamlanamazsa serbest CBS geri dönüşü korunur. [Gerekçe ve sınırlar](g-031/README.md#uzun-ve-paralel-koridorlarda-çizelgeleme).
+
+### 14 Aralık 2026 — Entegrasyon kaydı
+
+K-014 [#81](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/81), K-015 [#83](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/83) ile ana dala alındı. K-016 ve K-017 teknik kabulü [#84](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/84) kapsamındadır. Önceki öneri durumları tarihçe olarak korundu.

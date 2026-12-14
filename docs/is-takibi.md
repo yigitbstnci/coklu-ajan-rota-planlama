@@ -259,11 +259,17 @@ Yiğit'in talebiyle gerçek anlatım teyidi koşulunun yerini [ekip anlatım bel
 
 ### G-028 — CBS kardinal çatışma önceliği
 
-- Sorumlu ve gözden geçiren Atanmadı. Durum incelemede. Bağımlılık G-017, G-021, G-027. [D-006 kanıtı](deneyler.md#d-006--cbs-çatışma-önceliği) ve [doğrulama](calisma-gunlugu.md#2026-12-13--g-028-cbs-optimizasyon-deneyi).
+- Sorumlu ve gözden geçiren Atanmadı. Durum tamamlandı. [PR #81](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/81) ana dalda. Bağımlılık G-017, G-021, G-027. [D-006 kanıtı](deneyler.md#d-006--cbs-çatışma-önceliği) ve [doğrulama](calisma-gunlugu.md#2026-12-13--g-028-cbs-optimizasyon-deneyi).
 - CBS ve CLI'da isteğe bağlı seçim, referans testleri ve ayrı deney kaydı. Kabul için temel davranış korunmalı, bağımsız doğrulama ve küçük örneklerde optimum kontrolleri geçmeli, 27 senaryoda aynı süre sınırıyla başarı, eşleşmiş SoC, süre ve düğüm sayıları karşılaştırılmalı.
 
 ### G-030 — Tek kapıda çizelgeleme destekli CBS
 
-Sorumlu ve gözden geçiren Atanmadı. Durum incelemede. G-028 (#81) tabanında CBS, CLI ve deney araçları. G-029 yerel ölçümleri araştırma motivasyonudur. Kabul için alt sınır gerekçesi, kısıtsız geri dönüş, bağımsız referans testleri, eş girdili karşılaştırma ve 30 saniyede %85 üstü başarı hedefi incelenecek. Eski deneyler korunacak.
+Sorumlu ve gözden geçiren Atanmadı. Durum tamamlandı. [PR #83](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/83) fcd06eb ile ana dalda. G-028 (#81) tabanında CBS, CLI ve deney araçları. G-029 yerel ölçümleri araştırma motivasyonudur. Kabul için alt sınır gerekçesi, kısıtsız geri dönüş, bağımsız referans testleri, eş girdili karşılaştırma ve 30 saniyede %85 üstü başarı hedefi incelenecek. Eski deneyler korunacak.
 
-[Kaynak ve gerekçe](g-030/arastirma.md), [D-008](deneyler.md#d-008--tek-kapı-çizelgelemesi) ve [sonuçlar](g-030/sonuclar.md) hazır. Yeni 30 girdinin 29'unda hedef karşılandı. Entegrasyon ve inceleme bekliyor.
+[Kaynak ve gerekçe](g-030/arastirma.md), [D-008](deneyler.md#d-008--tek-kapı-çizelgelemesi) ve [sonuçlar](g-030/sonuclar.md) hazır. Yeni 30 girdinin 29'unda hedef karşılandı. 939 test ve D-008 denetimi geçti.
+
+### G-031 — Bağımsız tohumlar ve geometri deneyi
+
+Sorumlu ve gözden geçiren Atanmadı. Durum teknik kabul verildi. [PR #84](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/84) main ile birleştiğinde görev tamamlanır. G-030 (#83) tabanında üretici, çizelgeleme ve ayrı deney komutları. Kabul için beş parametrik aile, bağımsız harita ve ajan tohumları, eski kümenin bayt eşitliği, farklı geçitlerde eş girdili karşılaştırma ve bağımsız doğrulama gerekir.
+
+[Üretici ve görsel](g-031/README.md) ile [D-009 sonuçları](deneyler.md#d-009--geometri-deneyi) hazır. [Geliştirme raporu](g-031/gelistirme-raporu.md) eklendi. 991 test ve D-009 denetimi geçti.

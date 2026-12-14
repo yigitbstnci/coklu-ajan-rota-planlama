@@ -188,3 +188,27 @@ python -m scripts.gate_benchmark baseline deney-ciktilari/g030/base
 python -m scripts.gate_benchmark scheduled deney-ciktilari/g030/scheduled
 python -m scripts.audit_gate docs/g-030
 ```
+
+## D-009 — Geometri deneyi
+
+14 Aralık 2026, G-031. [Kullanım ve görsel](g-031/README.md) · [Sonuç tablosu](g-031/sonuclar.md) · [Koşu kayıtları](g-031/kanit/runs.jsonl) · [Ortam ve ayarlar](g-031/kanit/metadata.json)
+
+### Harita üretimi
+
+Üretici 2.0.0 ile beş aile × üç harita tohumu (42, 43, 44) × üç ajan tohumu (101, 102, 103) × üç ajan sayısı (12, 16, 20) = 135 girdi üretildi. [Manifest](g-031/kanit/manifest.json) 15 farklı geometri içeriyor. Tekrar üretim ve SHA-256 eşleşti. Bu küme üretim denetimi içindir. Aşağıdaki performans koşuları ayrı bir matristir.
+
+### Geçit karşılaştırması
+
+- Üretim commit'i 0427dd129e6491fbcd7683979997a84454f87d0f, Apple M3, 16 GiB, macOS 27.2.1 arm64, CPython 3.13.2, standart kütüphane. Her planlayıcıya 30 saniye. Sıralı ve tek ölçüm, ilk çalışan yöntem dönüşümlü. PP kimlik sırası ve Manhattan, CBS scheduled ve gerektiğinde BFS ile cardinal-bypass.
+- 32×32 haritada center (16,16), offset (16,7), shift (10,16), long (14–18 sütunları, satır 16), double (sütun 16, satırlar 8 ve 24), parallel (14–18 sütunları, satırlar 8 ve 24). Her geçit tek sıra. Harita tohumu 42. Her düzende 12/16/20 ajan ve 101/102/103 ajan tohumları. Ajanlar iki dış sekiz sütundan karşı odaya gider. Aynı ajan sayısı ve tohumundaki altı girdide koordinatlar eşit. Başlangıç ve hedefler [cases()](../scripts/geometry_experiment.py) ile yeniden üretilip senaryo başına SHA-256 ile doğrulanır.
+- 54 eş girdide PP 54/54, çizelgelemeli CBS 52/54 (%96,30). Bütün 52 CBS başarısı alt sınırda. İki zaman aşımı aynı yerleşimde (16 ajan, 101) çift kapı ve paralel koridorda oluştu. Sırasıyla 3 ve 4 atama denendi. Kalan sürede genel CBS de bitmedi. PP aynı girdilerde 643 ve 703 maliyetli geçerli rota buldu.
+- Ortak 52 çözümde CBS 49 kez daha düşük ve 3 kez eşit SoC verdi. Toplam 39784 → 35309 (4475 adım, yaklaşık %11,25 azalma). Bu örneklerin tamamında ölçülen CBS planlama süresi daha kısa. İki zaman aşımı başarı paydasında kalır, maliyet ve başarılı süre karşılaştırmasına girmez. Tek beş hücrelik koridorda 20 ajan ve tohum 103 için PP 1795, CBS 937 adım. Bu değerler yalnız belirtilen geçitler, yerleşim bantları ve yöntem ayarlarına aittir. Labirent ve çok odalı haritalarda aynı başarı varsayılamaz.
+
+### Tekrar
+
+Depo kökünde ilk komut boşta bir dizine yazar. İkincisi saklanan kanıtı denetler ve tabloyu üretir. Yerel üretim dizini deney-ciktilari/g031 idi. Üretici seçenekleri ve 135 dosyalı matris için [toplu üretim](g-031/README.md#toplu-üretim) bölümüne bakın.
+
+```sh
+python -m scripts.geometry_experiment deney-ciktilari/geometri-yeni
+python -m scripts.audit_geometry docs/g-031/kanit
+```

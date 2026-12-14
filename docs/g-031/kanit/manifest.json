@@ -1,0 +1,4232 @@
+[
+  {
+    "file": "random-a12-m42-p101-0865d3abf583.json",
+    "sha256": "80802d805cbbaa8aa8df2803b7b1fe6ad130d678e644eebada4f3c008b7336a3",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "9a84f532cbd8f6a3a7ec5a332e572dd1fc8876071a247dfec568b4532f208dcd",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.3,
+      "clustering": 0.0
+    },
+    "actual_obstacle_ratio": 0.2998046875
+  },
+  {
+    "file": "random-a12-m42-p102-21b3e36afbe5.json",
+    "sha256": "737f676078503d0ab98bd6e762540947de4a4f750ece240bd0e0bbc856379e35",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "9a84f532cbd8f6a3a7ec5a332e572dd1fc8876071a247dfec568b4532f208dcd",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.3,
+      "clustering": 0.0
+    },
+    "actual_obstacle_ratio": 0.2998046875
+  },
+  {
+    "file": "random-a12-m42-p103-ae1ca950ee93.json",
+    "sha256": "c265bad4acd79b7076b6a4357be887f024ca7275f3477b0940656e269d151694",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "9a84f532cbd8f6a3a7ec5a332e572dd1fc8876071a247dfec568b4532f208dcd",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.3,
+      "clustering": 0.0
+    },
+    "actual_obstacle_ratio": 0.2998046875
+  },
+  {
+    "file": "random-a12-m43-p101-b791d7cfea01.json",
+    "sha256": "bab2918928f353e7776bd9ed32c470357d844b93851c77715c8f044350b701d0",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "8a725803afc6a6f805a2d25a2d27befcc3da88b091852fc4c727c4ecaa44e3db",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.1,
+      "clustering": 0.5
+    },
+    "actual_obstacle_ratio": 0.099609375
+  },
+  {
+    "file": "random-a12-m43-p102-153181cdcb72.json",
+    "sha256": "ada7e097aa53a3ab52bea3c3faf6e27a2da28741d8f29bf70696afaed9d2da36",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "8a725803afc6a6f805a2d25a2d27befcc3da88b091852fc4c727c4ecaa44e3db",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.1,
+      "clustering": 0.5
+    },
+    "actual_obstacle_ratio": 0.099609375
+  },
+  {
+    "file": "random-a12-m43-p103-c8ad7649d45b.json",
+    "sha256": "8706882b5fa01f4945791c8f03c8cfec4c6ba348d8e86cff966e02a72cc5a4c0",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "8a725803afc6a6f805a2d25a2d27befcc3da88b091852fc4c727c4ecaa44e3db",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.1,
+      "clustering": 0.5
+    },
+    "actual_obstacle_ratio": 0.099609375
+  },
+  {
+    "file": "random-a12-m44-p101-0d4faefc225f.json",
+    "sha256": "4d8a5a34eae794e3a35d4d948235b8947d5216959ce95a30669a4cc58a8e5112",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "855cb6ae0fbbc941f4a18e09b40c9896f975fe4073cef202eee7a48b60a26c33",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.2,
+      "clustering": 0.9
+    },
+    "actual_obstacle_ratio": 0.2001953125
+  },
+  {
+    "file": "random-a12-m44-p102-79a3c25a4384.json",
+    "sha256": "9e0e1e219263787a8ef2d5b2d22ded63a03bae30847b65942e0530ab03448dd7",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "855cb6ae0fbbc941f4a18e09b40c9896f975fe4073cef202eee7a48b60a26c33",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.2,
+      "clustering": 0.9
+    },
+    "actual_obstacle_ratio": 0.2001953125
+  },
+  {
+    "file": "random-a12-m44-p103-44e79724a389.json",
+    "sha256": "ef8d92190fb2aeb56cde52cb4964091dd2415a88a78d35ad7f33a0ed121bb8b9",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "855cb6ae0fbbc941f4a18e09b40c9896f975fe4073cef202eee7a48b60a26c33",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.2,
+      "clustering": 0.9
+    },
+    "actual_obstacle_ratio": 0.2001953125
+  },
+  {
+    "file": "random-a16-m42-p101-3c6fdbc6cda3.json",
+    "sha256": "15bca4fc36e1847b091f86f5bb7c1e25657b5431ace538c27c5c129e85d36af1",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "9a84f532cbd8f6a3a7ec5a332e572dd1fc8876071a247dfec568b4532f208dcd",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.3,
+      "clustering": 0.0
+    },
+    "actual_obstacle_ratio": 0.2998046875
+  },
+  {
+    "file": "random-a16-m42-p102-7a879455a762.json",
+    "sha256": "569ff3e1d852861536597f1319d100b1e8fcb605d2447dc29cdbe193dc156f7b",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "9a84f532cbd8f6a3a7ec5a332e572dd1fc8876071a247dfec568b4532f208dcd",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.3,
+      "clustering": 0.0
+    },
+    "actual_obstacle_ratio": 0.2998046875
+  },
+  {
+    "file": "random-a16-m42-p103-b96fc6c481aa.json",
+    "sha256": "5c40c6992396c813e342d51323c563f3cb36a7f88ed8c6f415539a5fed732307",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "9a84f532cbd8f6a3a7ec5a332e572dd1fc8876071a247dfec568b4532f208dcd",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.3,
+      "clustering": 0.0
+    },
+    "actual_obstacle_ratio": 0.2998046875
+  },
+  {
+    "file": "random-a16-m43-p101-c47527e8928e.json",
+    "sha256": "9bfd3afcbed1a24e311b8ff8c2473f6a489be95ba6c1275ca00e2de537b0c582",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "8a725803afc6a6f805a2d25a2d27befcc3da88b091852fc4c727c4ecaa44e3db",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.1,
+      "clustering": 0.5
+    },
+    "actual_obstacle_ratio": 0.099609375
+  },
+  {
+    "file": "random-a16-m43-p102-b08fc006e5b6.json",
+    "sha256": "a7e5476712c414af0d97363061908d4f651f6fe68565734b9a1db14cf7711439",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "8a725803afc6a6f805a2d25a2d27befcc3da88b091852fc4c727c4ecaa44e3db",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.1,
+      "clustering": 0.5
+    },
+    "actual_obstacle_ratio": 0.099609375
+  },
+  {
+    "file": "random-a16-m43-p103-ff89213f2ae1.json",
+    "sha256": "5cad4cce538edfe9286a54f207ab0c0bfd35c14e297e96c057935b9d46a14c0b",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "8a725803afc6a6f805a2d25a2d27befcc3da88b091852fc4c727c4ecaa44e3db",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.1,
+      "clustering": 0.5
+    },
+    "actual_obstacle_ratio": 0.099609375
+  },
+  {
+    "file": "random-a16-m44-p101-e56a4f56e945.json",
+    "sha256": "80ac2bb8c92daf2a88a6695cf51b490a5caf858cd36268b5988ddcaf563fdae2",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "855cb6ae0fbbc941f4a18e09b40c9896f975fe4073cef202eee7a48b60a26c33",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.2,
+      "clustering": 0.9
+    },
+    "actual_obstacle_ratio": 0.2001953125
+  },
+  {
+    "file": "random-a16-m44-p102-f7649543830f.json",
+    "sha256": "629751b0451459d4cc03ff5a494b09a5ec8b2a5c1551bfa69d9ae6513c1dd78d",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "855cb6ae0fbbc941f4a18e09b40c9896f975fe4073cef202eee7a48b60a26c33",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.2,
+      "clustering": 0.9
+    },
+    "actual_obstacle_ratio": 0.2001953125
+  },
+  {
+    "file": "random-a16-m44-p103-b94d283efedb.json",
+    "sha256": "2840db0c86754c693fff7163a7e73fae3ef88263ed8045707e0a589a1dac7e54",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "855cb6ae0fbbc941f4a18e09b40c9896f975fe4073cef202eee7a48b60a26c33",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.2,
+      "clustering": 0.9
+    },
+    "actual_obstacle_ratio": 0.2001953125
+  },
+  {
+    "file": "random-a20-m42-p101-6cd97c8238d3.json",
+    "sha256": "c0e743f148645fb5d7932945d0ccf00f8738fc7697dda373a7b2d04a8bf50b96",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "9a84f532cbd8f6a3a7ec5a332e572dd1fc8876071a247dfec568b4532f208dcd",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.3,
+      "clustering": 0.0
+    },
+    "actual_obstacle_ratio": 0.2998046875
+  },
+  {
+    "file": "random-a20-m42-p102-9f57b4e7d7e7.json",
+    "sha256": "5223d1671f696292ef0858b7d34d137d9f495fc50f15e9c1f39cb0d3c2a41675",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "9a84f532cbd8f6a3a7ec5a332e572dd1fc8876071a247dfec568b4532f208dcd",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.3,
+      "clustering": 0.0
+    },
+    "actual_obstacle_ratio": 0.2998046875
+  },
+  {
+    "file": "random-a20-m42-p103-99c3ff0170a9.json",
+    "sha256": "78d87fa02268d1ceee6600bd4ab9f4003d02bfa13776390a7dd9462ff0121314",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "9a84f532cbd8f6a3a7ec5a332e572dd1fc8876071a247dfec568b4532f208dcd",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.3,
+      "clustering": 0.0
+    },
+    "actual_obstacle_ratio": 0.2998046875
+  },
+  {
+    "file": "random-a20-m43-p101-0fe95bfa735a.json",
+    "sha256": "9a03762bab2e6297c8358dc5d17f1d00ab3d4a81bac3b045e234842d2417de7f",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "8a725803afc6a6f805a2d25a2d27befcc3da88b091852fc4c727c4ecaa44e3db",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.1,
+      "clustering": 0.5
+    },
+    "actual_obstacle_ratio": 0.099609375
+  },
+  {
+    "file": "random-a20-m43-p102-ecc7b0a82eb4.json",
+    "sha256": "2c06e3fe64c7a5761bb1363d28a90161579e365f21fbf13a51db56683516b985",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "8a725803afc6a6f805a2d25a2d27befcc3da88b091852fc4c727c4ecaa44e3db",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.1,
+      "clustering": 0.5
+    },
+    "actual_obstacle_ratio": 0.099609375
+  },
+  {
+    "file": "random-a20-m43-p103-7e186b9961a5.json",
+    "sha256": "8c0aff9060a79060558fd2345f109c3524d689765241540c45dc455efa549010",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "8a725803afc6a6f805a2d25a2d27befcc3da88b091852fc4c727c4ecaa44e3db",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.1,
+      "clustering": 0.5
+    },
+    "actual_obstacle_ratio": 0.099609375
+  },
+  {
+    "file": "random-a20-m44-p101-821db4b63c31.json",
+    "sha256": "ec3b4a3863c3b401393ff92fbd2a097745c490b1cd6d959d154bee7fd8b1ebf0",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "855cb6ae0fbbc941f4a18e09b40c9896f975fe4073cef202eee7a48b60a26c33",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.2,
+      "clustering": 0.9
+    },
+    "actual_obstacle_ratio": 0.2001953125
+  },
+  {
+    "file": "random-a20-m44-p102-e3af3f8a97be.json",
+    "sha256": "e428b71bc18c6357379205fb962211fb0d5bb9670bb8f15804fa50ec4837b9d2",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "855cb6ae0fbbc941f4a18e09b40c9896f975fe4073cef202eee7a48b60a26c33",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.2,
+      "clustering": 0.9
+    },
+    "actual_obstacle_ratio": 0.2001953125
+  },
+  {
+    "file": "random-a20-m44-p103-b82d2bcdadab.json",
+    "sha256": "5e78f28ca51b9e10590738a27e1a50b20ad1c69e183eadee2f316e0897d87e00",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "random",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "855cb6ae0fbbc941f4a18e09b40c9896f975fe4073cef202eee7a48b60a26c33",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "obstacle_ratio": 0.2,
+      "clustering": 0.9
+    },
+    "actual_obstacle_ratio": 0.2001953125
+  },
+  {
+    "file": "warehouse-a12-m42-p101-b753daa3a63e.json",
+    "sha256": "bd85a6e92549cf5201263fb7d32f932c6866b3e0fc69933424cde0f6bbb075ff",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "9bd2ae401c8d06abd809f18b7a42e7adea86e8550549e3235472ea6b069fcd71",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 2,
+      "aisle_width": 3,
+      "shelf_columns": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "shelf_rows": [
+        2,
+        7,
+        12,
+        17,
+        22,
+        27
+      ]
+    },
+    "actual_obstacle_ratio": 0.09375
+  },
+  {
+    "file": "warehouse-a12-m42-p102-e244b5b9c098.json",
+    "sha256": "8beee27b9d4a0c619e7b1f617a2882d3bb058293f155c97b3878fca3b81fac1f",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "9bd2ae401c8d06abd809f18b7a42e7adea86e8550549e3235472ea6b069fcd71",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 2,
+      "aisle_width": 3,
+      "shelf_columns": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "shelf_rows": [
+        2,
+        7,
+        12,
+        17,
+        22,
+        27
+      ]
+    },
+    "actual_obstacle_ratio": 0.09375
+  },
+  {
+    "file": "warehouse-a12-m42-p103-cb8745d6d9cf.json",
+    "sha256": "6a5c425d33e9ddb18e7770d080ed8b03bf8ad974abbd30ee0496d0dc03bcdc1b",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "9bd2ae401c8d06abd809f18b7a42e7adea86e8550549e3235472ea6b069fcd71",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 2,
+      "aisle_width": 3,
+      "shelf_columns": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "shelf_rows": [
+        2,
+        7,
+        12,
+        17,
+        22,
+        27
+      ]
+    },
+    "actual_obstacle_ratio": 0.09375
+  },
+  {
+    "file": "warehouse-a12-m43-p101-95420ee1b1e6.json",
+    "sha256": "3bc4eca30f13aa8621f6f6fd516f5634f1f0a9dedd76056d7cbad90c1787a9d4",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "3d354789f7aa76acc68876e28d2922a0cf0615015f8dab02a52919e807a2a5f4",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 4,
+      "aisle_width": 3,
+      "shelf_columns": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "shelf_rows": [
+        4,
+        11,
+        18,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.125
+  },
+  {
+    "file": "warehouse-a12-m43-p102-05b995bda4d9.json",
+    "sha256": "d715a14023b5daed6e2720bbfb769785cfdf98976cd5cb511e28eb4d495ca8ba",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "3d354789f7aa76acc68876e28d2922a0cf0615015f8dab02a52919e807a2a5f4",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 4,
+      "aisle_width": 3,
+      "shelf_columns": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "shelf_rows": [
+        4,
+        11,
+        18,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.125
+  },
+  {
+    "file": "warehouse-a12-m43-p103-97d8b62cb987.json",
+    "sha256": "3986190fcaa28456a75fc2264b59741d4df7346b783c44420556dc7f032de8fa",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "3d354789f7aa76acc68876e28d2922a0cf0615015f8dab02a52919e807a2a5f4",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 4,
+      "aisle_width": 3,
+      "shelf_columns": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "shelf_rows": [
+        4,
+        11,
+        18,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.125
+  },
+  {
+    "file": "warehouse-a12-m44-p101-c2bf0b70eccd.json",
+    "sha256": "6623d9e1ef5214ff5bb60592a57164bf76582dd65eccbc7986b527e5362f946f",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "e9ade433da2bf5a5c08fd99b09f594d18bf8e29bcc42809e28cb472360b2fb53",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 4,
+      "shelf_height": 6,
+      "aisle_width": 3,
+      "shelf_columns": [
+        6,
+        13,
+        20,
+        27
+      ],
+      "shelf_rows": [
+        7,
+        16,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.28125
+  },
+  {
+    "file": "warehouse-a12-m44-p102-54495a6072b7.json",
+    "sha256": "e2923c74cbc47add2837012ddab267b299fdc2252d7f13c39d967a7bd882970b",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "e9ade433da2bf5a5c08fd99b09f594d18bf8e29bcc42809e28cb472360b2fb53",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 4,
+      "shelf_height": 6,
+      "aisle_width": 3,
+      "shelf_columns": [
+        6,
+        13,
+        20,
+        27
+      ],
+      "shelf_rows": [
+        7,
+        16,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.28125
+  },
+  {
+    "file": "warehouse-a12-m44-p103-bbaf3284bfa6.json",
+    "sha256": "9c69484ae4a180ffa26c8c0dc32ca1008f1c8f9681d409d0d92775afc834e61a",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "e9ade433da2bf5a5c08fd99b09f594d18bf8e29bcc42809e28cb472360b2fb53",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 4,
+      "shelf_height": 6,
+      "aisle_width": 3,
+      "shelf_columns": [
+        6,
+        13,
+        20,
+        27
+      ],
+      "shelf_rows": [
+        7,
+        16,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.28125
+  },
+  {
+    "file": "warehouse-a16-m42-p101-d77aeb8f5932.json",
+    "sha256": "74550ec0bd686278b78f0d60630f4bada82414d0f5412b8da290725e33bdb5e9",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "9bd2ae401c8d06abd809f18b7a42e7adea86e8550549e3235472ea6b069fcd71",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 2,
+      "aisle_width": 3,
+      "shelf_columns": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "shelf_rows": [
+        2,
+        7,
+        12,
+        17,
+        22,
+        27
+      ]
+    },
+    "actual_obstacle_ratio": 0.09375
+  },
+  {
+    "file": "warehouse-a16-m42-p102-7cd6208c2d0d.json",
+    "sha256": "da331c26cd964043531ea48fe10421edef1853479158c9ea474fdb8666999451",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "9bd2ae401c8d06abd809f18b7a42e7adea86e8550549e3235472ea6b069fcd71",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 2,
+      "aisle_width": 3,
+      "shelf_columns": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "shelf_rows": [
+        2,
+        7,
+        12,
+        17,
+        22,
+        27
+      ]
+    },
+    "actual_obstacle_ratio": 0.09375
+  },
+  {
+    "file": "warehouse-a16-m42-p103-d5781ee0321b.json",
+    "sha256": "b64d936522edf20ff8606d46bb6fc2b245475eb2088fd3c2b758842d932845a3",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "9bd2ae401c8d06abd809f18b7a42e7adea86e8550549e3235472ea6b069fcd71",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 2,
+      "aisle_width": 3,
+      "shelf_columns": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "shelf_rows": [
+        2,
+        7,
+        12,
+        17,
+        22,
+        27
+      ]
+    },
+    "actual_obstacle_ratio": 0.09375
+  },
+  {
+    "file": "warehouse-a16-m43-p101-63eba99c7d52.json",
+    "sha256": "5be83fd6966fef4dae94920ed7289759ccb077c669eaf5e42d57ef145edafebb",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "3d354789f7aa76acc68876e28d2922a0cf0615015f8dab02a52919e807a2a5f4",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 4,
+      "aisle_width": 3,
+      "shelf_columns": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "shelf_rows": [
+        4,
+        11,
+        18,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.125
+  },
+  {
+    "file": "warehouse-a16-m43-p102-5b0368dcb1bb.json",
+    "sha256": "68bfa64f6126bb113ea9c62f394640ef1c62d1d77583752d3f6be8562a3a1946",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "3d354789f7aa76acc68876e28d2922a0cf0615015f8dab02a52919e807a2a5f4",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 4,
+      "aisle_width": 3,
+      "shelf_columns": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "shelf_rows": [
+        4,
+        11,
+        18,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.125
+  },
+  {
+    "file": "warehouse-a16-m43-p103-5f4202de47f6.json",
+    "sha256": "b212a929b66d8c94ae07236fc0abf1db7687c05ab1c38edc939db77e031757de",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "3d354789f7aa76acc68876e28d2922a0cf0615015f8dab02a52919e807a2a5f4",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 4,
+      "aisle_width": 3,
+      "shelf_columns": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "shelf_rows": [
+        4,
+        11,
+        18,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.125
+  },
+  {
+    "file": "warehouse-a16-m44-p101-a7228024b6cc.json",
+    "sha256": "75e46372fb63d0e82e990407d0cb4f93e4d5048d7bda2b7ffd6bca048dd94a9f",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "e9ade433da2bf5a5c08fd99b09f594d18bf8e29bcc42809e28cb472360b2fb53",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 4,
+      "shelf_height": 6,
+      "aisle_width": 3,
+      "shelf_columns": [
+        6,
+        13,
+        20,
+        27
+      ],
+      "shelf_rows": [
+        7,
+        16,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.28125
+  },
+  {
+    "file": "warehouse-a16-m44-p102-193346d82ed2.json",
+    "sha256": "45207dbc378889cf54140e41802193fb9455275518d67a925fe0973764c7775b",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "e9ade433da2bf5a5c08fd99b09f594d18bf8e29bcc42809e28cb472360b2fb53",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 4,
+      "shelf_height": 6,
+      "aisle_width": 3,
+      "shelf_columns": [
+        6,
+        13,
+        20,
+        27
+      ],
+      "shelf_rows": [
+        7,
+        16,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.28125
+  },
+  {
+    "file": "warehouse-a16-m44-p103-411abe204377.json",
+    "sha256": "d20552c17b0ac474328292fbd9c5a38d7680ee9526d1117b59a3fecd3ad4f46e",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "e9ade433da2bf5a5c08fd99b09f594d18bf8e29bcc42809e28cb472360b2fb53",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 4,
+      "shelf_height": 6,
+      "aisle_width": 3,
+      "shelf_columns": [
+        6,
+        13,
+        20,
+        27
+      ],
+      "shelf_rows": [
+        7,
+        16,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.28125
+  },
+  {
+    "file": "warehouse-a20-m42-p101-6d4abf18015b.json",
+    "sha256": "b28758ad318cab726228c7fb4cded99b2ffe98d88393b08655533bf53eeb658d",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "9bd2ae401c8d06abd809f18b7a42e7adea86e8550549e3235472ea6b069fcd71",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 2,
+      "aisle_width": 3,
+      "shelf_columns": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "shelf_rows": [
+        2,
+        7,
+        12,
+        17,
+        22,
+        27
+      ]
+    },
+    "actual_obstacle_ratio": 0.09375
+  },
+  {
+    "file": "warehouse-a20-m42-p102-9c6aeaa8000e.json",
+    "sha256": "8c0c766f09f3080f5b93ecad923c532b19bbf4a9a79de62b544c36cc7c70ac82",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "9bd2ae401c8d06abd809f18b7a42e7adea86e8550549e3235472ea6b069fcd71",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 2,
+      "aisle_width": 3,
+      "shelf_columns": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "shelf_rows": [
+        2,
+        7,
+        12,
+        17,
+        22,
+        27
+      ]
+    },
+    "actual_obstacle_ratio": 0.09375
+  },
+  {
+    "file": "warehouse-a20-m42-p103-f0d684e6806a.json",
+    "sha256": "9ccc1f603c6f8a4c4e16e37c3ed395b8221619335ea87d13468aede47e0a5333",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "9bd2ae401c8d06abd809f18b7a42e7adea86e8550549e3235472ea6b069fcd71",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 2,
+      "aisle_width": 3,
+      "shelf_columns": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "shelf_rows": [
+        2,
+        7,
+        12,
+        17,
+        22,
+        27
+      ]
+    },
+    "actual_obstacle_ratio": 0.09375
+  },
+  {
+    "file": "warehouse-a20-m43-p101-3c4df5689c31.json",
+    "sha256": "6f36ad5db9032184f78fbb6e9e1e0044e794fc0d6170a472e82f6b072f54b3fa",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "3d354789f7aa76acc68876e28d2922a0cf0615015f8dab02a52919e807a2a5f4",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 4,
+      "aisle_width": 3,
+      "shelf_columns": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "shelf_rows": [
+        4,
+        11,
+        18,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.125
+  },
+  {
+    "file": "warehouse-a20-m43-p102-1993e2c0a953.json",
+    "sha256": "71d27ba470028c71ec562064c8a8694338bff2d712c5cde6fddc5fd07dd7cc10",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "3d354789f7aa76acc68876e28d2922a0cf0615015f8dab02a52919e807a2a5f4",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 4,
+      "aisle_width": 3,
+      "shelf_columns": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "shelf_rows": [
+        4,
+        11,
+        18,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.125
+  },
+  {
+    "file": "warehouse-a20-m43-p103-f28a14a79262.json",
+    "sha256": "cf1827b30c73b0f01872f7dcc65d2d861fc978995293819737ef01fc7a120473",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "3d354789f7aa76acc68876e28d2922a0cf0615015f8dab02a52919e807a2a5f4",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 1,
+      "shelf_height": 4,
+      "aisle_width": 3,
+      "shelf_columns": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "shelf_rows": [
+        4,
+        11,
+        18,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.125
+  },
+  {
+    "file": "warehouse-a20-m44-p101-ab50654c6afb.json",
+    "sha256": "f68bd84f287eff302f7a0a972b7cbfb6884dbe0a32d03559019462564a2d8e12",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "e9ade433da2bf5a5c08fd99b09f594d18bf8e29bcc42809e28cb472360b2fb53",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 4,
+      "shelf_height": 6,
+      "aisle_width": 3,
+      "shelf_columns": [
+        6,
+        13,
+        20,
+        27
+      ],
+      "shelf_rows": [
+        7,
+        16,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.28125
+  },
+  {
+    "file": "warehouse-a20-m44-p102-da86d628ab66.json",
+    "sha256": "9c31743c2452583d47856106fea73f3c9c060b33abf929e0035427a532d69efb",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "e9ade433da2bf5a5c08fd99b09f594d18bf8e29bcc42809e28cb472360b2fb53",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 4,
+      "shelf_height": 6,
+      "aisle_width": 3,
+      "shelf_columns": [
+        6,
+        13,
+        20,
+        27
+      ],
+      "shelf_rows": [
+        7,
+        16,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.28125
+  },
+  {
+    "file": "warehouse-a20-m44-p103-28c0f30f4901.json",
+    "sha256": "479bec500af558046a309992ebc8160afc6ba0e495beffbfd6b58a71fd750f05",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "warehouse",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "e9ade433da2bf5a5c08fd99b09f594d18bf8e29bcc42809e28cb472360b2fb53",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "shelf_width": 4,
+      "shelf_height": 6,
+      "aisle_width": 3,
+      "shelf_columns": [
+        6,
+        13,
+        20,
+        27
+      ],
+      "shelf_rows": [
+        7,
+        16,
+        25
+      ]
+    },
+    "actual_obstacle_ratio": 0.28125
+  },
+  {
+    "file": "bottleneck-a12-m42-p101-10d9841f23ac.json",
+    "sha256": "bfaf3ac7f732fd6e8f189c535887f19c20e4cac2cd6f5c978ffb5948c3a08054",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "f5edd9027949137c40eb395749d37a7411efadf45241db5cdbddbf03e0ab1284",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 8,
+      "doors": [
+        17
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a12-m42-p102-133fbede1f09.json",
+    "sha256": "a33c0882980b02f2bd60dbc94dac1c9bcdb3c6191a6b1031551f136e2f304358",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "f5edd9027949137c40eb395749d37a7411efadf45241db5cdbddbf03e0ab1284",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 8,
+      "doors": [
+        17
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a12-m42-p103-326a9833c3cd.json",
+    "sha256": "d87d04c0b76d4e47ab1e67728b0c41338e374bf72b855165c7710a040c08f51e",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "f5edd9027949137c40eb395749d37a7411efadf45241db5cdbddbf03e0ab1284",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 8,
+      "doors": [
+        17
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a12-m43-p101-696dfeb8fa8a.json",
+    "sha256": "a86d6138aed31a1b297f9e7a21a3d83668c3157ac35761bf0ff06e6764cea94b",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "b29d8b6f29ebaf8b81a0c764893cb6e44030da7cb87453aa38284d18d3b8b82b",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 17,
+      "doors": [
+        9
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a12-m43-p102-dd9045c53912.json",
+    "sha256": "2e23272959286364a4d01141ca1dbc8a68d1b29ecf53c9efbfa3b3e3e18440b6",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "b29d8b6f29ebaf8b81a0c764893cb6e44030da7cb87453aa38284d18d3b8b82b",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 17,
+      "doors": [
+        9
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a12-m43-p103-ed0b78eb2ba8.json",
+    "sha256": "cdb7947e24285ca540bf788a3b38279da534c57075302296f0c39021145e4576",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "b29d8b6f29ebaf8b81a0c764893cb6e44030da7cb87453aa38284d18d3b8b82b",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 17,
+      "doors": [
+        9
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a12-m44-p101-30236953264c.json",
+    "sha256": "f29512766eda4584093e9d9efee0805bb5aaf0aa80b80e836051af4803f7056c",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "dccce8456801df784a537b498c095d6f98d2043c5aeea94ae129feef114200e6",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 4,
+      "wall_x": 16,
+      "doors": [
+        7
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.12109375
+  },
+  {
+    "file": "bottleneck-a12-m44-p102-fc49d7b6f564.json",
+    "sha256": "c4aff4f57951daaa0c18a715a9fdbafce9e75966f719d273e261b950ff9ec02b",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "dccce8456801df784a537b498c095d6f98d2043c5aeea94ae129feef114200e6",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 4,
+      "wall_x": 16,
+      "doors": [
+        7
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.12109375
+  },
+  {
+    "file": "bottleneck-a12-m44-p103-92cbb74f6785.json",
+    "sha256": "a4725954418dc2a25a47edd14c7171c77ab77a3f4a61ba6b5e65048e06e1af0a",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "dccce8456801df784a537b498c095d6f98d2043c5aeea94ae129feef114200e6",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 4,
+      "wall_x": 16,
+      "doors": [
+        7
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.12109375
+  },
+  {
+    "file": "bottleneck-a16-m42-p101-f1ca8ae224f6.json",
+    "sha256": "c0f514047942e8e4f00fcbc99d691469c28a0de9568bc390570a2e506095e0bd",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "f5edd9027949137c40eb395749d37a7411efadf45241db5cdbddbf03e0ab1284",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 8,
+      "doors": [
+        17
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a16-m42-p102-52c9b813effb.json",
+    "sha256": "7b6201a3bb186f7b97997c1cefefc2ab071fc12de59e060e0edac1cab4f81239",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "f5edd9027949137c40eb395749d37a7411efadf45241db5cdbddbf03e0ab1284",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 8,
+      "doors": [
+        17
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a16-m42-p103-0c68037ad5cf.json",
+    "sha256": "5b3c369aeac42d93f0af1727da69dc2f706bf66461bb3175ce122c3e20d12cb7",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "f5edd9027949137c40eb395749d37a7411efadf45241db5cdbddbf03e0ab1284",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 8,
+      "doors": [
+        17
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a16-m43-p101-765504e889bf.json",
+    "sha256": "2d53914d197514d8d771acbff35991178b832fac77d89c457200dc28dc479106",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "b29d8b6f29ebaf8b81a0c764893cb6e44030da7cb87453aa38284d18d3b8b82b",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 17,
+      "doors": [
+        9
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a16-m43-p102-1f3a6aef4083.json",
+    "sha256": "0befa49cfc3f0a8e6b77cb40d46f4eccdb5fc1c5a5b80ddea7b69b6348bfc994",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "b29d8b6f29ebaf8b81a0c764893cb6e44030da7cb87453aa38284d18d3b8b82b",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 17,
+      "doors": [
+        9
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a16-m43-p103-d18542876eec.json",
+    "sha256": "e8e90cc2bf79603d044d2f9924ee4c76e74ce172fe892772f12c9efbfe374144",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "b29d8b6f29ebaf8b81a0c764893cb6e44030da7cb87453aa38284d18d3b8b82b",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 17,
+      "doors": [
+        9
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a16-m44-p101-747974fb2139.json",
+    "sha256": "497b61eed97467e42eb5b2957c9000db3c451643865195c2fa139b45c328bda9",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "dccce8456801df784a537b498c095d6f98d2043c5aeea94ae129feef114200e6",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 4,
+      "wall_x": 16,
+      "doors": [
+        7
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.12109375
+  },
+  {
+    "file": "bottleneck-a16-m44-p102-786b1b97e36e.json",
+    "sha256": "c9e2e4bd1713434753cb3048205222963bde52fd265017fbf081ef0e87557e71",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "dccce8456801df784a537b498c095d6f98d2043c5aeea94ae129feef114200e6",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 4,
+      "wall_x": 16,
+      "doors": [
+        7
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.12109375
+  },
+  {
+    "file": "bottleneck-a16-m44-p103-baff65ba1818.json",
+    "sha256": "e336eae6e8b07dd043518b7e4ecc17716ce38ead0c6d91f0e07563d3cea55270",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "dccce8456801df784a537b498c095d6f98d2043c5aeea94ae129feef114200e6",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 4,
+      "wall_x": 16,
+      "doors": [
+        7
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.12109375
+  },
+  {
+    "file": "bottleneck-a20-m42-p101-8b0686aac68c.json",
+    "sha256": "0c70c897db88eb5eebc2f674e92039ba0a3465874d64dd2bf8b3bd132f037dbf",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "f5edd9027949137c40eb395749d37a7411efadf45241db5cdbddbf03e0ab1284",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 8,
+      "doors": [
+        17
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a20-m42-p102-f83a1accc3ed.json",
+    "sha256": "78384848282d97f003121bb0e9497a9313f31442ab88ebdcaf40cc8eddf92d69",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "f5edd9027949137c40eb395749d37a7411efadf45241db5cdbddbf03e0ab1284",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 8,
+      "doors": [
+        17
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a20-m42-p103-95c005a75958.json",
+    "sha256": "6194fbefd8c96d1fcce8bec72791c6053fb5f90de7bdf81e721ee95158544ae0",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "f5edd9027949137c40eb395749d37a7411efadf45241db5cdbddbf03e0ab1284",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 8,
+      "doors": [
+        17
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a20-m43-p101-9a58e8f6a97b.json",
+    "sha256": "1ab2786c308275e439835332eaafb6ba5745271f6d32ef7b7365e291fb1b550c",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "b29d8b6f29ebaf8b81a0c764893cb6e44030da7cb87453aa38284d18d3b8b82b",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 17,
+      "doors": [
+        9
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a20-m43-p102-2f5de3ac9857.json",
+    "sha256": "72f9f8077b708e242c223c3ed89ef60ffccd56c3243f0bafe9a89ca5a61cf59f",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "b29d8b6f29ebaf8b81a0c764893cb6e44030da7cb87453aa38284d18d3b8b82b",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 17,
+      "doors": [
+        9
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a20-m43-p103-148feb0a9c8d.json",
+    "sha256": "f3c06d58076606577156aecbe137b20a71a9684519935bd1084dfb7c747f7e73",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "b29d8b6f29ebaf8b81a0c764893cb6e44030da7cb87453aa38284d18d3b8b82b",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 1,
+      "wall_x": 17,
+      "doors": [
+        9
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "bottleneck-a20-m44-p101-acbf404e3eb2.json",
+    "sha256": "5afe32b77db88cbdc9563f8a344f1df9c2e6d27af854663fbf5221a91dcbb4f7",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "dccce8456801df784a537b498c095d6f98d2043c5aeea94ae129feef114200e6",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 4,
+      "wall_x": 16,
+      "doors": [
+        7
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.12109375
+  },
+  {
+    "file": "bottleneck-a20-m44-p102-b15e396b1d75.json",
+    "sha256": "9499953a16054e90de48afcce6f6dfdfd77c160249b5a003eed409000ee7f199",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "dccce8456801df784a537b498c095d6f98d2043c5aeea94ae129feef114200e6",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 4,
+      "wall_x": 16,
+      "doors": [
+        7
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.12109375
+  },
+  {
+    "file": "bottleneck-a20-m44-p103-3334b7bb345e.json",
+    "sha256": "61182feed19100c47eb18905de170c364ad576bbcf596731849bc971b43606ce",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "bottleneck",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "dccce8456801df784a537b498c095d6f98d2043c5aeea94ae129feef114200e6",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "corridor_length": 4,
+      "wall_x": 16,
+      "doors": [
+        7
+      ],
+      "door_count": 1
+    },
+    "actual_obstacle_ratio": 0.12109375
+  },
+  {
+    "file": "maze-a12-m42-p101-cc97b379dc80.json",
+    "sha256": "c16dc1adf329d29b48a332e412b3b0010e0ad6b596cd41ad20b9e066071eefca",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "033765d2f73ddd466b0d38850a5d4a5924afe87b8abf448ccbea8b6d5388b3be",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.5,
+      "dead_ends": 15
+    },
+    "actual_obstacle_ratio": 0.486328125
+  },
+  {
+    "file": "maze-a12-m42-p102-b03a4ba709a3.json",
+    "sha256": "1388d879d849bd38cffb8b4b500e00d0a3a5a24fe83f1ece372d108a90aa5625",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "033765d2f73ddd466b0d38850a5d4a5924afe87b8abf448ccbea8b6d5388b3be",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.5,
+      "dead_ends": 15
+    },
+    "actual_obstacle_ratio": 0.486328125
+  },
+  {
+    "file": "maze-a12-m42-p103-d1b038a5a1a1.json",
+    "sha256": "4221d5fb6add9473dc3e79c5f253c04ba34980839f6f66497531ad74858c5224",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "033765d2f73ddd466b0d38850a5d4a5924afe87b8abf448ccbea8b6d5388b3be",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.5,
+      "dead_ends": 15
+    },
+    "actual_obstacle_ratio": 0.486328125
+  },
+  {
+    "file": "maze-a12-m43-p101-ee9757125f2d.json",
+    "sha256": "b02ed9c4b5fbd7af5f327cee161d564982c434af8a77d60a35528d657181bbeb",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "c342cf85bc65628b6c238fe7dd817e7886fbc1214eabb104d44aa442e9e16267",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0,
+      "dead_ends": 25
+    },
+    "actual_obstacle_ratio": 0.5009765625
+  },
+  {
+    "file": "maze-a12-m43-p102-1a1ccd34ca63.json",
+    "sha256": "e29f31ddbab508ae8ab40221cc03b4221b3d0781e591b63139800b13674e57cd",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "c342cf85bc65628b6c238fe7dd817e7886fbc1214eabb104d44aa442e9e16267",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0,
+      "dead_ends": 25
+    },
+    "actual_obstacle_ratio": 0.5009765625
+  },
+  {
+    "file": "maze-a12-m43-p103-80710daaa8c6.json",
+    "sha256": "4d77387c557f2db296b3bd3564f52f31dddeb5e98d63bf7b9c4858c8fc1ac40c",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "c342cf85bc65628b6c238fe7dd817e7886fbc1214eabb104d44aa442e9e16267",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0,
+      "dead_ends": 25
+    },
+    "actual_obstacle_ratio": 0.5009765625
+  },
+  {
+    "file": "maze-a12-m44-p101-6148267f9c40.json",
+    "sha256": "84d00482726b2df2127905fbcad21c1bcf17242f1a5bb5affd54d8dddc6061a3",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "1d344a5d2c371908e9bab3f74a937b7817d3e65eb77e0b70a011ebeb96aaba4d",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.25,
+      "dead_ends": 22
+    },
+    "actual_obstacle_ratio": 0.4931640625
+  },
+  {
+    "file": "maze-a12-m44-p102-b047d7d3ab4d.json",
+    "sha256": "c74003a139c0385ee4b9fff91c888e55767c019dc6ede22a8597ac40daef98f1",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "1d344a5d2c371908e9bab3f74a937b7817d3e65eb77e0b70a011ebeb96aaba4d",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.25,
+      "dead_ends": 22
+    },
+    "actual_obstacle_ratio": 0.4931640625
+  },
+  {
+    "file": "maze-a12-m44-p103-1280bfc0ec6a.json",
+    "sha256": "b10bd29f9bce0ab438e8bfbf6cfc915e749bed4d31a8b0d49554fc3150385907",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "1d344a5d2c371908e9bab3f74a937b7817d3e65eb77e0b70a011ebeb96aaba4d",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.25,
+      "dead_ends": 22
+    },
+    "actual_obstacle_ratio": 0.4931640625
+  },
+  {
+    "file": "maze-a16-m42-p101-78444e8ab461.json",
+    "sha256": "8ce4c11a4230b4a84fdd8360d46ce0d635a831de37933dc77197bf56d042f6da",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "033765d2f73ddd466b0d38850a5d4a5924afe87b8abf448ccbea8b6d5388b3be",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.5,
+      "dead_ends": 15
+    },
+    "actual_obstacle_ratio": 0.486328125
+  },
+  {
+    "file": "maze-a16-m42-p102-b0043075612b.json",
+    "sha256": "10d4b7840f1aedf3f3c9988dbc0b55a8b5d1a90d722f132792823081d1c7ca7e",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "033765d2f73ddd466b0d38850a5d4a5924afe87b8abf448ccbea8b6d5388b3be",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.5,
+      "dead_ends": 15
+    },
+    "actual_obstacle_ratio": 0.486328125
+  },
+  {
+    "file": "maze-a16-m42-p103-7fae6564f224.json",
+    "sha256": "904a1ae003ed028f87b8864cc87872ca23f559d8c67472fc20659ca274a55fc4",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "033765d2f73ddd466b0d38850a5d4a5924afe87b8abf448ccbea8b6d5388b3be",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.5,
+      "dead_ends": 15
+    },
+    "actual_obstacle_ratio": 0.486328125
+  },
+  {
+    "file": "maze-a16-m43-p101-ac2570b44d35.json",
+    "sha256": "691381e9781d9d436ff80f72850957812633ec6ba9d54452563fb86d6d6b13c5",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "c342cf85bc65628b6c238fe7dd817e7886fbc1214eabb104d44aa442e9e16267",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0,
+      "dead_ends": 25
+    },
+    "actual_obstacle_ratio": 0.5009765625
+  },
+  {
+    "file": "maze-a16-m43-p102-cfd084aa83d5.json",
+    "sha256": "013c66a4aba79cf909bc5337948441f069596cfd2285f6026151811d60b06d3e",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "c342cf85bc65628b6c238fe7dd817e7886fbc1214eabb104d44aa442e9e16267",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0,
+      "dead_ends": 25
+    },
+    "actual_obstacle_ratio": 0.5009765625
+  },
+  {
+    "file": "maze-a16-m43-p103-f7ddc1c3d5df.json",
+    "sha256": "424709c6bdd7d6c86e9f6a0c6990e66329549ab13328d5005d1f9bbf08e0daa9",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "c342cf85bc65628b6c238fe7dd817e7886fbc1214eabb104d44aa442e9e16267",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0,
+      "dead_ends": 25
+    },
+    "actual_obstacle_ratio": 0.5009765625
+  },
+  {
+    "file": "maze-a16-m44-p101-085ce263d93d.json",
+    "sha256": "e30376e25babc51429f9222c3050761a9c73c5dfea29106f1eb4eebbb68d39ac",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "1d344a5d2c371908e9bab3f74a937b7817d3e65eb77e0b70a011ebeb96aaba4d",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.25,
+      "dead_ends": 22
+    },
+    "actual_obstacle_ratio": 0.4931640625
+  },
+  {
+    "file": "maze-a16-m44-p102-6687920b2e04.json",
+    "sha256": "90ccbdea4bf0102e94a881beefc1e84c5cf619c9c19c22d9f932119108f01d7d",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "1d344a5d2c371908e9bab3f74a937b7817d3e65eb77e0b70a011ebeb96aaba4d",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.25,
+      "dead_ends": 22
+    },
+    "actual_obstacle_ratio": 0.4931640625
+  },
+  {
+    "file": "maze-a16-m44-p103-480087227ae0.json",
+    "sha256": "35db94276b4e949fd8867ab539338710f212d0f7e343dceeda6f826c1daa28a8",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "1d344a5d2c371908e9bab3f74a937b7817d3e65eb77e0b70a011ebeb96aaba4d",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.25,
+      "dead_ends": 22
+    },
+    "actual_obstacle_ratio": 0.4931640625
+  },
+  {
+    "file": "maze-a20-m42-p101-dc2054ad8b29.json",
+    "sha256": "78daab2c4061a54bb880676badee7218b1e04f2f9317af5d2dcbc134370bce99",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "033765d2f73ddd466b0d38850a5d4a5924afe87b8abf448ccbea8b6d5388b3be",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.5,
+      "dead_ends": 15
+    },
+    "actual_obstacle_ratio": 0.486328125
+  },
+  {
+    "file": "maze-a20-m42-p102-6b28fc9f4a5b.json",
+    "sha256": "1dfd80212b9d6b635b7f243029a4456ac1059fcb74ca1746671a2b0623728c8e",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "033765d2f73ddd466b0d38850a5d4a5924afe87b8abf448ccbea8b6d5388b3be",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.5,
+      "dead_ends": 15
+    },
+    "actual_obstacle_ratio": 0.486328125
+  },
+  {
+    "file": "maze-a20-m42-p103-a8ce14497cc9.json",
+    "sha256": "0d4fcae6c8c9a7acf99acd8428c5cb60516d1b1c7dcd155083f05242befa1c12",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "033765d2f73ddd466b0d38850a5d4a5924afe87b8abf448ccbea8b6d5388b3be",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.5,
+      "dead_ends": 15
+    },
+    "actual_obstacle_ratio": 0.486328125
+  },
+  {
+    "file": "maze-a20-m43-p101-1f6e25d447f0.json",
+    "sha256": "834f6a0b55c468ffffe1a3bd58dd2da677e223735d2037f5fb08177eb977fbb0",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "c342cf85bc65628b6c238fe7dd817e7886fbc1214eabb104d44aa442e9e16267",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0,
+      "dead_ends": 25
+    },
+    "actual_obstacle_ratio": 0.5009765625
+  },
+  {
+    "file": "maze-a20-m43-p102-29319d7d6b9f.json",
+    "sha256": "59d9f4ff8929b228788ab5eb2eb813c20ed663c34879e43bcc59e7d257684115",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "c342cf85bc65628b6c238fe7dd817e7886fbc1214eabb104d44aa442e9e16267",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0,
+      "dead_ends": 25
+    },
+    "actual_obstacle_ratio": 0.5009765625
+  },
+  {
+    "file": "maze-a20-m43-p103-f069975e9bc5.json",
+    "sha256": "0cfca08d0a62cbdb459b5b6512bded47471c437bf09dcbfcf49cbaad42eab003",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "c342cf85bc65628b6c238fe7dd817e7886fbc1214eabb104d44aa442e9e16267",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0,
+      "dead_ends": 25
+    },
+    "actual_obstacle_ratio": 0.5009765625
+  },
+  {
+    "file": "maze-a20-m44-p101-4d91a507f5d1.json",
+    "sha256": "e96ca95ea748e153a08f63490d64ed00e63bc2f98aeac7b6cdc1555778e0f87a",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "1d344a5d2c371908e9bab3f74a937b7817d3e65eb77e0b70a011ebeb96aaba4d",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.25,
+      "dead_ends": 22
+    },
+    "actual_obstacle_ratio": 0.4931640625
+  },
+  {
+    "file": "maze-a20-m44-p102-f1f608c13f8f.json",
+    "sha256": "568bb58216294ca0951c474e4e64f97ba9794af1a0001dbb41e17bfd3b1060bc",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "1d344a5d2c371908e9bab3f74a937b7817d3e65eb77e0b70a011ebeb96aaba4d",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.25,
+      "dead_ends": 22
+    },
+    "actual_obstacle_ratio": 0.4931640625
+  },
+  {
+    "file": "maze-a20-m44-p103-6fefd8c85051.json",
+    "sha256": "86fd0bb4f046ec169041a85004cd3689015d8e2b65836461c5caaf446d8ca394",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "maze",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "1d344a5d2c371908e9bab3f74a937b7817d3e65eb77e0b70a011ebeb96aaba4d",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "braid": 0.25,
+      "dead_ends": 22
+    },
+    "actual_obstacle_ratio": 0.4931640625
+  },
+  {
+    "file": "multi_room-a12-m42-p101-444c3940a76c.json",
+    "sha256": "439b71beb055ca5c8f162b4579a0b030aaf52f860b556a396c8ae50e85a26b8e",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "b77d4d2565db32531162dafec94225cace7ca06f5dc62658c71e98611edc825f",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 7,
+      "connections": 1,
+      "doors": [
+        [
+          9,
+          1
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          5,
+          26
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "rooms": [
+        [
+          15,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          26,
+          5,
+          32
+        ],
+        [
+          6,
+          26,
+          9,
+          32
+        ],
+        [
+          0,
+          0,
+          9,
+          17
+        ],
+        [
+          0,
+          18,
+          9,
+          25
+        ],
+        [
+          10,
+          0,
+          14,
+          13
+        ],
+        [
+          10,
+          14,
+          14,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.083984375
+  },
+  {
+    "file": "multi_room-a12-m42-p102-644879b51633.json",
+    "sha256": "143f6c5dadfd79c5d6978f3edffda9fdbc41e0679fd754d0ba45f641ef672e80",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "b77d4d2565db32531162dafec94225cace7ca06f5dc62658c71e98611edc825f",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 7,
+      "connections": 1,
+      "doors": [
+        [
+          9,
+          1
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          5,
+          26
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "rooms": [
+        [
+          15,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          26,
+          5,
+          32
+        ],
+        [
+          6,
+          26,
+          9,
+          32
+        ],
+        [
+          0,
+          0,
+          9,
+          17
+        ],
+        [
+          0,
+          18,
+          9,
+          25
+        ],
+        [
+          10,
+          0,
+          14,
+          13
+        ],
+        [
+          10,
+          14,
+          14,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.083984375
+  },
+  {
+    "file": "multi_room-a12-m42-p103-a725cd7210f7.json",
+    "sha256": "b346784651b8843e34af2e24fea9ea6675d9eda617e0dd070aee3fc0b3d2f98f",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 12,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "b77d4d2565db32531162dafec94225cace7ca06f5dc62658c71e98611edc825f",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 7,
+      "connections": 1,
+      "doors": [
+        [
+          9,
+          1
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          5,
+          26
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "rooms": [
+        [
+          15,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          26,
+          5,
+          32
+        ],
+        [
+          6,
+          26,
+          9,
+          32
+        ],
+        [
+          0,
+          0,
+          9,
+          17
+        ],
+        [
+          0,
+          18,
+          9,
+          25
+        ],
+        [
+          10,
+          0,
+          14,
+          13
+        ],
+        [
+          10,
+          14,
+          14,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.083984375
+  },
+  {
+    "file": "multi_room-a12-m43-p101-bda9b177f26f.json",
+    "sha256": "6f9d91609c26c3e18d29942190f5d34796de8ac10179abe765143372b2c897b5",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "2ce89e7f82082f0d41b233276cf8523c4f0f1d627b468e89f12e70f459576fb2",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 2,
+      "connections": 1,
+      "doors": [
+        [
+          20,
+          9
+        ]
+      ],
+      "rooms": [
+        [
+          0,
+          0,
+          20,
+          32
+        ],
+        [
+          21,
+          0,
+          32,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "multi_room-a12-m43-p102-6f01dd13d789.json",
+    "sha256": "04a2bdf5806bac21043d093ba10e7fb5bead8e8cf26276f4e50983b3fa5d9755",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "2ce89e7f82082f0d41b233276cf8523c4f0f1d627b468e89f12e70f459576fb2",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 2,
+      "connections": 1,
+      "doors": [
+        [
+          20,
+          9
+        ]
+      ],
+      "rooms": [
+        [
+          0,
+          0,
+          20,
+          32
+        ],
+        [
+          21,
+          0,
+          32,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "multi_room-a12-m43-p103-58b549607205.json",
+    "sha256": "520fb880615cba89faa7480f820690061f471b02a140c610e80ce0c95fb51f86",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 12,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "2ce89e7f82082f0d41b233276cf8523c4f0f1d627b468e89f12e70f459576fb2",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 2,
+      "connections": 1,
+      "doors": [
+        [
+          20,
+          9
+        ]
+      ],
+      "rooms": [
+        [
+          0,
+          0,
+          20,
+          32
+        ],
+        [
+          21,
+          0,
+          32,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "multi_room-a12-m44-p101-5150fdbfcd6f.json",
+    "sha256": "87df56712da07629d8f5fff2e1a9be6cc9ec2854b22b6a980a3e6d6f93047f10",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "fc598b9be9d0cbea7b98de91000a483d2ec449439adef3196b3e92a360cc08bb",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 5,
+      "connections": 1,
+      "doors": [
+        [
+          7,
+          7
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "rooms": [
+        [
+          26,
+          0,
+          32,
+          7
+        ],
+        [
+          0,
+          8,
+          32,
+          11
+        ],
+        [
+          0,
+          12,
+          32,
+          32
+        ],
+        [
+          0,
+          0,
+          5,
+          7
+        ],
+        [
+          6,
+          0,
+          25,
+          7
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.072265625
+  },
+  {
+    "file": "multi_room-a12-m44-p102-9725656f5b48.json",
+    "sha256": "d7426ccc7599ad53fcaf2a9fce99014fb3a9acb28676cfbdb295099f44165610",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "fc598b9be9d0cbea7b98de91000a483d2ec449439adef3196b3e92a360cc08bb",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 5,
+      "connections": 1,
+      "doors": [
+        [
+          7,
+          7
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "rooms": [
+        [
+          26,
+          0,
+          32,
+          7
+        ],
+        [
+          0,
+          8,
+          32,
+          11
+        ],
+        [
+          0,
+          12,
+          32,
+          32
+        ],
+        [
+          0,
+          0,
+          5,
+          7
+        ],
+        [
+          6,
+          0,
+          25,
+          7
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.072265625
+  },
+  {
+    "file": "multi_room-a12-m44-p103-5607036cf7f7.json",
+    "sha256": "e469377f8718187251caa7638edfd7cfde388a04a33dd66357c99ad4288d5bad",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 12,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "fc598b9be9d0cbea7b98de91000a483d2ec449439adef3196b3e92a360cc08bb",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 5,
+      "connections": 1,
+      "doors": [
+        [
+          7,
+          7
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "rooms": [
+        [
+          26,
+          0,
+          32,
+          7
+        ],
+        [
+          0,
+          8,
+          32,
+          11
+        ],
+        [
+          0,
+          12,
+          32,
+          32
+        ],
+        [
+          0,
+          0,
+          5,
+          7
+        ],
+        [
+          6,
+          0,
+          25,
+          7
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.072265625
+  },
+  {
+    "file": "multi_room-a16-m42-p101-e5fea964a618.json",
+    "sha256": "b42a3405cdd6d64c2d81527d893f57f35ec76cc994e47a71d4effea7c13b97bc",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "b77d4d2565db32531162dafec94225cace7ca06f5dc62658c71e98611edc825f",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 7,
+      "connections": 1,
+      "doors": [
+        [
+          9,
+          1
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          5,
+          26
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "rooms": [
+        [
+          15,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          26,
+          5,
+          32
+        ],
+        [
+          6,
+          26,
+          9,
+          32
+        ],
+        [
+          0,
+          0,
+          9,
+          17
+        ],
+        [
+          0,
+          18,
+          9,
+          25
+        ],
+        [
+          10,
+          0,
+          14,
+          13
+        ],
+        [
+          10,
+          14,
+          14,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.083984375
+  },
+  {
+    "file": "multi_room-a16-m42-p102-cbf777822a99.json",
+    "sha256": "9fc4fb5e177019e5855fbd22d20e793f50abe8946da5debee3c93efe7a3e5865",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "b77d4d2565db32531162dafec94225cace7ca06f5dc62658c71e98611edc825f",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 7,
+      "connections": 1,
+      "doors": [
+        [
+          9,
+          1
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          5,
+          26
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "rooms": [
+        [
+          15,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          26,
+          5,
+          32
+        ],
+        [
+          6,
+          26,
+          9,
+          32
+        ],
+        [
+          0,
+          0,
+          9,
+          17
+        ],
+        [
+          0,
+          18,
+          9,
+          25
+        ],
+        [
+          10,
+          0,
+          14,
+          13
+        ],
+        [
+          10,
+          14,
+          14,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.083984375
+  },
+  {
+    "file": "multi_room-a16-m42-p103-e15849b5680e.json",
+    "sha256": "35e20dc273c6402b15dc8811f63e805a0fd9f73bd5fa4cc98de3ed2c210c346f",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 16,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "b77d4d2565db32531162dafec94225cace7ca06f5dc62658c71e98611edc825f",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 7,
+      "connections": 1,
+      "doors": [
+        [
+          9,
+          1
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          5,
+          26
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "rooms": [
+        [
+          15,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          26,
+          5,
+          32
+        ],
+        [
+          6,
+          26,
+          9,
+          32
+        ],
+        [
+          0,
+          0,
+          9,
+          17
+        ],
+        [
+          0,
+          18,
+          9,
+          25
+        ],
+        [
+          10,
+          0,
+          14,
+          13
+        ],
+        [
+          10,
+          14,
+          14,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.083984375
+  },
+  {
+    "file": "multi_room-a16-m43-p101-1aad5e24d667.json",
+    "sha256": "d54f495cf47f844b4112d9fa0f929026a0a3bae401c82a0ab8a0f692aa0d9f1c",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "2ce89e7f82082f0d41b233276cf8523c4f0f1d627b468e89f12e70f459576fb2",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 2,
+      "connections": 1,
+      "doors": [
+        [
+          20,
+          9
+        ]
+      ],
+      "rooms": [
+        [
+          0,
+          0,
+          20,
+          32
+        ],
+        [
+          21,
+          0,
+          32,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "multi_room-a16-m43-p102-c38f8628e5f3.json",
+    "sha256": "139afb467869c8d5dd25a23fc8fa63c05087bd9b2ab9bd5fed0df97097791a9d",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "2ce89e7f82082f0d41b233276cf8523c4f0f1d627b468e89f12e70f459576fb2",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 2,
+      "connections": 1,
+      "doors": [
+        [
+          20,
+          9
+        ]
+      ],
+      "rooms": [
+        [
+          0,
+          0,
+          20,
+          32
+        ],
+        [
+          21,
+          0,
+          32,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "multi_room-a16-m43-p103-06ff3ce15a58.json",
+    "sha256": "3dd1652afc593d3e22d237a0884fcbfbadd0b3a02562d33f5fba1b0dd6f6f178",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 16,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "2ce89e7f82082f0d41b233276cf8523c4f0f1d627b468e89f12e70f459576fb2",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 2,
+      "connections": 1,
+      "doors": [
+        [
+          20,
+          9
+        ]
+      ],
+      "rooms": [
+        [
+          0,
+          0,
+          20,
+          32
+        ],
+        [
+          21,
+          0,
+          32,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "multi_room-a16-m44-p101-c830107693de.json",
+    "sha256": "21ef64a77511b04f302e748c1f8381507fe099360196a03067a7ca84243a56d7",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "fc598b9be9d0cbea7b98de91000a483d2ec449439adef3196b3e92a360cc08bb",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 5,
+      "connections": 1,
+      "doors": [
+        [
+          7,
+          7
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "rooms": [
+        [
+          26,
+          0,
+          32,
+          7
+        ],
+        [
+          0,
+          8,
+          32,
+          11
+        ],
+        [
+          0,
+          12,
+          32,
+          32
+        ],
+        [
+          0,
+          0,
+          5,
+          7
+        ],
+        [
+          6,
+          0,
+          25,
+          7
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.072265625
+  },
+  {
+    "file": "multi_room-a16-m44-p102-6bf1caaec8e7.json",
+    "sha256": "0c23604e113653c91cc436408b76d6ffc55e24440b76a62876b07b61298293ea",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "fc598b9be9d0cbea7b98de91000a483d2ec449439adef3196b3e92a360cc08bb",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 5,
+      "connections": 1,
+      "doors": [
+        [
+          7,
+          7
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "rooms": [
+        [
+          26,
+          0,
+          32,
+          7
+        ],
+        [
+          0,
+          8,
+          32,
+          11
+        ],
+        [
+          0,
+          12,
+          32,
+          32
+        ],
+        [
+          0,
+          0,
+          5,
+          7
+        ],
+        [
+          6,
+          0,
+          25,
+          7
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.072265625
+  },
+  {
+    "file": "multi_room-a16-m44-p103-6539e638b8d9.json",
+    "sha256": "a1ae4519b9c2c89f74365c3c6058c6bffa5ee3721849fcfba8207fbcfb5f34c9",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 16,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "fc598b9be9d0cbea7b98de91000a483d2ec449439adef3196b3e92a360cc08bb",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 5,
+      "connections": 1,
+      "doors": [
+        [
+          7,
+          7
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "rooms": [
+        [
+          26,
+          0,
+          32,
+          7
+        ],
+        [
+          0,
+          8,
+          32,
+          11
+        ],
+        [
+          0,
+          12,
+          32,
+          32
+        ],
+        [
+          0,
+          0,
+          5,
+          7
+        ],
+        [
+          6,
+          0,
+          25,
+          7
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.072265625
+  },
+  {
+    "file": "multi_room-a20-m42-p101-923813e0588c.json",
+    "sha256": "937c573e40764445608676d24bcf50063b60d94c5bb72a6c71d67f879fa16ae6",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 101,
+    "geometry_sha256": "b77d4d2565db32531162dafec94225cace7ca06f5dc62658c71e98611edc825f",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 7,
+      "connections": 1,
+      "doors": [
+        [
+          9,
+          1
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          5,
+          26
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "rooms": [
+        [
+          15,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          26,
+          5,
+          32
+        ],
+        [
+          6,
+          26,
+          9,
+          32
+        ],
+        [
+          0,
+          0,
+          9,
+          17
+        ],
+        [
+          0,
+          18,
+          9,
+          25
+        ],
+        [
+          10,
+          0,
+          14,
+          13
+        ],
+        [
+          10,
+          14,
+          14,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.083984375
+  },
+  {
+    "file": "multi_room-a20-m42-p102-929b4b07197a.json",
+    "sha256": "967c94ac37321100b548603f74e0c5141403da5cc37e05c89ee694101b4009d8",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 102,
+    "geometry_sha256": "b77d4d2565db32531162dafec94225cace7ca06f5dc62658c71e98611edc825f",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 7,
+      "connections": 1,
+      "doors": [
+        [
+          9,
+          1
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          5,
+          26
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "rooms": [
+        [
+          15,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          26,
+          5,
+          32
+        ],
+        [
+          6,
+          26,
+          9,
+          32
+        ],
+        [
+          0,
+          0,
+          9,
+          17
+        ],
+        [
+          0,
+          18,
+          9,
+          25
+        ],
+        [
+          10,
+          0,
+          14,
+          13
+        ],
+        [
+          10,
+          14,
+          14,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.083984375
+  },
+  {
+    "file": "multi_room-a20-m42-p103-c2780bea2a96.json",
+    "sha256": "20e8ddacd823c213d3b45c8700f997521d0f051b6bf3b56f798c5daea68e8c7d",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 20,
+    "map_seed": 42,
+    "agent_seed": 103,
+    "geometry_sha256": "b77d4d2565db32531162dafec94225cace7ca06f5dc62658c71e98611edc825f",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 7,
+      "connections": 1,
+      "doors": [
+        [
+          9,
+          1
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          5,
+          26
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "rooms": [
+        [
+          15,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          26,
+          5,
+          32
+        ],
+        [
+          6,
+          26,
+          9,
+          32
+        ],
+        [
+          0,
+          0,
+          9,
+          17
+        ],
+        [
+          0,
+          18,
+          9,
+          25
+        ],
+        [
+          10,
+          0,
+          14,
+          13
+        ],
+        [
+          10,
+          14,
+          14,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.083984375
+  },
+  {
+    "file": "multi_room-a20-m43-p101-b11eaf1bb8a0.json",
+    "sha256": "93778e083afed12e040239dc1aede6f155d3c59842a166b5f5b1945a00903eca",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 101,
+    "geometry_sha256": "2ce89e7f82082f0d41b233276cf8523c4f0f1d627b468e89f12e70f459576fb2",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 2,
+      "connections": 1,
+      "doors": [
+        [
+          20,
+          9
+        ]
+      ],
+      "rooms": [
+        [
+          0,
+          0,
+          20,
+          32
+        ],
+        [
+          21,
+          0,
+          32,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "multi_room-a20-m43-p102-9359822aac37.json",
+    "sha256": "8fea3d0d35e78c94c18a8051ad21d21d458514b39844e6cda91b4da060145db0",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 102,
+    "geometry_sha256": "2ce89e7f82082f0d41b233276cf8523c4f0f1d627b468e89f12e70f459576fb2",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 2,
+      "connections": 1,
+      "doors": [
+        [
+          20,
+          9
+        ]
+      ],
+      "rooms": [
+        [
+          0,
+          0,
+          20,
+          32
+        ],
+        [
+          21,
+          0,
+          32,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "multi_room-a20-m43-p103-485eba0a89de.json",
+    "sha256": "85ad58e475b2910dea8c2dc43698fa6c6dadf62c96cdf970a9265abccb7c2a8d",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 20,
+    "map_seed": 43,
+    "agent_seed": 103,
+    "geometry_sha256": "2ce89e7f82082f0d41b233276cf8523c4f0f1d627b468e89f12e70f459576fb2",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 2,
+      "connections": 1,
+      "doors": [
+        [
+          20,
+          9
+        ]
+      ],
+      "rooms": [
+        [
+          0,
+          0,
+          20,
+          32
+        ],
+        [
+          21,
+          0,
+          32,
+          32
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.0302734375
+  },
+  {
+    "file": "multi_room-a20-m44-p101-8992a859907c.json",
+    "sha256": "c8a5eb5e37f3386b20bd8763800248de5f79828a8b7448e78b9745b775a2d55f",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 101,
+    "geometry_sha256": "fc598b9be9d0cbea7b98de91000a483d2ec449439adef3196b3e92a360cc08bb",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 5,
+      "connections": 1,
+      "doors": [
+        [
+          7,
+          7
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "rooms": [
+        [
+          26,
+          0,
+          32,
+          7
+        ],
+        [
+          0,
+          8,
+          32,
+          11
+        ],
+        [
+          0,
+          12,
+          32,
+          32
+        ],
+        [
+          0,
+          0,
+          5,
+          7
+        ],
+        [
+          6,
+          0,
+          25,
+          7
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.072265625
+  },
+  {
+    "file": "multi_room-a20-m44-p102-3acca65f95bf.json",
+    "sha256": "04a834e471e0204282268cacc6d06553084bc889560719ccc10da219c8cb47db",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 102,
+    "geometry_sha256": "fc598b9be9d0cbea7b98de91000a483d2ec449439adef3196b3e92a360cc08bb",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 5,
+      "connections": 1,
+      "doors": [
+        [
+          7,
+          7
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "rooms": [
+        [
+          26,
+          0,
+          32,
+          7
+        ],
+        [
+          0,
+          8,
+          32,
+          11
+        ],
+        [
+          0,
+          12,
+          32,
+          32
+        ],
+        [
+          0,
+          0,
+          5,
+          7
+        ],
+        [
+          6,
+          0,
+          25,
+          7
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.072265625
+  },
+  {
+    "file": "multi_room-a20-m44-p103-3811c03f48bc.json",
+    "sha256": "ce9f1e8f0b1b15946a11c18b36bcba1644be295e3c6ba40f507d292e0c4e691e",
+    "name": "mapf.generation",
+    "version": "2.0.0",
+    "map_type": "multi_room",
+    "agent_count": 20,
+    "map_seed": 44,
+    "agent_seed": 103,
+    "geometry_sha256": "fc598b9be9d0cbea7b98de91000a483d2ec449439adef3196b3e92a360cc08bb",
+    "parameters": {
+      "width": 32,
+      "height": 32,
+      "room_count": 5,
+      "connections": 1,
+      "doors": [
+        [
+          7,
+          7
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "rooms": [
+        [
+          26,
+          0,
+          32,
+          7
+        ],
+        [
+          0,
+          8,
+          32,
+          11
+        ],
+        [
+          0,
+          12,
+          32,
+          32
+        ],
+        [
+          0,
+          0,
+          5,
+          7
+        ],
+        [
+          6,
+          0,
+          25,
+          7
+        ]
+      ]
+    },
+    "actual_obstacle_ratio": 0.072265625
+  }
+]
