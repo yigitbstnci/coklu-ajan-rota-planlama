@@ -260,3 +260,9 @@ CPython 3.13.2 ve pytest 9.2.0 ile `python -m pytest -q` 908 test geçti. Beş a
 Yiğit'in talebiyle Codex, [K-015](kararlar.md#k-015--kapı-geçişlerini-çizelgeleme) önerisini ayrı dalda uyguladı. [D-008](deneyler.md#d-008--tek-kapı-çizelgelemesi) için 9 kontrol ve 69 çizelgeleme koşusu yapıldı. Üç ve beş ajanlı testler sağ odanın hedef indisi hatasını ortaya çıkardı. Çıkış sayısı o odadan alınarak hata giderildi. Önceki 27 senaryo bayt düzeyinde aynı kaldı.
 
 Yerel tam pakette 939 test geçti. Yirmi küçük örnek bağımsız Dijkstra ile, 3–6 ajan çizelgeleri tüm sıralar ile karşılaştırıldı. Üç ajanlı geri dönüş örneğinde alt sınır 15, serbest CBS ve referans maliyeti 18. Sekiz ajanlı CLI örneğinde SoC 260. D-006 denetimi ve G-027 çapraz kontrolü geçti. Windows'ta çalıştırılmadı. Sonraki adım komutla PR incelemesi.
+
+## 2026-12-14 — G-031 harita çeşitliliği
+
+Yiğit'in talebiyle Codex, açık #83'ün dc74b88 sürümünden ayrı dal açtı. [K-016](kararlar.md#k-016--harita-ve-yerleşim-rastgeleliğini-ayırma) ve K-017 kapsamında bağımsız tohumları, parametrik aileleri, uzun ve paralel geçitleri, komut satırı araçlarını ve [D-009](deneyler.md#d-009--geometri-deneyi) deneyini hazırladı. G-030 dalı ve main değişmedi.
+
+991 yerel test geçti. Küçük tek ve paralel geçitlerde bağımsız ortak durum Dijkstra çözümüyle maliyet eşitliği sınandı. 135 senaryo tekrar üretildi, 108 koşu ve 106 başarılı rota kümesi denetlendi. Eski 27 girdi, D-006 ve D-008 denetimleri geçti. SVG yeniden üretildi ve görüntülendi. Windows denenmedi. G-031 ayrı yerel dalda tutuluyor.

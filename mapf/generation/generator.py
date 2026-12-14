@@ -327,7 +327,10 @@ def generate_scenario(
     max_attempts: int = DEFAULT_MAX_ATTEMPTS,
     **layout,
 ) -> Scenario:
-    """Tek senaryo üretir. Aynı girdiler her zaman aynı senaryoyu verir."""
+    """Eski seed ya da bağımsız map_seed ve agent_seed ile senaryo üretir.
+
+    İki tohumlu modda aile parametreleri için docs/g-031/README.md dosyasına bakın.
+    """
     if map_seed is not None or agent_seed is not None:
         if seed is not None or max_attempts != DEFAULT_MAX_ATTEMPTS:
             raise GenerationParameterError("İki tohumlu kullanımda seed ve max_attempts seçilmez")

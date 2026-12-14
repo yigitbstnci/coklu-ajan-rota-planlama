@@ -122,7 +122,7 @@ def multi_room(w, h, rng, opts):
             x, y, right, bottom = room
             for vertical in (True, False):
                 lo, hi, a, b = (x, right, y, bottom) if vertical else (y, bottom, x, right)
-                if b-a < count:
+                if b-a <= count:
                     continue
                 for cut in range(lo+2, hi-2):
                     ends = [(cut, a-1), (cut, b)] if vertical else [(a-1, cut), (b, cut)]

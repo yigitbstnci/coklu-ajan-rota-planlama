@@ -1,0 +1,50 @@
+{
+  "commit": "0427dd129e6491fbcd7683979997a84454f87d0f",
+  "system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.2",
+  "layouts": {
+    "center": {
+      "wall_x": 16,
+      "door_y": 16,
+      "corridor_length": 1
+    },
+    "offset": {
+      "wall_x": 16,
+      "door_y": 7,
+      "corridor_length": 1
+    },
+    "shift": {
+      "wall_x": 10,
+      "door_y": 16,
+      "corridor_length": 1
+    },
+    "long": {
+      "wall_x": 14,
+      "door_y": 16,
+      "corridor_length": 5
+    },
+    "double": {
+      "wall_x": 16,
+      "corridor_length": 1,
+      "door_count": 2
+    },
+    "parallel": {
+      "wall_x": 14,
+      "corridor_length": 5,
+      "door_count": 2
+    }
+  },
+  "options": {
+    "pp": {
+      "heuristic": "manhattan",
+      "priority": "id"
+    },
+    "cbs": {
+      "heuristic": "bfs",
+      "strategy": "scheduled"
+    }
+  },
+  "limit_s": 30,
+  "map_seed": 42,
+  "placement_width": 8
+}

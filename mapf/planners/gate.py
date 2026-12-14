@@ -1,4 +1,4 @@
-"""G-030. Tek kapı gevşetmesi ve sabit maliyetli yol araması."""
+"""G-030/G-031. Tek ve paralel geçit gevşetmesi ve sabit maliyetli yol araması."""
 from __future__ import annotations
 
 import time

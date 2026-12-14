@@ -190,3 +190,14 @@ python -m scripts.audit_gate docs/g-030
 ```
 
 İlk komut sekiz ajanlı örneği çalıştırır. İkinci komut 12/16/20 ajanlı kayıtları denetler. Varsayılan CBS değişmedi.
+
+### Parametrik haritalar (G-031)
+
+[İki tohumlu üretim, harita örnekleri ve CLI](docs/g-031/README.md) · [Geçit sonuçları](docs/g-031/sonuclar.md)
+
+```python
+from mapf.generation import generate_scenario
+s = generate_scenario("warehouse", agent_count=20, map_seed=42, agent_seed=105)
+```
+
+Harita ve yerleşim ayrı üretilir. Önceki tek tohumlu çağrılar geçerlidir. Çizelgeleme desteği düz tek sıra koridorları ve paralel geçitleri kapsar.
