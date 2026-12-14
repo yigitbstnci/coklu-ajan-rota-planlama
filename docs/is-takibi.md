@@ -267,3 +267,7 @@ Yiğit'in talebiyle gerçek anlatım teyidi koşulunun yerini [ekip anlatım bel
 Sorumlu ve gözden geçiren Atanmadı. Durum incelemede. G-028 (#81) tabanında CBS, CLI ve deney araçları. G-029 yerel ölçümleri araştırma motivasyonudur. Kabul için alt sınır gerekçesi, kısıtsız geri dönüş, bağımsız referans testleri, eş girdili karşılaştırma ve 30 saniyede %85 üstü başarı hedefi incelenecek. Eski deneyler korunacak.
 
 [Kaynak ve gerekçe](g-030/arastirma.md), [D-008](deneyler.md#d-008--tek-kapı-çizelgelemesi) ve [sonuçlar](g-030/sonuclar.md) hazır. Yeni 30 girdinin 29'unda hedef karşılandı. Entegrasyon ve inceleme bekliyor.
+
+### G-031 — Bağımsız tohumlar ve geometri deneyi
+
+Sorumlu ve gözden geçiren Atanmadı. Durum devam ediyor. G-030 (#83) tabanında üretici, çizelgeleme ve ayrı deney komutları. Kabul için beş parametrik aile, bağımsız harita ve ajan tohumları, eski kümenin bayt eşitliği, farklı geçitlerde eş girdili karşılaştırma ve bağımsız doğrulama gerekir.

@@ -150,7 +150,10 @@ def plan(scenario: Scenario, time_limit_s: float = 30.0, options: dict[str, Any]
                 if key != "runtime_s":
                     totals[key] = totals.get(key, 0) + value
             if trial.plan is not None and sum(len(p) - 1 for p in trial.plan.values()) == base.lower_bound:
-                meta.update(source="schedule", gate=base.gate, slots=candidate.slots)
+                meta.update(source="schedule", slots=candidate.slots,
+                            entrances=candidate.entrances, corridor_length=candidate.length)
+                if len(set(candidate.entrances.values())) == 1:
+                    meta["gate"] = base.gate
                 trial.info = {**meta, **selections}
                 trial.stats.update(totals)
                 return trial
