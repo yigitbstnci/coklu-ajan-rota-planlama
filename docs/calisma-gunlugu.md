@@ -254,3 +254,9 @@ Yiğit, 7. haftanın ekip içi kısa anlatımının da yapıldığını bildirdi
 Yiğit'in talebiyle Codex, ayrı dalda [K-014](kararlar.md#k-014--g-028-cbs-çatışma-seçimi) seçeneklerini, CLI'ı, karşılaştırma ve denetim araçlarını uyguladı. [D-006](deneyler.md#d-006--cbs-çatışma-önceliği) ölçümleri ve doğrulanmış rotalar eklendi. Mevcut 54 kayıt değişmedi.
 
 CPython 3.13.2 ve pytest 9.2.0 ile `python -m pytest -q` 908 test geçti. Beş ayarın her biri 32 küçük referans senaryosuyla karşılaştırıldı. Çözümsüz örneklerde süre aşımı çözümsüzlük kanıtı sayılmadı. README'deki tek senaryo komutu 260 SoC verdi. G-027 --check 54/54 koşu, 52 rota ve 63/63 dosyayı doğruladı. Windows'ta tekrar çalıştırılmadı. Sıradaki adım komutla PR incelemesi.
+
+## 2026-12-14 — G-030 tek kapı deneyi
+
+Yiğit'in talebiyle Codex, [K-015](kararlar.md#k-015--kapı-geçişlerini-çizelgeleme) önerisini ayrı dalda uyguladı. [D-008](deneyler.md#d-008--tek-kapı-çizelgelemesi) için 9 kontrol ve 69 çizelgeleme koşusu yapıldı. Üç ve beş ajanlı testler sağ odanın hedef indisi hatasını ortaya çıkardı. Çıkış sayısı o odadan alınarak hata giderildi. Önceki 27 senaryo bayt düzeyinde aynı kaldı.
+
+Yerel tam pakette 939 test geçti. Yirmi küçük örnek bağımsız Dijkstra ile, 3–6 ajan çizelgeleri tüm sıralar ile karşılaştırıldı. Üç ajanlı geri dönüş örneğinde alt sınır 15, serbest CBS ve referans maliyeti 18. Sekiz ajanlı CLI örneğinde SoC 260. D-006 denetimi ve G-027 çapraz kontrolü geçti. Windows'ta çalıştırılmadı. Sonraki adım komutla PR incelemesi.

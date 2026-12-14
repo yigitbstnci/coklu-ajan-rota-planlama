@@ -179,3 +179,14 @@ python -m scripts.compare_cbs deney-ciktilari/yeni-karsilastirma
 ```
 
 İlk komut tek senaryo çalıştırır. İkincisi mevcut [D-006](docs/deneyler.md#d-006--cbs-çatışma-önceliği) kanıtını denetler. Sonuncusu temiz Git çalışma ağacında henüz olmayan bir dizine 135 yeni ölçüm yazar. `--cbs-strategy` seçenekleri `first` (varsayılan), `first-cache`, `cardinal` ve `cardinal-bypass`. [Yöntem ve sayaçlar](docs/tasarim.md#g-028--cbs-seçenekleri).
+
+### Tek kapıda çizelgeleme destekli CBS (G-030)
+
+İki oda arasındaki kapıyı aynı yönde izleyen robotlar arka arkaya geçebilir. Yön değişirken kapının boşalması gerekir. `scheduled` önce geçiş zamanlarını hesaplar, sonra CBS ile oda içindeki rotaları arar. [Araştırma ve matematiksel gerekçe](docs/g-030/arastirma.md) · [Ölçümler](docs/g-030/sonuclar.md) · [Tekrar komutları](docs/deneyler.md#d-008--tek-kapı-çizelgelemesi)
+
+```sh
+python -m mapf scenarios/generated/bottleneck-a08-s11.json --planner cbs --cbs-strategy scheduled --heuristic bfs
+python -m scripts.audit_gate docs/g-030
+```
+
+İlk komut sekiz ajanlı örneği çalıştırır. İkinci komut 12/16/20 ajanlı kayıtları denetler. Varsayılan CBS değişmedi.

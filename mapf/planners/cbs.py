@@ -14,6 +14,7 @@ from mapf.core import status
 from mapf.core.constraints import AgentConstraints, EdgeConstraint, VertexConstraint
 from mapf.core.grid import Cell
 from mapf.core.scenario import Agent, Scenario
+from mapf.planners.gate import Schedule, assignments, fixed_path, schedule
 from mapf.planners.result import PlannerResult
 from mapf.search.astar import BULUNDU, ZAMAN_ASIMI, SearchResult, space_time_astar
 from mapf.search.heuristics import HeuristicTable
@@ -34,7 +35,7 @@ def _at(path: list[Cell], t: int) -> Cell:
 
 
 Conflict = tuple[Constraint, Constraint]
-STRATEGIES = ("first", "first-cache", "cardinal", "cardinal-bypass")
+STRATEGIES = ("first", "first-cache", "cardinal", "cardinal-bypass", "scheduled")
 
 
 def _conflicts(paths: Plan, deadline: float) -> Iterator[Conflict]:
@@ -124,6 +125,48 @@ def plan(scenario: Scenario, time_limit_s: float = 30.0, options: dict[str, Any]
     strategy = options.get("strategy", "first")
     if strategy not in STRATEGIES:
         raise ValueError(f"Bilinmeyen CBS stratejisi: {strategy}")
+    if strategy != "scheduled":
+        return _tree(scenario, strategy, options, started, deadline)
+
+    # Zamanın en az yarısını gerekirse kısıtsız CBS için ayır.
+    cutoff = started + time_limit_s / 2
+    meta = dict(strategy="scheduled", lower_bound=None, attempts=0, source="fallback")
+    totals = {}
+    selections = dict(cardinal=0, semi=0, non=0, bypass=0)
+    try:
+        base = schedule(scenario, cutoff)
+    except TimeoutError:
+        base = None
+    if base is not None:
+        meta["lower_bound"] = base.lower_bound
+        for candidate in assignments(scenario, base):
+            if time.perf_counter() >= cutoff:
+                break
+            meta["attempts"] += 1
+            trial = _tree(scenario, "cardinal-bypass", options, started, cutoff, candidate)
+            for key in selections:
+                selections[key] += trial.info[key]
+            for key, value in trial.stats.items():
+                if key != "runtime_s":
+                    totals[key] = totals.get(key, 0) + value
+            if trial.plan is not None and sum(len(p) - 1 for p in trial.plan.values()) == base.lower_bound:
+                meta.update(source="schedule", gate=base.gate, slots=candidate.slots)
+                trial.info = {**meta, **selections}
+                trial.stats.update(totals)
+                return trial
+
+    # Sabit çizelgede başarısızlık genel çözümsüzlük anlamına gelmez.
+    result = _tree(scenario, "cardinal-bypass", options, started, deadline)
+    for key, value in totals.items():
+        result.stats[key] = result.stats.get(key, 0) + value
+    for key in selections:
+        result.info[key] += selections[key]
+    result.info.update(meta)
+    return result
+
+
+def _tree(scenario: Scenario, strategy: str, options: dict, started: float,
+          deadline: float, assignment: Schedule | None = None) -> PlannerResult:
     heuristics = HeuristicTable(scenario.grid, options.get("heuristic", "manhattan"))
     agents = {agent.id: agent for agent in scenario.agents}
     stats = {
@@ -134,6 +177,8 @@ def plan(scenario: Scenario, time_limit_s: float = 30.0, options: dict[str, Any]
         "high_level_generated": 0,
     }
 
+    if assignment is not None:
+        stats.update(fixed_calls=0, fixed_expanded=0)
     info = {}
     if strategy != "first":
         info = dict(strategy=strategy, cardinal=0, semi=0, non=0, bypass=0)
@@ -146,6 +191,12 @@ def plan(scenario: Scenario, time_limit_s: float = 30.0, options: dict[str, Any]
         return PlannerResult(result_status, paths, stats, info)
 
     def search(agent: Agent, constraints: tuple[Constraint, ...]) -> SearchResult:
+        if assignment is not None:
+            table = AgentConstraints(agent.id, constraints)
+            result = fixed_path(scenario.grid, agent, table, assignment, deadline)
+            stats["fixed_calls"] += 1
+            stats["fixed_expanded"] += result.expanded
+            return result
         result = space_time_astar(
             scenario.grid,
             agent.start,
@@ -181,6 +232,9 @@ def plan(scenario: Scenario, time_limit_s: float = 30.0, options: dict[str, Any]
     stats["high_level_generated"] = 1
 
     while queue and time.perf_counter() < deadline:
+        # Bir tek atama bütün çizelgeleme bütçesini tüketmesin.
+        if assignment is not None and stats["high_level_nodes"] >= 128:
+            return finish(status.COZUM_BULUNAMADI)
         _, _, node = heapq.heappop(queue)
         probes = None
         if strategy in ("first", "first-cache"):

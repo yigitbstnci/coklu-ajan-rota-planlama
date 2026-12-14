@@ -1,0 +1,10 @@
+{
+  "commit": "02b04a51193eaddf20ce393b7ecde9075b51188f",
+  "system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.2",
+  "options": {
+    "strategy": "scheduled",
+    "heuristic": "bfs"
+  },
+  "limit_s": 30
+}
