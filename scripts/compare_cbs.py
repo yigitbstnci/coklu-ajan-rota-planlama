@@ -7,9 +7,10 @@ import subprocess
 from pathlib import Path
 
 from mapf.core.scenario import load_scenario
-from mapf.planners.cbs import STRATEGIES
 from mapf.runner import run_scenario
 
+# D-006 matrisi yeni CLI seçeneklerinden bağımsızdır.
+STRATEGIES = ("first", "first-cache", "cardinal", "cardinal-bypass")
 VARIANTS = [(s, "manhattan") for s in STRATEGIES] + [("cardinal-bypass", "bfs")]
 LIMIT = 30
 

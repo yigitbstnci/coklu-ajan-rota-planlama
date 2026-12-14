@@ -105,6 +105,8 @@ def _marks(scenario: Scenario) -> tuple[dict, dict]:
 def render(scenario: Scenario, result: RunResult, options: dict, frames: bool = False) -> str:
     grid = scenario.grid
     details = f"sezgisel: {options['heuristic']}"
+    if options.get("strategy") == "scheduled":
+        details = f"geri dönüş sezgiseli: {options['heuristic']}"
     if "strategy" in options:
         details += f", strateji: {options['strategy']}"
     if "priority" in options:
@@ -132,6 +134,9 @@ def render(scenario: Scenario, result: RunResult, options: dict, frames: bool = 
         out += [f"  ihlal: {v.to_dict()}" for v in result.report.violations]
 
     pr = result.planner_result
+    if pr and pr.info.get("strategy") == "scheduled":
+        out.append(f"Arama: {pr.info['source']}, SoC alt sınırı: {pr.info['lower_bound']}, "
+                   f"çizelge denemesi: {pr.info['attempts']}, sabit süreli arama: {pr.stats.get('fixed_calls', 0)}")
     if pr:
         s = pr.stats
         out.append(

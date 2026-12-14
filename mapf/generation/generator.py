@@ -247,11 +247,11 @@ def _place_bottleneck(rng: random.Random, grid: Grid, n: int, wall_x: int) -> li
     left_pick = rng.sample(left, need)
     right_pick = rng.sample(right, need)
     placement: dict[int, tuple[Cell, Cell]] = {}
-    k = len(left_to_right)
+    # Her odada hedefler, o odadan çıkan ajanların başlangıçlarından sonra gelir.
     for j, i in enumerate(left_to_right):
-        placement[i] = (left_pick[j], right_pick[k + j])
+        placement[i] = (left_pick[j], right_pick[len(right_to_left) + j])
     for j, i in enumerate(right_to_left):
-        placement[i] = (right_pick[j], left_pick[k + j])
+        placement[i] = (right_pick[j], left_pick[len(left_to_right) + j])
     return [placement[i] for i in range(n)]
 
 
