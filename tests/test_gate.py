@@ -94,3 +94,25 @@ def test_cli_end_to_end(tmp_path):
     row = json.loads(target.read_text(encoding="utf-8"))
     assert row["soc"] == 260 and row["status"] == "COZULDU"
     assert row["info"]["strategy"] == "scheduled"
+
+
+def test_evidence_table(capsys):
+    from scripts.audit_gate import report
+
+    folder = Path(__file__).resolve().parents[1] / "docs/g-030"
+    report(folder)
+    assert capsys.readouterr().out == (folder / "sonuclar.md").read_text(encoding="utf-8")
+
+
+def test_changed_slot_is_rejected(tmp_path):
+    from scripts.audit_gate import check
+
+    src = Path(__file__).resolve().parents[1] / "docs/g-030/scheduled"
+    dest = tmp_path / "scheduled"
+    dest.mkdir()
+    (dest / "metadata.json").write_bytes((src / "metadata.json").read_bytes())
+    row = json.loads((src / "runs.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    row["info"]["slots"]["1"] += 1
+    (dest / "runs.jsonl").write_text(json.dumps(row), encoding="utf-8")
+    with pytest.raises(ValueError, match="Çizelge ile rota"):
+        check(tmp_path, "scheduled")

@@ -130,3 +130,9 @@ Kalıcı kimlik kullan. Durumlar: Öneri, Kabul edildi, Reddedildi, Yerine başk
 13 Aralık 2026. PR'da uygulanan öneri, ekip kabulü bekliyor. D-005'te iki darboğaz koşusu süre sınırında kaldı. [Boyarski vd., ICBS, IJCAI 2015](https://ijcai.org/proceedings/2015/110) çalışmasındaki çatışma önceliği ve bypass fikirlerini ayrı seçeneklerle sınadık. Tam ICBS veya ajan birleştirme uygulanmadı.
 
 MDD ile tüm optimal yolları katmanlamak yerine iki dalın maliyetlerini mevcut uzay-zaman A* ile doğrudan hesaplıyoruz. Bu yöntem ek arama yapabilir ama mevcut hedefte kalma ve kenar sözleşmelerini yeniden kullanır. Aynı alt problemi tekrar çözmemek için koşu içi sınırlı önbellek var. Yalnız önbellek seçeneği karşılaştırmayı mümkün kılıyor. D-006 tek ölçümlü olduğundan varsayılanı değiştirmiyoruz. Önceki deneyler orijinal ayarlarıyla korunur.
+
+## K-015 — Kapı geçişlerini çizelgeleme
+
+14 Aralık 2026, G-030. Uygulandı, PR kabulü bekleniyor. Tek kapıdaki ikili çatışmaların maliyetini [D-008](deneyler.md#d-008--tek-kapı-çizelgelemesi) kontrol grubunda yeniden ölçtük.
+
+Seçenekler arasında genel CBS'yi tek başına kullanmak, bir geçiş sırasını kesinleştirmek ve sıra önerisini maliyet sınırıyla sınamak vardı. İlkinde arama büyüyebiliyor. İkincisinde daha iyi bir sıra elenebiliyor. Üçüncüsünü seçtik. Çizelgeye bağlı adayın maliyeti kanıtlanan alt sınıra eşit olmalı. Başarı sağlanamazsa kalan süreyle çizelge kısıtı taşımayan CBS'ye dönülür. Varsayılan ayar değişmez. [Kaynaklar, türetim ve sınırlar](g-030/arastirma.md).

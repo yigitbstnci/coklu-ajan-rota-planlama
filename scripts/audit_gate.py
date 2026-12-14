@@ -35,6 +35,8 @@ def check(folder, mode):
         base = schedule(s, inf)
         if mode == "scheduled" and info["lower_bound"] != base.lower_bound:
             raise ValueError(f"Alt sınır farklı {key}")
+        if mode == "scheduled" and info.get("source") not in ("schedule", "fallback"):
+            raise ValueError(f"Arama türü eksik {key}")
         if row["status"] == "COZULDU":
             plan = plan_from_dict(row["plan"])
             report = validate(s, plan)
@@ -43,10 +45,11 @@ def check(folder, mode):
                 raise ValueError(f"Geçersiz çözüm {key}")
             if mode == "scheduled" and info["source"] == "schedule":
                 slots = {str(i): path.index(base.gate) for i, path in plan.items()}
-                if slots != info["slots"] or report.soc != base.lower_bound or list(base.gate) != info["gate"]:
+                if (slots != info["slots"] or report.soc != base.lower_bound
+                        or list(base.gate) != info["gate"] or any(p.count(base.gate) != 1 for p in plan.values())):
                     raise ValueError(f"Çizelge ile rota uyuşmuyor {key}")
         elif row["status"] == "ZAMAN_ASIMI":
-            if not duration >= LIMIT or any(row[k] is not None for k in ("plan", "soc", "makespan")):
+            if info.get("source") == "schedule" or not duration >= LIMIT or any(row[k] is not None for k in ("plan", "soc", "makespan")):
                 raise ValueError(f"Süre aşımı kaydı hatalı {key}")
         else:
             raise ValueError(f"Beklenmeyen durum {key}")
@@ -72,7 +75,8 @@ def report(folder):
             failed = [s for s in seeds if rows[s, n]["soc"] is None]
             times = [rows[s, n]["stats"]["runtime_s"] for s in seeds if s not in failed]
             ms = f"{1000*median(times):.2f}" if times else "—"
-            print(f"| {name} | {seeds[0]}–{seeds[-1]} | {n} | {len(times)}/{len(seeds)} | {ms} | "
+            label = "11, 22, 33" if len(seeds) == 3 else f"{seeds[0]}–{seeds[-1]}"
+            print(f"| {name} | {label} | {n} | {len(times)}/{len(seeds)} | {ms} | "
                   f"{', '.join(map(str, failed)) or '—'} |")
     print("\n## Ortak girdiler\n")
     print("| Senaryo | CBS (sn) | Çizelge (sn) | CBS SoC | Çizelge SoC | Alt sınır |")

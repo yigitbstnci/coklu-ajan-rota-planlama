@@ -1,0 +1,10 @@
+{
+  "commit": "be8fcb4558582e903185641f5dc6273f00f12ea8",
+  "system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.2",
+  "options": {
+    "strategy": "cardinal-bypass",
+    "heuristic": "bfs"
+  },
+  "limit_s": 30
+}

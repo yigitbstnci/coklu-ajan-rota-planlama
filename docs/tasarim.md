@@ -91,3 +91,13 @@ G-022 / [PR #64](https://github.com/yigitbstnci/coklu-ajan-rota-planlama/pull/64
 `cardinal-bypass` ayrıca eş maliyetli bir çocuk rotası aday çatışma sayısını kesin azaltırsa düğümün yollarını günceller. Geçici kısıt taşınmaz, iki dalın çözüm alanı korunur. Azalan tam sayı aynı düğümde sonsuz değişimi engeller. Diğer durumlarda iki standart CBS dalı korunur. Öncelik kuyruğu her zaman SoC ve ekleme sırasına göre çalışır.
 
 A* sayaçları seçim denemeleri dahil gerçek aramaları sayar. Önbellek isabetleri yeni çağrı sayılmaz. `info` içindeki cardinal/semi/non seçim sayıları bypass işlemlerini de içerir. Bypass yeni düğüm veya dallanma sayılmaz. [K-014](kararlar.md#k-014--g-028-cbs-çatışma-seçimi).
+
+## G-030 — Çizelgeleme arayüzü
+
+`run_scenario(s, "cbs", 30, {"strategy": "scheduled", "heuristic": "bfs"})` veya CLI'da `--planner cbs --cbs-strategy scheduled --heuristic bfs`. [Algoritma ve alt sınır](g-030/arastirma.md) · [K-015](kararlar.md#k-015--kapı-geçişlerini-çizelgeleme)
+
+- Özel arama harita adına bakmaz. 3–64 sütun, 2–64 satır, 1–32 ajan, iki açık odayı ayıran tek delikli dikey duvar ve her ajanın karşı odaya gitmesi gerekir. Boyut sınırları DP belleği ve özyineleme derinliği içindir. Diğer durumlarda doğrudan cardinal-bypass çalışır.
+- DP ve atama denemeleri toplam duvar saati bütçesinin ilk yarısında çalışır. Atama başına en çok 128 üst seviye dallanma denenir. Bu iç sınır çözüm yok iddiası üretmez. Yeni CBS ağacı geçiş kısıtı almadan kalan zamanı kullanır. Seçilen sezgisel bu ikinci aşamadaki A* içindir. İlk aşamada sabit varış zamanlı derinlik öncelikli arama ve Manhattan alt sınırı kullanılır.
+- `info.source` çizelgeyle çözümde `schedule`, genel aramaya geçişte `fallback` olur. Başarı için ayrıca koşu durumuna bakılır. `lower_bound` uygulanamadığında null, `attempts` denenen atama sayısıdır. Çizelge çözümünde `gate` kapı koordinatı, `slots` ajan kimliğinden geçiş anına eşlemedir.
+- `fixed_calls` ve `fixed_expanded` varsa sabit zamanlı alt aramayı ölçer. `low_level_*` yalnız A* içindir. Üst düzey sayaçlar tüm denemeleri toplar. İç aramada kardinal sınıfı, atamanın sabit maliyetini koruyamayan dal sayısına göredir. `runtime_s` DP dahil toplam planlama süresidir.
+- Tek sayıdaki ajanlar için sağ odadaki hedeflerin başlangıç indisi sağdan çıkan ajan sayısına göre düzeltildi. Eski çift sayılı girdilerin içeriği ve D-006'nın beş seçenekli deney matrisi korunur.

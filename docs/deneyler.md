@@ -154,3 +154,37 @@ Son satır dışında Manhattan kullanıldı. Süre planlayıcı duvar saatidir.
 Önbellek tek başına ortak toplam süreyi ciddi ölçüde azalttı ancak iki süre aşımını gideremedi. Aynı önbellekle kardinal seçim bu iki örneği de çözdü. Bypass depo s11'de 105 dallanmayı 28'e indirdi. BFS darboğaz s22'de 8189 yerine 8187 dallanma ile çok daha kısa sürede bitirdi. A* iş yükü ile üst seviye dallanma sayısı ayrı ölçülmeli.
 
 Toplam süreyi az sayıda ağır örnek belirliyor. Örneğin depo 8 ajan s22'de kardinal seçim 4 yerine 7 dallanma gerektirdi. BFS tablosu kolay örneklerde maliyetli olabilir. Medyanlar farklı başarı kümelerine ait. Bu ölçümler tek tekrarlı, her hücrede üç tohum var. Daha büyük ekipler, farklı donanım veya bütün haritalar için hız garantisi çıkarılamaz. Bu nedenle hızlı demo için darboğazda son kombinasyonu öneriyoruz, genel varsayılan korunuyor.
+
+## D-008 — Tek kapı çizelgelemesi
+
+14 Aralık 2026 · G-030 · [Araştırma ve gerekçe](g-030/arastirma.md) · [Sonuç tablosu](g-030/sonuclar.md)
+
+### Soru ve düzen
+
+30 saniye içinde doğrulanmış çözüm oranını %85 üzerine taşımak için tek kapıyı önceden çizelgelemek yeterli mi? Kontrol, #81 cardinal-bypass + BFS. Deney, scheduled ve gerektiğinde aynı kontrol yöntemine geri dönüş. Üretici 1.0.0, iki açık odalı 32×32 darboğaz, 12/16/20 ajan. Her iki yöntem için aynı dokuz JSON girdisi yeniden üretilip SHA-256 ile eşleştirildi. Yeni yöntemde ayrıca iki ayrı grup var.
+
+| Tohumlar | Amaç | Kontrol | Çizelgeleme |
+|---|---|---:|---:|
+| 11, 22, 33 | G-029 ile aynı girdiler | 1/9 | 9/9 |
+| 101–110 | Prototipte görülmüş ek girdiler | ölçülmedi | 27/30 |
+| 201–210 | Uygulama öncesinde ayrılan yeni girdiler | ölçülmedi | 29/30 |
+
+### Yorum ve sınırlar
+
+69 koşunun 65'i (%94,20) başarılı. Bunlardan 64'ü çizelge alt sınırında, biri serbest aramada çözüldü. Dokuz eşleştirilmiş girdide iki yöntemin de çözdüğü tek örnek 12 ajan s33, SoC her ikisinde 380. Diğer sekiz kontrol koşusuna maliyet atanmadı. Yalnızca yeni yöntemin ölçüldüğü gruplar üzerinden iki yöntem arasında hız oranı çıkarılamaz.
+
+16 ajan s106, s110, s204 ve 20 ajan s104 süre aşımı verdi. Bunlarda sırasıyla 7, 13, 19 ve 28 çizelge denemesinden sonra genel arama da kalan sürede sonuç döndüremedi. Bu sonuç çözümsüzlük kanıtı değildir. Prototip s106 ve s110 (16), s104 (20) için alt sınırı aşan adayları kabul etmişti. Bu sürümde bunlara aynı kısa yol uygulanmadı. Buna karşılık 20 ajan s110, 13. çizelgede 698 maliyetle çözüldü.
+
+Yeni gruptaki %96,67 gözlenen orandır. Her koşul tek ölçüm, aynı kapı geometrisi, değişen başlangıç ve hedefler. Farklı planlayıcı süreleri ortamdan etkilenir. Zaman aşımı paydada kalır. Planlama süresi doğrulama ve senaryo üretimini içermez. Başarılı sürelerin medyanları, tekil süreler ve durumlar için tablo ve ham kayıtlar esas alınır.
+
+### Yeniden üretim ve kayıtlar
+
+- Apple M3, 16 GiB, macOS 27.2.1 arm64, CPython 3.13.2. Standart kütüphane, temiz çalışma ağacı ve aynı makinede sıra ile önce kontrol sonra deney. Senaryo kimliği, tohum, ajan sayısı ve girdi özeti her satırda bulunur. Başlangıç ve hedefler `generate_scenario("bottleneck", n, seed)` ile yeniden oluşturulur.
+- [Kontrol ortamı](g-030/baseline/metadata.json) ve [9 kayıt](g-030/baseline/runs.jsonl). Üretim commit'i `be8fcb4558582e903185641f5dc6273f00f12ea8`. [Deney ortamı](g-030/scheduled/metadata.json) ve [69 kayıt](g-030/scheduled/runs.jsonl). Üretim commit'i `02b04a51193eaddf20ce393b7ecde9075b51188f`.
+- Aşağıdaki komutların her biri depo kökünden çalışır. İlk ikisi ilgili üretim sürümünde, yeni ve henüz bulunmayan dizinlerle çalıştırıldı. Bu dizinlerin kopyaları sırasıyla docs/g-030/baseline ve docs/g-030/scheduled içindedir. Son komut PR sürümünde saklanan sonuçların girdilerini, durumlarını, alt sınırlarını ve çözüm rotalarını kontrol edip tabloyu yeniden üretir.
+
+```sh
+python -m scripts.gate_benchmark baseline deney-ciktilari/g030/base
+python -m scripts.gate_benchmark scheduled deney-ciktilari/g030/scheduled
+python -m scripts.audit_gate docs/g-030
+```
